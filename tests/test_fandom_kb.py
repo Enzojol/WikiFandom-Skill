@@ -303,6 +303,36 @@ def test_reparse_rebuilds_pages_offline():
         assert kb.index["Raider"]["url"] == "https://samplewiki.fandom.com/wiki/Raider"
 
 
+GADGET_PAGES = {
+    "Alpha": "{{Infobox Gadget\n|title=Chief\n|url=docs/alpha\n|idx=7\n|Max HP=10\n|max_hp=20\n|cost=5\n}}\nAlpha text.",
+    "Beta": "{{Infobox Gadget\n|max_hp=40\n|Max HP=30\n|title=Scout\n|cost=6\n}}\nBeta text.",
+}
+
+
+def test_fields_named_like_fixed_columns_are_kept():
+    # an infobox field called title, url or idx must not vanish behind the fixed columns of the table
+    with tempfile.TemporaryDirectory() as d:
+        root = Path(d)
+        _sync(root, FakeClient(pages=GADGET_PAGES, redirects={}))
+        kb = fk.KB(root, "samplewiki")
+        cols, rows = fk.run_sql(kb, "SELECT title, url, idx, title_field, url_field, idx_field FROM infobox_gadget ORDER BY title")
+        assert rows == [("Alpha", "https://samplewiki.fandom.com/wiki/Alpha", 0, "Chief", "docs/alpha", 7),
+                        ("Beta", "https://samplewiki.fandom.com/wiki/Beta", 0, "Scout", None, None)]
+        # "Max HP" and "max_hp" are the same SQL identifier: the second key seen gets a numeric suffix, the same one on every page
+        cols, rows = fk.run_sql(kb, "SELECT title, max_hp, max_hp_2 FROM infobox_gadget ORDER BY title")
+        assert rows == [("Alpha", 10, 20), ("Beta", 30, 40)]
+        columns = json.loads(fk.run_sql(kb, "SELECT columns FROM template_tables WHERE table_name = 'infobox_gadget'")[1][0][0])
+        assert list(columns) == ["title_field", "url_field", "idx_field", "max_hp", "max_hp_2", "cost"]
+        # the CSV export keeps the page title in `title` and renames the field instead of overwriting it
+        out = root / "gadgets.csv"
+        fk.main(["--root", str(root), "export", "samplewiki", "--template", "Infobox Gadget", "-o", str(out)])
+        import csv
+        with open(out, encoding="utf-8", newline="") as f:
+            table = list(csv.DictReader(f))
+        assert list(table[0]) == ["title", "url", "title_field", "url_field", "idx", "Max HP", "max_hp", "cost"]
+        assert [(r["title"], r["title_field"]) for r in table] == [("Alpha", "Chief"), ("Beta", "Scout")]
+
+
 def test_numbers_inside_text_get_a_numeric_column():
     rows = [("A", "u", i, (None, None, None), {"total": v, "name": n, "born": b})
             for i, (v, n, b) in enumerate([("1,620 (48.15% Slash)", "Exergis", "December 7, 1989"),

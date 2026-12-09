@@ -121,7 +121,7 @@ Set `FANDOM_KB_DIR` to store knowledge bases somewhere else.
 
 ## Profiles
 
-Out of the box, columns keep the wiki's own field names, and values like `1,200 Gold` stay as text (with a numeric `_num` column next to them). A profile ([example](skills/fandom-kb/profiles/_example.yaml)) renames fields, sets types, splits per-rank lists and drops noise. `kb profile-init` drafts one from the data. Profiles in `skills/fandom-kb/profiles/` are applied automatically, so one good profile helps everyone who uses that wiki. **Profile pull requests are the most useful contribution.**
+Out of the box, columns keep the wiki's own field names (a field called `title`, `url` or `idx` is stored as `title_field`, `url_field` or `idx_field`, because those columns are fixed), and values like `1,200 Gold` stay as text (with a numeric `_num` column next to them). A profile ([example](skills/fandom-kb/profiles/_example.yaml)) renames fields, sets types, splits per-rank lists and drops noise. `kb profile-init` drafts one from the data. Profiles in `skills/fandom-kb/profiles/` are applied automatically, so one good profile helps everyone who uses that wiki. **Profile pull requests are the most useful contribution.**
 
 ## Compatibility
 

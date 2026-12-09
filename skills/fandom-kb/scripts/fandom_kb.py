@@ -635,16 +635,45 @@ def load_profile(slug: str, kb_dir: Path | None = None) -> dict:
     return {}
 
 
-def normalise_fields(fields: dict, tpl_profile: dict) -> dict:
-    """Apply a template profile: rename, drop, type, split per-rank values."""
+# Columns every template table has; a field with one of these names is stored with FIELD_SUFFIX appended
+RESERVED_COLUMNS = ("title", "url", "idx", "parent_template", "parent_idx", "parent_field")
+FIELD_SUFFIX = "_field"
+
+
+def assign_columns(keys, tpl_profile: dict) -> dict:
+    """{source key: SQL column} for one table, in order of first appearance.
+
+    A key that would take a fixed column (`title`, `url`, `idx`, `parent_*`) keeps its value under `<name>_field`.
+    Two different keys that give the same identifier ("Max HP", "max_hp") get a numeric suffix: `max_hp`, `max_hp_2`."""
     spec = tpl_profile.get("fields", {}) or {}
     drop = set(tpl_profile.get("drop", []) or [])
+    taken, out = set(RESERVED_COLUMNS), {}
+    for k in keys:
+        if k in drop or k in out:
+            continue
+        base = sql_ident((spec.get(k) or {}).get("rename", k))
+        if base in RESERVED_COLUMNS:
+            base += FIELD_SUFFIX
+        col, n = base, 2
+        while col in taken:
+            col, n = f"{base}_{n}", n + 1
+        taken.add(col)
+        out[k] = col
+    return out
+
+
+def normalise_fields(fields: dict, tpl_profile: dict, columns: dict | None = None) -> dict:
+    """Apply a template profile: rename, drop, type, split per-rank values.
+
+    `columns` is the table-wide mapping from assign_columns, so one key gets the same column on every page."""
+    spec = tpl_profile.get("fields", {}) or {}
+    columns = columns if columns is not None else assign_columns(fields, tpl_profile)
     out = {}
     for k, v in fields.items():
-        if k in drop:
+        if k not in columns:  # dropped
             continue
         f = spec.get(k, {}) or {}
-        col = sql_ident(f.get("rename", k))
+        col = columns[k]
         typ = f.get("type", "auto")
         if f.get("split"):
             parts = [p.strip() for p in re.split(re.escape(f["split"]), v) if p.strip()]
@@ -838,8 +867,7 @@ class KB:
                                 [(t, e["url"], name, idx, parent[0], parent[1], k, v,
                                   parse_number(v) if looks_numeric(v) else None) for k, v in tpl["fields"].items()])
                 pages_by_tpl.setdefault(name, set()).add(t)
-                fields = normalise_fields(tpl["fields"], tpl_profiles.get(name) or {})
-                rows_by_tpl.setdefault(name, []).append((t, e["url"], idx, parent, fields))
+                rows_by_tpl.setdefault(name, []).append((t, e["url"], idx, parent, tpl["fields"]))
         con.execute("CREATE INDEX template_values_tpl ON template_values(template, field)")
         con.executemany("INSERT OR IGNORE INTO aliases VALUES(?,?)", list(self.aliases.items()))
         summary = {}
@@ -849,6 +877,8 @@ class KB:
             if name not in infobox_names and name not in tpl_profiles and len(pages_by_tpl[name]) < AUTO_TABLE_MIN_PAGES:
                 continue
             tp = tpl_profiles.get(name, {}) or {}
+            columns = assign_columns((k for *_, f in rows for k in f), tp)
+            rows = [(t, u, idx, parent, normalise_fields(f, tp, columns)) for t, u, idx, parent, f in rows]
             table = sql_ident(tp.get("table") or name)
             while table in used_names:
                 table += "_t"
@@ -1445,8 +1475,10 @@ def main(argv=None):
             doc = kb.load_doc(e)
             for tpl in doc.get("infoboxes", []) + doc.get("templates", []) + doc.get("nested", []):
                 if tpl["template"].lower() == a.template.lower():
-                    rows.append({"title": e["title"], "url": e["url"], **tpl["fields"]})
-                    cols += [k for k in tpl["fields"] if k not in cols]
+                    # a field named title or url must not overwrite the page's own columns
+                    fields = {(k + FIELD_SUFFIX if k in ("title", "url") else k): v for k, v in tpl["fields"].items()}
+                    rows.append({"title": e["title"], "url": e["url"], **fields})
+                    cols += [k for k in fields if k not in cols]
         out = open(a.o, "w", encoding="utf-8", newline="") if a.o else sys.stdout
         if a.format == "jsonl":
             for r in rows:
