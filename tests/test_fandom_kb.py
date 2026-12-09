@@ -333,6 +333,23 @@ def test_fields_named_like_fixed_columns_are_kept():
         assert [(r["title"], r["title_field"]) for r in table] == [("Alpha", "Chief"), ("Beta", "Scout")]
 
 
+def test_sql_and_schema_work_when_the_path_has_uri_characters():
+    # "#", "?" and "%" are special in a sqlite file: URI and must be escaped
+    with tempfile.TemporaryDirectory() as d:
+        root = Path(d) / "kbs #1 ?x %41"
+        root.mkdir()
+        _sync(root)
+        kb = fk.KB(root, "samplewiki")
+        cols, rows = fk.run_sql(kb, "SELECT title FROM infobox_unit ORDER BY title")
+        assert rows == [("Heavy Gunner",), ("Raider",)]
+        assert fk.column_values(kb)["infobox_unit"]["type"] == [("Infantry", 1), ("Vehicle", 1)]
+        import contextlib, io
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            fk.main(["--root", str(root), "schema", "samplewiki"])
+        assert "infobox_unit" in out.getvalue()
+
+
 def test_numbers_inside_text_get_a_numeric_column():
     rows = [("A", "u", i, (None, None, None), {"total": v, "name": n, "born": b})
             for i, (v, n, b) in enumerate([("1,620 (48.15% Slash)", "Exergis", "December 7, 1989"),

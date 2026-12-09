@@ -1164,11 +1164,16 @@ def search(kb: KB, query: str, limit: int = 10) -> list[dict]:
     return sorted(results.values(), key=lambda r: -r["score"])[:limit]
 
 
+def connect_readonly(db: Path) -> sqlite3.Connection:
+    """Open kb.sqlite read-only. The path goes through a URI, so '#', '?' and '%' in it must be escaped."""
+    return sqlite3.connect(db.resolve().as_uri() + "?mode=ro", uri=True)
+
+
 def run_sql(kb: KB, query: str, limit: int = 200) -> tuple[list, list]:
     db = kb.dir / "kb.sqlite"
     if not db.exists():
         kb.build_db()
-    con = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
+    con = connect_readonly(db)
     cur = con.execute(query)
     cols = [d[0] for d in cur.description or []]
     rows = cur.fetchmany(limit)
@@ -1271,7 +1276,7 @@ def column_values(kb: KB, max_distinct: int = 15, top: int = 6, max_len: int = 4
     db = kb.dir / "kb.sqlite"
     if not db.exists():
         return out
-    con = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
+    con = connect_readonly(db)
     try:
         for table, columns in con.execute("SELECT table_name, columns FROM template_tables").fetchall():
             for col, typ in json.loads(columns).items():
