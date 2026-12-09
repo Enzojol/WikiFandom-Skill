@@ -60,7 +60,7 @@ We asked 21 questions about 3 wikis (Battle Nations, Jujutsu Kaisen, Warframe) a
 
 The gain is biggest on rankings, counts and niche stats. Comparing two well-known things already works fairly well without the skill. Each answer costs slightly more, because Claude reads real data instead of snippets.
 
-This is one run of 21 questions, not a benchmark, and the grading moves a few points between runs. Every question, answer and verdict is in [`evals/results/`](evals/results/), and [`evals/`](evals/) explains how to re-run it.
+This is one run of 21 questions, not a benchmark, and the grading moves a few points between runs. Every question, answer and verdict of this run is in [`evals/results/2026-11-24-v3/`](evals/results/2026-11-24-v3/), and [`evals/`](evals/) explains how to re-run it.
 
 ## Install
 

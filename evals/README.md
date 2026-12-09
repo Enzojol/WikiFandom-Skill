@@ -32,3 +32,13 @@ uv run evals/grade.py evals/results/<date>                    # judge + evals/re
 - `skill` arm: the same, plus this repo loaded with `--plugin-dir`, Bash limited to `uv run` / `python3`, and the pre-built KBs.
 - `--restricted` keeps user settings, hooks and other plugins out of both arms. Each run starts in an empty working directory.
 - The judge (`opus` by default, no tools) grades correct / partial / wrong and keeps a one-line reason for each verdict.
+
+## Results kept in the repository
+
+| Run | Overall (web / skill) | |
+|---|---|---|
+| [`2026-11-24-v3`](results/2026-11-24-v3/) | 62% / 98% | the run behind the numbers in the main README |
+| [`2026-11-24-v2`](results/2026-11-24-v2/) | 64% / 95% | earlier iteration, kept for comparison |
+| [`2026-11-24`](results/2026-11-24/) | 64% / 86% | earlier iteration, kept for comparison |
+
+All three runs answer the same 21 questions, and the grading moves a few points from one run to the next. Read the two earlier runs as steps on the way to v3, not as separate benchmarks.
