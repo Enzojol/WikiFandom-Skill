@@ -1,5 +1,6 @@
 {
   "name": "fandom-kb",
+  "description": "Marketplace for fandom-kb, a skill that turns a Fandom or MediaWiki wiki into a local knowledge base.",
   "owner": { "name": "Enzo" },
   "plugins": [
     {
