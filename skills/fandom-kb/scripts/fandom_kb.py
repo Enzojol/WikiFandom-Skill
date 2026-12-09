@@ -1141,7 +1141,8 @@ def search(kb: KB, query: str, limit: int = 10) -> list[dict]:
     if exact:
         results[exact["title"]] = {"title": exact["title"], "url": exact["url"], "score": 1000.0,
                                    "snippet": exact.get("summary", ""), "match": "title"}
-    if db.exists() and fts_query(query):
+    terms = [w.lower() for w in re.findall(r"\w+", query)]  # none for "???" or a blank query: that must match nothing
+    if terms and db.exists():
         con = sqlite3.connect(db)
         try:
             rows = con.execute(
@@ -1154,10 +1155,12 @@ def search(kb: KB, query: str, limit: int = 10) -> list[dict]:
                 results[t] = {"title": t, "url": kb.index.get(t, {}).get("url"), "score": round(-score, 3),
                               "snippet": clean_ws(snip), "match": "fts"}
         con.close()
-    else:  # fallback: substring scan
-        terms = [w.lower() for w in re.findall(r"\w+", query)]
+    elif terms:  # fallback: substring scan
         for t, e in kb.index.items():
-            text = (kb.pages / f"{e['slug']}.md").read_text(encoding="utf-8").lower()
+            md_path = kb.pages / f"{e['slug']}.md"
+            if not md_path.exists():
+                continue
+            text = md_path.read_text(encoding="utf-8").lower()
             if all(w in text for w in terms):
                 score = sum(text.count(w) for w in terms) + 20 * sum(w in t.lower() for w in terms)
                 results.setdefault(t, {"title": t, "url": e["url"], "score": float(score), "snippet": e.get("summary", ""), "match": "scan"})

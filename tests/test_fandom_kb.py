@@ -350,6 +350,30 @@ def test_sql_and_schema_work_when_the_path_has_uri_characters():
         assert "infobox_unit" in out.getvalue()
 
 
+def test_search_without_a_searchable_term_matches_nothing():
+    with tempfile.TemporaryDirectory() as d:
+        root = Path(d)
+        _sync(root)
+        kb = fk.KB(root, "samplewiki")
+        for q in ("???", "  ", "-- *", ""):
+            assert fk.search(kb, q) == []                # with the FTS index
+        (kb.dir / "kb.sqlite").unlink()
+        for q in ("???", "  ", "-- *", ""):
+            assert fk.search(kb, q) == []                # and in the substring-scan fallback
+        assert fk.search(kb, "front row")[0]["title"] == "Heavy Gunner"
+
+
+def test_search_scan_skips_pages_whose_file_is_gone():
+    with tempfile.TemporaryDirectory() as d:
+        root = Path(d)
+        _sync(root)
+        kb = fk.KB(root, "samplewiki")
+        (kb.dir / "kb.sqlite").unlink()
+        (kb.pages / "Raider.md").unlink()
+        assert [h["title"] for h in fk.search(kb, "unit")] == ["Heavy Gunner"]
+        assert fk.search(kb, "raider fast") == []
+
+
 def test_numbers_inside_text_get_a_numeric_column():
     rows = [("A", "u", i, (None, None, None), {"total": v, "name": n, "born": b})
             for i, (v, n, b) in enumerate([("1,620 (48.15% Slash)", "Exergis", "December 7, 1989"),
