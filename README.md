@@ -66,7 +66,7 @@ This is one run of 21 questions, not a benchmark, and the grading moves a few po
 
 **Claude Code** (plugin):
 ```
-/plugin marketplace add Enzojol/Fandom-Skill
+/plugin marketplace add Enzojol/WikiFandom-Skill
 /plugin install fandom-kb@fandom-kb
 ```
 Then ask a question about any franchise. Claude loads the skill and fetches the pages it needs.
