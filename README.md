@@ -79,7 +79,7 @@ alias kb="uv run $PWD/skills/fandom-kb/scripts/fandom_kb.py"
 ```
 Without uv: `pip install -r skills/fandom-kb/requirements.txt`, then `alias kb="python3 $PWD/skills/fandom-kb/scripts/fandom_kb.py"`.
 
-Requires Python 3.9+.
+Requires Python 3.11+ (uv fetches it for you if your system Python is older).
 
 ## Commands
 
@@ -155,7 +155,7 @@ Other MediaWiki sites (wiki.gg, self-hosted wikis) work through `--api`, but the
 ## Development
 
 ```bash
-python -m pytest tests/                 # offline tests: fake API client and XML dump fixtures
+uv run --with pytest --with-requirements skills/fandom-kb/requirements.txt pytest tests/   # offline tests: fake API client and XML dump fixtures
 uv run tools/compat.py                  # live scorecard → docs/compatibility.md (~3 min, 1 request/s)
 uv run tools/compat.py naruto -n 10     # one wiki, printed only
 ```

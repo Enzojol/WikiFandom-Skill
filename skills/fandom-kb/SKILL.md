@@ -11,7 +11,7 @@ Turns one wiki into one local knowledge base (KB): clean Markdown pages, structu
 
 CLI: `uv run <this-skill-dir>/scripts/fandom_kb.py <command>` (written `kb` below). uv installs the dependencies declared in the script on first run.
 Run every command in exactly that form, as one command with the absolute script path: no `cd`, no shell variables, no `&&` chains or pipes. One stable command shape keeps permission prompts to a single rule.
-Without uv: `pip install -r <this-skill-dir>/requirements.txt`, then `python3 <this-skill-dir>/scripts/fandom_kb.py <command>`.
+Without uv (Python 3.11+): `pip install -r <this-skill-dir>/requirements.txt`, then `python3 <this-skill-dir>/scripts/fandom_kb.py <command>`.
 KBs live in `$FANDOM_KB_DIR` (default `~/.fandom-kb/<wiki>/`).
 
 ## 1. Find or create the KB

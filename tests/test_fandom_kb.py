@@ -1,5 +1,10 @@
-"""Offline tests. Run: python -m pytest tests/  (or python tests/test_fandom_kb.py)"""
+"""Offline tests. From the repository root:
+
+    uv run --with pytest --with-requirements skills/fandom-kb/requirements.txt pytest tests/
+    uv run --with-requirements skills/fandom-kb/requirements.txt python tests/test_fandom_kb.py   # no pytest needed
+"""
 import json
+import re
 import sys
 import tempfile
 from pathlib import Path
@@ -196,6 +201,16 @@ def test_script_declares_inline_dependencies():
     block = text.split("# /// script", 1)[1].split("# ///", 1)[0]
     reqs = (HERE.parent / "skills" / "fandom-kb" / "requirements.txt").read_text().split()
     assert all(r in block for r in reqs)
+
+
+def test_python_floor_is_the_same_everywhere():
+    root = HERE.parent
+    floors = {}
+    for rel in ("skills/fandom-kb/scripts/fandom_kb.py", "tools/compat.py", "evals/run.py", "evals/grade.py"):
+        m = re.search(r'^# requires-python = ">=(\d+\.\d+)"', (root / rel).read_text(), re.M)
+        floors[rel] = m.group(1) if m else None
+    assert len(set(floors.values())) == 1 and None not in floors.values(), floors
+    assert f"Requires Python {floors['tools/compat.py']}+" in (root / "README.md").read_text()
 
 
 def test_data_parser_function_is_a_template():

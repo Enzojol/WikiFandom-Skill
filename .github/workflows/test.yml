@@ -1,0 +1,25 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-tests:
+    name: python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # lowest supported (requires-python) and the newest stable release
+        python: ["3.11", "3.15"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      # offline tests only: tools/compat.py talks to live wikis and is not run here
+      - run: >
+          uv run --python ${{ matrix.python }} --with pytest
+          --with-requirements skills/fandom-kb/requirements.txt pytest tests/ -q

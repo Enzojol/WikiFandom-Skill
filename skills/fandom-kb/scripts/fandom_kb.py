@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # /// script
-# requires-python = ">=3.9"
+# requires-python = ">=3.11"
 # dependencies = ["mwparserfromhell>=0.6", "requests>=2.28", "pyyaml>=6.0"]
 # ///
 """fandom-kb — turn any Fandom / MediaWiki wiki into a local, queryable knowledge base.

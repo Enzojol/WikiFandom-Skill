@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # /// script
-# requires-python = ">=3.9"
+# requires-python = ">=3.11"
 # dependencies = ["pyyaml>=6.0"]
 # ///
 """Grade eval answers against the verified answers, then write report.md.
