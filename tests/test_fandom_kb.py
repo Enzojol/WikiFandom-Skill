@@ -203,6 +203,11 @@ def test_script_declares_inline_dependencies():
     assert all(r in block for r in reqs)
 
 
+def test_plugin_version_matches_the_script():
+    manifest = json.loads((HERE.parent / ".claude-plugin" / "plugin.json").read_text())
+    assert manifest["version"] == fk.VERSION
+
+
 def test_python_floor_is_the_same_everywhere():
     root = HERE.parent
     floors = {}
