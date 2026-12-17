@@ -11,6 +11,7 @@
 - A second `fetch`, `import` or `build-db` on the same wiki while one is running stops with a message instead of writing the same files (Unix; Windows has no lock).
 
 ### Changed
+- `kb show` and `kb search` print wiki text between two delimiter lines that name it untrusted wiki content and give its source URL; a page cannot close the block early. `--json` output is unchanged.
 - CI prints test coverage, runs `ruff check`, and pins its actions by commit SHA.
 - New tests check that `plugin.json`, `VERSION` in `fandom_kb.py` and the top CHANGELOG heading agree, the `SKILL.md` frontmatter and size, and the schema of `evals/*.yaml`. The CHANGELOG headings link to GitHub compare pages.
 
