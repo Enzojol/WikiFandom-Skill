@@ -177,7 +177,8 @@ def test_profile_init_detects_semicolon_ranks():
 
 
 def test_schema_shows_common_text_values():
-    import contextlib, io
+    import contextlib
+    import io
     with tempfile.TemporaryDirectory() as d:
         root = Path(d)
         _sync(root)
@@ -365,7 +366,8 @@ def test_sql_and_schema_work_when_the_path_has_uri_characters():
         cols, rows = fk.run_sql(kb, "SELECT title FROM infobox_unit ORDER BY title")
         assert rows == [("Heavy Gunner",), ("Raider",)]
         assert fk.column_values(kb)["infobox_unit"]["type"] == [("Infantry", 1), ("Vehicle", 1)]
-        import contextlib, io
+        import contextlib
+        import io
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
             fk.main(["--root", str(root), "schema", "samplewiki"])
@@ -439,7 +441,6 @@ def test_import_dump():
 
 import contextlib  # noqa: E402
 import io  # noqa: E402
-import sqlite3  # noqa: E402
 
 
 def _cli(*argv) -> str:

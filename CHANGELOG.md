@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## [Unreleased]
 
 ### Fixed
 - Stored data changes. Run `kb build-db <wiki> --reparse` on an existing knowledge base to get them (no download needed; `kb` is `fandom_kb.py`).
@@ -11,9 +11,10 @@
 - A second `fetch`, `import` or `build-db` on the same wiki while one is running stops with a message instead of writing the same files (Unix; Windows has no lock).
 
 ### Changed
-- CI prints test coverage.
+- CI prints test coverage, runs `ruff check`, and pins its actions by commit SHA.
+- New tests check that `plugin.json`, `VERSION` in `fandom_kb.py` and the top CHANGELOG heading agree, the `SKILL.md` frontmatter and size, and the schema of `evals/*.yaml`. The CHANGELOG headings link to GitHub compare pages.
 
-## 0.1.1 (2026-12-09)
+## [0.1.1] (2026-12-09)
 
 ### Fixed
 - An infobox field named `title`, `url` or `idx` is no longer lost: it is stored as `title_field`, `url_field` or `idx_field`. Two keys that give the same column name (`Max HP`, `max_hp`) become `max_hp` and `max_hp_2`. `kb export` keeps the page title in `title` instead of overwriting it. Run `kb build-db <wiki>` to rebuild an existing knowledge base with these columns.
@@ -30,3 +31,6 @@
 
 First public version: fetch a Fandom or MediaWiki wiki (or import an XML dump) into Markdown pages and a SQLite knowledge base, with full-text search, one SQL table per infobox and data template, and profiles.
 Ships as the `fandom-kb` Claude Code plugin, with evals that compare answers with and without the skill.
+
+[Unreleased]: https://github.com/Enzojol/WikiFandom-Skill/compare/v0.1.1...main
+[0.1.1]: https://github.com/Enzojol/WikiFandom-Skill/releases/tag/v0.1.1

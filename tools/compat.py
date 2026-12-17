@@ -129,7 +129,7 @@ def main(argv=None):
                 failures.append((w, str(e)[:200]))
                 print(f"{w}: FAILED {e}", flush=True)
     if out:
-        lines = [f"# Compatibility scorecard", "",
+        lines = ["# Compatibility scorecard", "",
                  f"Generated {date.today().isoformat()} by `uv run tools/compat.py` (fandom-kb {fk.VERSION}): "
                  f"{a.n} random articles per wiki, full pipeline (fetch, parse, build SQLite).", "",
                  "| " + " | ".join(COLUMNS) + " |", "|" + "---|" * len(COLUMNS)]
