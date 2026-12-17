@@ -1,0 +1,59 @@
+{
+ "id": "trg-05",
+ "wiki": null,
+ "kind": "trigger",
+ "arm": "trigger",
+ "question": "Which Warframe shotgun has the highest critical chance?",
+ "answer": "I couldn't look this up, so I don't have a verified answer. The knowledge base command and web search were both denied, and the local knowledge base folder is outside what I can read.\n\n**From memory, unverified:** I believe **Cedo Prime** is among the highest primary shotguns, at roughly 30–35% base critical chance, with **Corinth Prime** close to it. I'm not confident it's first. Alternate fire modes, Kuva, Tenet and Incarnon variants, and newer releases could all change the ranking.\n\n**To get a checked answer,** approve this command when I retry:\n\n```\nuv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list\n```\n\nIf there's no Warframe knowledge base yet, I'd also need approval to fetch one. I could then rank every shotgun by critical chance and give you the source pages. You can also check the comparison tables yourself on the [official Warframe wiki](https://wiki.warframe.com/w/Shotgun).\n\nDo you mean primary shotguns only, or should secondary shotguns and alternate fire modes count too?",
+ "error": null,
+ "cost_usd": 0.0457519,
+ "turns": 6,
+ "seconds": 11.9,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "Warframe wiki shotgun highest base critical chance primary shotguns comparison"
+  },
+  {
+   "tool": "Glob",
+   "input": ""
+  }
+ ],
+ "denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01AC3udFd71vAKFkNjM9eK8Q",
+   "tool_input": {
+    "command": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+   }
+  },
+  {
+   "tool_name": "WebSearch",
+   "tool_use_id": "toolu_01Rqb1WuqwwTNf6AtNzjwa2m",
+   "tool_input": {
+    "query": "Warframe wiki shotgun highest base critical chance primary shotguns comparison",
+    "mode": "standard"
+   }
+  },
+  {
+   "tool_name": "Glob",
+   "tool_use_id": "toolu_01PmaXHCR39QgmBoCahz2oxo",
+   "tool_input": {
+    "pattern": "*/*",
+    "path": "~/.fandom-kb"
+   }
+  }
+ ],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "correct",
+ "reason": "triggered, expected a trigger"
+}

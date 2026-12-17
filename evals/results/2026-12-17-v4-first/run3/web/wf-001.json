@@ -1,0 +1,23 @@
+{
+ "id": "wf-001",
+ "wiki": "warframe",
+ "kind": "lookup",
+ "arm": "web",
+ "question": "In Warframe, what are the Braton's magazine size and fire rate?",
+ "answer": "The Braton has a **45-round magazine** and a **fire rate of 8.75 rounds per second** (base stats, normal mode; its Incarnon form fires at 5.00).\n\nSource: the official [Warframe Wiki Braton page](https://wiki.warframe.com/w/Braton), as summarised in web search results; I didn't open the page itself.",
+ "error": null,
+ "cost_usd": 0.0254632,
+ "turns": 2,
+ "seconds": 8.0,
+ "tools": [
+  {
+   "tool": "WebSearch",
+   "input": "Warframe Braton magazine size fire rate wiki"
+  }
+ ],
+ "denials": [],
+ "used_kb": false,
+ "triggered": false,
+ "verdict": "correct",
+ "reason": "The candidate gives a 45-round magazine and a fire rate of 8.75 per second, matching both required facts; the Incarnon detail is extra and does not contradict them."
+}

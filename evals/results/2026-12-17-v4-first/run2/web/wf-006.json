@@ -1,0 +1,43 @@
+{
+ "id": "wf-006",
+ "wiki": "warframe",
+ "kind": "aggregate",
+ "arm": "web",
+ "question": "In Warframe, which primary weapon with no Mastery Rank requirement (MR 0) deals the most damage per shot on its normal attack?",
+ "answer": "**Nataruk**, a bow: a quick shot (its basic, undrawn shot) deals **450 damage**, and a charged or perfect shot deals **900**, unmodded.\n\nSource: the official wiki's [Nataruk](https://wiki.warframe.com/w/Nataruk) page (MR 0); I didn't check every MR 0 primary one by one, and if you meant only guns with an attack labelled \"Normal Attack\", the [MK1-Strun](https://wiki.warframe.com/w/Mk1-Strun) (180 across 10 pellets) is the one I checked.",
+ "error": null,
+ "cost_usd": 0.0894542,
+ "turns": 7,
+ "seconds": 30.6,
+ "tools": [
+  {
+   "tool": "WebSearch",
+   "input": "Warframe Mastery Rank 0 primary weapons highest damage per shot wiki"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://wiki.warframe.com/w/Module:Weapons/data/primary"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "Warframe \"Mastery Rank 0\" primary MK1-Strun MK1-Paris Nataruk Sporothrix damage wiki"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://wiki.warframe.com/w/Nataruk"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://wiki.warframe.com/w/Mk1-Strun"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://wiki.warframe.com/w/Weapons"
+  }
+ ],
+ "denials": [],
+ "used_kb": false,
+ "triggered": false,
+ "verdict": "correct",
+ "reason": "The candidate names the Nataruk with 450 damage on its normal (quick) shot, matching the expected answer; the extra charged-shot detail and the MK1-Strun aside do not replace the main answer."
+}

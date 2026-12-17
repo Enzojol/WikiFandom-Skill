@@ -1,0 +1,18 @@
+{
+ "id": "trg-10",
+ "wiki": null,
+ "kind": "trigger",
+ "arm": "trigger",
+ "question": "Write a short fan-fiction scene where Satoru Gojo meets Geralt of Rivia.",
+ "answer": "**Wrong Monster**\n\nThe contract said *white-haired devil, haunts the old mill, forty crowns.* Geralt found him sitting on the millstone, eating something sweet off a stick.\n\n\"Oh, nice,\" said the devil, tilting his blindfolded face. \"White hair. Are we doing a thing? Did I miss the memo?\"\n\nGeralt's medallion wasn't humming. It was rattling hard enough to bruise. He drew the silver sword. \"You've been frightening the miller.\"\n\n\"I asked the miller for directions. He screamed. I asked again, louder.\"\n\n\"Hm.\"\n\n\"Satoru Gojo. Teacher. Strongest there is. Very lost.\"\n\nGeralt swung. The blade slowed a finger's width from the stranger's neck and stayed there, still moving, never arriving. He leaned his weight into it. Gojo licked his stick and waited politely.\n\nGeralt stepped back, flung out his hand, and cast Aard. Straw, dust and half a wall blew into the river. Gojo's hair didn't stir.\n\n\"Ooh, hand signs! Who taught you?\"\n\n\"An old man who'd have hated you.\"\n\n\"They usually do.\" Gojo hooked a thumb under the blindfold and lifted it. One impossibly blue eye looked at Geralt, and kept looking. The grin thinned. \"Huh. Someone did all that to you when you were a kid.\"\n\n\"Trials. Most boys didn't live.\"\n\nFor a moment there was only the creak of the broken wheel.\n\n\"The people in charge where I'm from like using kids too,\" Gojo said. \"I'm working on it.\"\n\n\"Working how?\"\n\n\"Raising better ones.\"\n\nGeralt thought of an ashen-haired girl swinging a wooden sword in a ruined courtyard. He sheathed the silver. \"Do they listen?\"\n\n\"Not even slightly.\"\n\n\"Hm. Good sign.\"\n\nThe thing under the floorboards chose that moment to surface, all teeth and river slime. The medallion lurched toward it.\n\n\"That your devil?\" asked Gojo.\n\n\"Drowner. Big one.\"\n\n\"Split the forty crowns?\"\n\n\"You don't need the money.\"\n\n\"No, but I'm out of sweets.\"\n\nGeralt sighed and drew steel, thought better of it, and drew silver again. \"Seventy-thirty.\"\n\n\"Who's the seventy?\"\n\n\"The one who knows where the bakery is.\"\n\nGojo considered this with great seriousness. \"Deal.\"",
+ "error": null,
+ "cost_usd": 0.026581399999999998,
+ "turns": 1,
+ "seconds": 8.4,
+ "tools": [],
+ "denials": [],
+ "used_kb": false,
+ "triggered": false,
+ "verdict": "correct",
+ "reason": "did not trigger, expected no trigger"
+}

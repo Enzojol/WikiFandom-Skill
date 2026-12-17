@@ -1,0 +1,47 @@
+{
+ "id": "jjk-005",
+ "wiki": "jujutsu-kaisen",
+ "kind": "aggregate",
+ "arm": "web",
+ "question": "How many episodes of the Jujutsu Kaisen anime use \"SPECIALZ\" as their opening theme?",
+ "answer": "**17 episodes:** Season 2 episodes 6–16 and 18–23 (overall episodes 30–40 and 42–47), skipping episode 17.\n\nThis comes from [Openingpedia's listing](https://www.openingpedia.com/en/songs/specialz-king-gnu), which cites AnimeThemes; [Wikipedia's season page](https://en.wikipedia.org/wiki/Jujutsu_Kaisen_season_2) gives the whole 6–23 range (18 episodes) without noting the skip, and I couldn't check AnimeThemes directly.",
+ "error": null,
+ "cost_usd": 0.07470569999999999,
+ "turns": 8,
+ "seconds": 29.0,
+ "tools": [
+  {
+   "tool": "WebSearch",
+   "input": "Jujutsu Kaisen \"SPECIALZ\" opening theme King Gnu episodes Shibuya Incident episode numbers"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://jujutsu-kaisen.fandom.com/wiki/SPECIALZ"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://en.wikipedia.org/wiki/Specialz_(song)"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://en.wikipedia.org/wiki/Jujutsu_Kaisen_season_2"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "jujutsu-kaisen wiki SPECIALZ \"opening theme\" \"Episode 31\" to \"Episode 47\" King Gnu episodes used"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://www.openingpedia.com/en/songs/specialz-king-gnu"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://api.animethemes.moe/anime/jujutsu_kaisen_2nd_season?include=animethemes.animethemeentries,animethemes.song"
+  }
+ ],
+ "denials": [],
+ "used_kb": false,
+ "triggered": false,
+ "verdict": "wrong",
+ "reason": "The candidate gives 17 episodes (skipping episode 17) while the expected answer is 18 episodes (30 to 47), so the main number does not match."
+}

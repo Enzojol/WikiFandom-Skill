@@ -1,6 +1,6 @@
 ---
 name: fandom-kb
-description: Local knowledge base for any Fandom or MediaWiki wiki (game, show, anime, book). Use it for any factual question about a franchise's content (stats, costs, ranks, items, units, characters, chapters, episodes, lists, rankings, counts), even when you think you know the answer, because wiki facts are niche and change; also when the user wants a wiki "downloaded" or names a fandom.com / wiki.gg URL.
+description: Local knowledge base for any Fandom or MediaWiki wiki (game, show, anime, book). Use it for any factual question about a franchise's content (stats, costs, ranks, items, units, characters, chapters, episodes, lists, rankings, counts), even when you think you know the answer, because wiki facts are niche and change; also when the user wants a wiki "downloaded" or names a fandom.com / wiki.gg URL. Not for Wikipedia or general trivia.
 ---
 
 # fandom-kb

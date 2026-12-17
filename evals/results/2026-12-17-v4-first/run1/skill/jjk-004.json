@@ -1,0 +1,55 @@
+{
+ "id": "jjk-004",
+ "wiki": "jujutsu-kaisen",
+ "kind": "compare",
+ "arm": "skill",
+ "question": "Which Jujutsu Kaisen manga arc has more chapters, the Shibuya Incident Arc or the Shinjuku Showdown Arc? Give the chapter ranges.",
+ "answer": "**The Shibuya Incident Arc is longer: chapters 79–137 (59 chapters), against chapters 222–271 (50 chapters) for the Shinjuku Showdown Arc.** The wiki also counts chapter 79 in Gojo's Past Arc (65–79), but Shibuya is still longer without it (58).\n\nSource: the Jujutsu Kaisen Wiki's [Story Arcs](https://jujutsu-kaisen.fandom.com/wiki/Story_Arcs) page and its arc infoboxes, from a local copy synced 2026-12-17.",
+ "error": null,
+ "cost_usd": 0.13672279999999998,
+ "turns": 11,
+ "seconds": 12.4,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py search jujutsu-kaisen \"Shibuya Incident Arc chapters\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py search jujutsu-kaisen \"Shinjuku Showdown Arc chapters\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show jujutsu-kaisen \"Story Arcs\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show jujutsu-kaisen \"Shinjuku Showdown Arc\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py search jujutsu-kaisen \"Shibuya Incident Arc infobox romaji chapters Shibuya Jihen\" --limit 3"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql jujutsu-kaisen \"SELECT name FROM sqlite_master WHERE type='table' AND name LIKE '%arc%'\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql jujutsu-kaisen \"SELECT title, chapters, url FROM story_arcs_infobox WHERE title LIKE '%Shibuya%' OR title LIKE '%Shinjuku%' OR title LIKE '%Gojo%'\""
+  }
+ ],
+ "denials": [],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "correct",
+ "reason": "The candidate gives both chapter ranges and counts matching the expected answer (79-137, 59 chapters vs 222-271, 50 chapters) and correctly identifies Shibuya as longer, with an accurate note on the chapter 79 overlap."
+}

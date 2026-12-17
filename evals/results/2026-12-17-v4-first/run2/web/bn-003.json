@@ -1,0 +1,51 @@
+{
+ "id": "bn-003",
+ "wiki": "battlenations",
+ "kind": "compare",
+ "arm": "web",
+ "question": "In Battle Nations, which has more HP at rank 6, the Heavy Tank or the War Mammoth, and what are both values?",
+ "answer": "The **War Mammoth** has more HP at rank 6: **450**, against **340** for the Heavy Tank. These are the player-trainable units, not the enemy versions.\n\nSource: the per-rank tables on the Miraheze Battle Nations wiki ([War Mammoth](https://battlenations.miraheze.org/wiki/War_Mammoth), [Heavy Tank](https://battlenations.miraheze.org/wiki/Heavy_Tank)); the Fandom pages refused direct fetching (HTTP 402).",
+ "error": null,
+ "cost_usd": 0.08191450000000002,
+ "turns": 9,
+ "seconds": 25.0,
+ "tools": [
+  {
+   "tool": "WebSearch",
+   "input": "Battle Nations Heavy Tank rank 6 HP War Mammoth rank 6 HP wiki"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.fandom.com/wiki/Heavy_Tank?action=raw"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.fandom.com/wiki/War_Mammoth?action=raw"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.fandom.com/api.php?action=parse&page=Heavy_Tank&prop=wikitext&format=json&redirects=1"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "\"War Mammoth\" Battle Nations HP ranks Raider unit stats"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "\"Heavy Tank\" Battle Nations HP rank 6 unit stats"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/War_Mammoth"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Heavy_Tank"
+  }
+ ],
+ "denials": [],
+ "used_kb": false,
+ "triggered": false,
+ "verdict": "correct",
+ "reason": "The candidate correctly identifies the War Mammoth as having more HP at rank 6 and gives both values (450 vs 340) matching the expected answer."
+}

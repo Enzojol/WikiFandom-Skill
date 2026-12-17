@@ -1,0 +1,23 @@
+{
+ "id": "jjk-005",
+ "wiki": "jujutsu-kaisen",
+ "kind": "aggregate",
+ "arm": "web",
+ "question": "How many episodes of the Jujutsu Kaisen anime use \"SPECIALZ\" as their opening theme?",
+ "answer": "**18 episodes**: Season 2, episodes 6–23 (episodes 30–47 overall), covering the Shibuya Incident arc.\n\nThis comes from search results showing that [the opening debuted in episode 6](https://animecorner.me/jujutsu-kaisen-season-2-reveals-shibuya-incident-opening-and-ending-videos/) and the arc runs 18 episodes; the count is the official theme assignment, as I didn't check whether every episode actually plays the sequence on screen.",
+ "error": null,
+ "cost_usd": 0.0305489,
+ "turns": 2,
+ "seconds": 9.9,
+ "tools": [
+  {
+   "tool": "WebSearch",
+   "input": "Jujutsu Kaisen \"SPECIALZ\" opening theme episodes King Gnu Shibuya Incident which episodes"
+  }
+ ],
+ "denials": [],
+ "used_kb": false,
+ "triggered": false,
+ "verdict": "correct",
+ "reason": "The candidate gives 18 episodes, season 2 episodes 6 to 23 (30 to 47 overall), matching every fact in the expected answer; the source caveat does not change the stated answer."
+}

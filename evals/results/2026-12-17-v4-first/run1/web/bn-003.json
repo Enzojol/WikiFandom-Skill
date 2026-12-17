@@ -1,0 +1,39 @@
+{
+ "id": "bn-003",
+ "wiki": "battlenations",
+ "kind": "compare",
+ "arm": "web",
+ "question": "In Battle Nations, which has more HP at rank 6, the Heavy Tank or the War Mammoth, and what are both values?",
+ "answer": "**The War Mammoth has more HP at rank 6: 450, against the Heavy Tank's 340** (player units, not the enemy versions).\n\nSource: search excerpts of the Battle Nations Fandom wiki's [War Mammoth](https://battlenations.fandom.com/wiki/War_Mammoth) and [Heavy Tank](https://battlenations.fandom.com/wiki/Heavy_Tank) pages; direct fetches failed (HTTP 402), so I haven't checked the full stat tables.",
+ "error": null,
+ "cost_usd": 0.0804572,
+ "turns": 6,
+ "seconds": 20.6,
+ "tools": [
+  {
+   "tool": "WebSearch",
+   "input": "Battle Nations wiki Heavy Tank rank 6 HP War Mammoth rank 6 HP"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.fandom.com/api.php?action=parse&page=Heavy_Tank&prop=wikitext&format=json&redirects=1"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.fandom.com/api.php?action=parse&page=War_Mammoth&prop=wikitext&format=json&redirects=1"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "Battle Nations \"Heavy Tank\" unit stats rank 6 HP"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "Battle Nations \"War Mammoth\" unit stats rank 6 HP"
+  }
+ ],
+ "denials": [],
+ "used_kb": false,
+ "triggered": false,
+ "verdict": "correct",
+ "reason": "The candidate correctly states the War Mammoth has more HP at rank 6 with 450 versus the Heavy Tank's 340, matching both expected values."
+}

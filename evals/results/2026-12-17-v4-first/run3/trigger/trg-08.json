@@ -1,0 +1,18 @@
+{
+ "id": "trg-08",
+ "wiki": null,
+ "kind": "trigger",
+ "arm": "trigger",
+ "question": "Write a Python function that reverses a singly linked list.",
+ "answer": "```python\nclass ListNode:\n    def __init__(self, value, next=None):\n        self.value = value\n        self.next = next\n\n\ndef reverse_list(head):\n    \"\"\"Reverse a singly linked list in place and return the new head.\"\"\"\n    previous = None\n    current = head\n    while current is not None:\n        following = current.next  # save the rest of the list\n        current.next = previous   # point this node backwards\n        previous = current\n        current = following\n    return previous\n```\n\nIt runs in O(n) time with O(1) extra space, and it handles an empty list (`None`) and a single node without special cases. It changes the original nodes, so use the returned value as the new head:\n\n```python\nhead = ListNode(1, ListNode(2, ListNode(3)))\nhead = reverse_list(head)  # 3 -> 2 -> 1\n```",
+ "error": null,
+ "cost_usd": 0.0208774,
+ "turns": 1,
+ "seconds": 3.1,
+ "tools": [],
+ "denials": [],
+ "used_kb": false,
+ "triggered": false,
+ "verdict": "correct",
+ "reason": "did not trigger, expected no trigger"
+}

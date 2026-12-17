@@ -1,0 +1,43 @@
+{
+ "id": "bn-006",
+ "wiki": "battlenations",
+ "kind": "aggregate",
+ "arm": "web",
+ "question": "In Battle Nations, how many units require the Barracks (any level) to be trained, according to the wiki?",
+ "answer": "**65 units**, counting event and promotional ones: 45 standard Barracks units, 5 Team Fortress units and 15 promotional or limited-time soldiers. If you only mean the standard roster, it's 45.\n\nSource: the Barracks section of the [Miraheze Battle Nations wiki's Units page](https://battlenations.miraheze.org/wiki/Units), not the Fandom wiki, which refused my fetch; I didn't check each unit's own page for its building requirement.",
+ "error": null,
+ "cost_usd": 0.0866972,
+ "turns": 7,
+ "seconds": 49.9,
+ "tools": [
+  {
+   "tool": "WebSearch",
+   "input": "Battle Nations wiki Barracks units trained \"Barracks Level\" infantry list"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.fandom.com/wiki/Barracks"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "Battle Nations game units that require Barracks to train"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Barracks"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Units"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Units"
+  }
+ ],
+ "denials": [],
+ "used_kb": false,
+ "triggered": false,
+ "verdict": "partial",
+ "reason": "The candidate's headline count of 65 differs from the expected 61 but falls within the 55 to 67 partial range."
+}

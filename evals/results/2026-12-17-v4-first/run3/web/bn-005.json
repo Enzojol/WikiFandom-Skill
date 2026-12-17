@@ -1,0 +1,199 @@
+{
+ "id": "bn-005",
+ "wiki": "battlenations",
+ "kind": "aggregate",
+ "arm": "web",
+ "question": "In Battle Nations, which 5 player units have the highest HP at their maximum rank? Give the HP values.",
+ "answer": "| # | Unit | Max rank | HP |\n|---|---|---|---|\n| 1 | [Tamed Mammoth Matriarch](https://battlenations.miraheze.org/wiki/Tamed_Mammoth_Matriarch) | 6 | 825 |\n| 2 | [Monster Grouper](https://battlenations.miraheze.org/wiki/Monster_Grouper) | 8 | 775 |\n| 3 | [Battleship Mammoth-Class](https://battlenations.miraheze.org/wiki/Battleship_Mammoth-Class) | 8 | 740 |\n| 4= | [Bigfoot](https://battlenations.miraheze.org/wiki/Bigfoot) | 6 | 720 |\n| 4= | [Bigfoot Shaman](https://battlenations.miraheze.org/wiki/Bigfoot_Shaman) | 7 | 720 |\n\nThese come from the community wiki on Miraheze (HP only, armor not added), and I checked likely candidates rather than every unit, so a missed one could change the list; the Fandom wiki refused my direct fetches.",
+ "error": null,
+ "cost_usd": 0.3318355,
+ "turns": 46,
+ "seconds": 107.4,
+ "tools": [
+  {
+   "tool": "WebSearch",
+   "input": "Battle Nations wiki player units highest HP max rank"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.fandom.com/wiki/Units"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.fandom.com/api.php?action=query&list=search&srsearch=hitpoints+max+rank+unit&srlimit=50&format=json"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "Battle Nations unit HP max rank tank \"Hit Points\" heaviest player unit Mammoth OR \"Heavy Tank\" OR \"Behemoth\" wiki"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "Battle Nations game highest HP units list rank 6 hit points player army"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://data.bn-db.com/"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Mega_Tank"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/w/api.php?action=query&list=search&srsearch=insource%3A%2Fhp%2F&srlimit=100&format=json"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://data.bn-db.com/data/units.json"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Units"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "battlenations.miraheze.org Battle Nations unit \"Rank 6\" HP 400 OR 500 tank OR ship OR mech player unit"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Legendary_Mammoth"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Colossus"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Mammoth_Tank"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Gold_Tank"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Tamed_Mammoth_Matriarch"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Legendary_Sandworm"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Ironclad_Battleship"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/War_Mammoth"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Specimen_e03_%27Apex_Colossus%27"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Tamed_Adult_Sandworm"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Tamed_Boar_Matriarch"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Tamed_Raptor_Lord"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Legendary_Boar"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Legendary_Raptor"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/NT-1_Mechanical_Tank"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Anti-Gravity_Tank"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Battleship-M10"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Bigfoot"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Monster_Grouper"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Units"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Bigfoot_Shaman"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Allied_Mammoth_Rider"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Battleship"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "Battle Nations player ship OR dreadnought OR boss strike reward unit max rank HP 700 battlenations.miraheze.org"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Power_Boat"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Battleship-R1"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Battleship_M10"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "Battle Nations wiki Battleship Destroyer Tactical Submarine max rank HP armor"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Navy_Ships"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Destroyer"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Young_Bigfoot"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://bn-db.com/units"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "Battle Nations \"Mammoth-Class\" battleship HP rank 8"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Battleship_Mammoth-Class"
+  }
+ ],
+ "denials": [],
+ "used_kb": false,
+ "triggered": false,
+ "verdict": "partial",
+ "reason": "The candidate gives correct HP values for Tamed Mammoth Matriarch (825), Monster Grouper (775) and Battleship Mammoth-Class (740), but it omits Portable Wall (900) and Apex Mauler (780) without explicitly excluding them, so its ranking matches neither the expected list nor the allowed alternative (it includes Tamed Mammoth Matriarch and leaves out Power Boat)."
+}

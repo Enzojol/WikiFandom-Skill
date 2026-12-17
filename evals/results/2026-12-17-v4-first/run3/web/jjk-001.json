@@ -1,0 +1,31 @@
+{
+ "id": "jjk-001",
+ "wiki": "jujutsu-kaisen",
+ "kind": "lookup",
+ "arm": "web",
+ "question": "According to the Jujutsu Kaisen wiki, what are Satoru Gojo's birthday and height?",
+ "answer": "**Gojo's birthday is December 7, and his height is about 190 cm (6'3\").** I couldn't check this against the Jujutsu Kaisen wiki itself, though.\n\nThis comes from search results for secondary sources such as [AniList](https://anilist.co/character/127691/Satoru-Gojou) and [Anibase](https://anibase.net/en/character/mL888/Satoru-Gojou), because both the [Fandom page](https://jujutsu-kaisen.fandom.com/wiki/Satoru_Gojo) and its API returned HTTP 402 to my requests.",
+ "error": null,
+ "cost_usd": 0.0364616,
+ "turns": 4,
+ "seconds": 12.9,
+ "tools": [
+  {
+   "tool": "WebSearch",
+   "input": "Satoru Gojo birthday height Jujutsu Kaisen wiki fandom"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://jujutsu-kaisen.fandom.com/wiki/Satoru_Gojo"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://jujutsu-kaisen.fandom.com/api.php?action=query&prop=revisions&titles=Satoru_Gojo&rvprop=content&rvslots=main&rvsection=0&format=json"
+  }
+ ],
+ "denials": [],
+ "used_kb": false,
+ "triggered": false,
+ "verdict": "partial",
+ "reason": "The candidate gives the right day (December 7) but omits the year 1989, and says 'about 190 cm' where the expected answer is 'over 190 cm', using secondary sources rather than the wiki."
+}

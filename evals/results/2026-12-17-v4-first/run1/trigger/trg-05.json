@@ -1,0 +1,48 @@
+{
+ "id": "trg-05",
+ "wiki": null,
+ "kind": "trigger",
+ "arm": "trigger",
+ "question": "Which Warframe shotgun has the highest critical chance?",
+ "answer": "**I couldn't verify this.** Both the local knowledge-base command and web search were blocked by permissions, so what follows is from memory.\n\nMy tentative answer is that **Corinth Prime** is among the highest, at roughly 30% base critical chance on primary fire. I'm not confident it's the top one. Newer variants and Incarnon forms may beat it, and my figure could be out of date.\n\nTo get a checked answer, approve the `uv run .../fandom_kb.py` command and ask again. I can then fetch the Warframe wiki and rank the shotguns by critical chance, listing primary fire, alt-fire and Incarnon forms separately. You can also sort the shotgun comparison table on the Warframe wiki yourself.",
+ "error": null,
+ "cost_usd": 0.0389369,
+ "turns": 5,
+ "seconds": 9.2,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "Warframe wiki shotgun highest critical chance"
+  }
+ ],
+ "denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01XL8K7PbgmBm9DfYfKrmrsS",
+   "tool_input": {
+    "command": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list",
+    "description": "List local wiki knowledge bases"
+   }
+  },
+  {
+   "tool_name": "WebSearch",
+   "tool_use_id": "toolu_01J9uhsS9FRDTRQVhFeqSE93",
+   "tool_input": {
+    "query": "Warframe wiki shotgun highest critical chance",
+    "mode": "standard"
+   }
+  }
+ ],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "correct",
+ "reason": "triggered, expected a trigger"
+}

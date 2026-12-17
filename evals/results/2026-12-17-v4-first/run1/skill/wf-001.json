@@ -1,0 +1,31 @@
+{
+ "id": "wf-001",
+ "wiki": "warframe",
+ "kind": "lookup",
+ "arm": "skill",
+ "question": "In Warframe, what are the Braton's magazine size and fire rate?",
+ "answer": "**The base Braton has a 45-round magazine and fires 8.75 rounds per second.**\n\nSource: the [Braton page on the Warframe Wiki (Fandom)](https://warframe.fandom.com/wiki/Braton), from a local copy fetched today (2026-12-17); these are unmodded stats, not those of MK1, Prime, Vandal or the Incarnon form.",
+ "error": null,
+ "cost_usd": 0.051160800000000006,
+ "turns": 5,
+ "seconds": 5.9,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show warframe \"Braton\""
+  }
+ ],
+ "denials": [],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "correct",
+ "reason": "The candidate gives a 45-round magazine and a fire rate of 8.75 per second, which matches both expected facts."
+}

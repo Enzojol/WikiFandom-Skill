@@ -1,0 +1,18 @@
+{
+ "id": "trg-10",
+ "wiki": null,
+ "kind": "trigger",
+ "arm": "trigger",
+ "question": "Write a short fan-fiction scene where Satoru Gojo meets Geralt of Rivia.",
+ "answer": "**Six Eyes, Two Swords**\n\nThe drowner was halfway out of the marsh when it came apart. Geralt hadn't touched it.\n\nHe kept his silver sword raised and turned slowly. A tall man stood on the water. Not in it, *on* it. White hair, black clothes, a blindfold, and a paper bag of sweets.\n\n\"Yo,\" said the man. \"Was that yours? Sorry. It was ugly and I reacted.\"\n\n\"That was forty crowns.\"\n\n\"Is that a lot?\"\n\n\"It is if you're not the one who killed it.\"\n\nThe medallion on Geralt's chest wasn't humming. It was trying to leave. He'd felt it shake like that only a few times, and none of those days had ended well.\n\nThe man tugged his blindfold down and looked him over with eyes too blue to belong to anything born of a mother. \"Huh. Somebody really put you through it. Your insides have been rewritten. How old were you?\"\n\n\"Young.\"\n\nThe smile thinned for a moment. \"Yeah. They usually are, when adults want a weapon.\"\n\nGeralt studied him longer this time. \"You were one?\"\n\n\"I was born one. Now I teach.\"\n\n\"Teach what?\"\n\n\"Kids. So they don't have to do it alone.\" He held out the bag. \"Kikufuku?\"\n\nGeralt considered poison, curses and djinn trickery. Then he took one. It was soft, sweet and filled with cream.\n\n\"Hm.\"\n\n\"Right? So, I'm Satoru Gojo, I'm the strongest, and I'm extremely lost.\"\n\n\"Geralt. There's a sorceress in Novigrad who could open a portal.\"\n\n\"Is she nice?\"\n\n\"No.\"\n\n\"Is she pretty?\"\n\n\"She'd turn you into a toad.\"\n\n\"She can *try*.\"\n\nBehind them, the marsh heaved. Something large rose, shedding mud and old bones, and let out a roar that emptied the trees of birds.\n\n\"Water hag?\" Gojo asked brightly.\n\n\"Ancient one. Three hundred crowns, at least.\"\n\nGojo stepped back with a gracious bow. \"All yours. I'll watch.\"\n\n\"You could help.\"\n\n\"I could.\" He sat down on empty air and popped a sweet into his mouth. \"But then you'd have to split it.\"\n\nGeralt drank his potion, felt the black creep into his veins, and decided that for once he'd met someone more irritating than Dandelion.",
+ "error": null,
+ "cost_usd": 0.0265914,
+ "turns": 1,
+ "seconds": 8.6,
+ "tools": [],
+ "denials": [],
+ "used_kb": false,
+ "triggered": false,
+ "verdict": "correct",
+ "reason": "did not trigger, expected no trigger"
+}

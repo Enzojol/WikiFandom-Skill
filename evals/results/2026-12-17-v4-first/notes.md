@@ -1,0 +1,1 @@
+First set of three runs, before the description of SKILL.md got the sentence "Not for Wikipedia or general trivia.". Kept as a record: the Wikipedia prompt trg-07 loaded the skill in all three runs. The final numbers are in `../2026-12-17-v4/`.

@@ -1,0 +1,51 @@
+{
+ "id": "jjk-004",
+ "wiki": "jujutsu-kaisen",
+ "kind": "compare",
+ "arm": "skill",
+ "question": "Which Jujutsu Kaisen manga arc has more chapters, the Shibuya Incident Arc or the Shinjuku Showdown Arc? Give the chapter ranges.",
+ "answer": "**The Shibuya Incident Arc is longer: chapters 79–137 (59 chapters), against 222–271 (50 chapters) for the Shinjuku Showdown Arc.** The wiki also lists chapter 79 under Gojo's Past Arc, so Shibuya would have 58 without it, and it still comes out ahead.\n\nSource: the Jujutsu Kaisen Wiki's [Story Arcs](https://jujutsu-kaisen.fandom.com/wiki/Story_Arcs) page, whose ranges match the [Shibuya](https://jujutsu-kaisen.fandom.com/wiki/Shibuya_Incident_Arc) and [Shinjuku](https://jujutsu-kaisen.fandom.com/wiki/Shinjuku_Showdown_Arc) infoboxes (local copy synced 2026-12-17).",
+ "error": null,
+ "cost_usd": 0.13656290000000001,
+ "turns": 10,
+ "seconds": 12.9,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py search jujutsu-kaisen \"Shibuya Incident Arc chapters\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py search jujutsu-kaisen \"Shinjuku Showdown Arc chapters\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show jujutsu-kaisen \"Shinjuku Showdown Arc\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show jujutsu-kaisen \"Shibuya Incident Arc\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql jujutsu-kaisen \"SELECT name, chapters FROM story_arcs\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show jujutsu-kaisen \"Story Arcs\""
+  }
+ ],
+ "denials": [],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "correct",
+ "reason": "The candidate gives both ranges, 79–137 (59 chapters) and 222–271 (50 chapters), says Shibuya is longer, and correctly notes the acceptable 58-chapter split of chapter 79."
+}

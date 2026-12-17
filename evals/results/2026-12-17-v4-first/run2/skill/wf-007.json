@@ -1,0 +1,97 @@
+{
+ "id": "wf-007",
+ "wiki": "warframe",
+ "kind": "multi-hop",
+ "arm": "skill",
+ "question": "In Warframe, which shotgun deals the most total damage per shot on its normal attack, and which Mastery Rank does it require?",
+ "answer": "**Exergis, at 1,620 total damage per shot (3 pellets × 540), requires Mastery Rank 8.** The values are unmodded, at close range; Tigris Prime is next at 1,560 (MR 13).\n\nSource: ranking of the shotguns' first attack in a local copy of the [Fandom Exergis page](https://warframe.fandom.com/wiki/Exergis) and other weapon pages, synced today; the official wiki (wiki.warframe.com) may be newer, and I didn't check it.",
+ "error": null,
+ "cost_usd": 0.17315579999999997,
+ "turns": 16,
+ "seconds": 30.7,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "Read",
+   "input": ""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py schema warframe"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT name, sql FROM sqlite_master WHERE type='table' AND (sql LIKE '%slash%' OR sql LIKE '%impact%' OR name LIKE '%weapon%')\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT sql, (SELECT COUNT(*) FROM weaponinfoboxautomatic) AS a, (SELECT COUNT(*) FROM weaponu17) AS b FROM sqlite_master WHERE name IN ('weaponinfoboxautomatic','weaponu17')\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py search warframe \"Module Weapons data shotgun TotalDamage\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT * FROM weaponinfoboxautomatic WHERE title IN ('Kuva Hek','Tigris Prime')\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show warframe \"Weapon Comparison/CSV\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT title, class, slot, mastery, attack1total, attack1total_num, attack1multishot, trigger, url FROM weaponinfoboxautomatic WHERE class LIKE '%shotgun%' ORDER BY attack1total_num DESC LIMIT 15\""
+  },
+  {
+   "tool": "Bash",
+   "input": "grep -iE \"shotgun|^Name\" ~/.claude/projects/~-Code--worktrees-fandom-optim-evals-results-2026-12-17-v4-run2-workdir/d3f90808-cf45-48c9-8f3e-d4c7beb8ad79/tool-results/b43gbsa64.txt | head -20; wc -l ~/.claude/projects/~-Code--worktrees-fandom-optim-evals-results-2026-12-17-v4-run2-workdir/d3f90808-cf45-48c9-8f3e-d4c7beb8ad79/tool-results/b43gbsa64.txt"
+  },
+  {
+   "tool": "Bash",
+   "input": "awk -F, '$47 ~ /Shotgun/ {print $20\"\\t\"$1\"\\t\"$3\"\\tMR\"$35\"\\t\"$47}' ~/.claude/projects/~-Code--worktrees-fandom-optim-evals-results-2026-12-17-v4-run2-workdir/d3f90808-cf45-48c9-8f3e-d4c7beb8ad79/tool-results/b43gbsa64.txt | sort -rn | head -30"
+  },
+  {
+   "tool": "Bash",
+   "input": "grep -E \"^([^,]*,){19}[0-9]{4}[^,]*,.*,(Primary|Secondary),(Shotgun|Dual Shotguns),\" ~/.claude/projects/~-Code--worktrees-fandom-optim-evals-results-2026-12-17-v4-run2-workdir/d3f90808-cf45-48c9-8f3e-d4c7beb8ad79/tool-results/b43gbsa64.txt"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show warframe \"Exergis\""
+  }
+ ],
+ "denials": [
+  {
+   "tool_name": "Read",
+   "tool_use_id": "toolu_01MqupoTEwN61eq5uzfXh9td",
+   "tool_input": {
+    "file_path": "<repo>/skills/fandom-kb/references/cli.md"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01RUJabhSVQNwp7jqi9YdGrE",
+   "tool_input": {
+    "command": "awk -F, '$47 ~ /Shotgun/ {print $20\"\\t\"$1\"\\t\"$3\"\\tMR\"$35\"\\t\"$47}' ~/.claude/projects/~-Code--worktrees-fandom-optim-evals-results-2026-12-17-v4-run2-workdir/d3f90808-cf45-48c9-8f3e-d4c7beb8ad79/tool-results/b43gbsa64.txt | sort -rn | head -30"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01StAceFsMLefJFXxppfSsaX",
+   "tool_input": {
+    "command": "grep -E \"^([^,]*,){19}[0-9]{4}[^,]*,.*,(Primary|Secondary),(Shotgun|Dual Shotguns),\" ~/.claude/projects/~-Code--worktrees-fandom-optim-evals-results-2026-12-17-v4-run2-workdir/d3f90808-cf45-48c9-8f3e-d4c7beb8ad79/tool-results/b43gbsa64.txt"
+   }
+  }
+ ],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "correct",
+ "reason": "The candidate names Exergis with 1,620 damage per shot and Mastery Rank 8, matching all expected facts, and mentions Tigris Prime only as the runner-up rather than as the answer."
+}

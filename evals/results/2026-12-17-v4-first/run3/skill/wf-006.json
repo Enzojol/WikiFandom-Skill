@@ -1,0 +1,98 @@
+{
+ "id": "wf-006",
+ "wiki": "warframe",
+ "kind": "aggregate",
+ "arm": "skill",
+ "question": "In Warframe, which primary weapon with no Mastery Rank requirement (MR 0) deals the most damage per shot on its normal attack?",
+ "answer": "**Nataruk**: its uncharged Quick Shot does **450 damage**, and a full Charged or Perfect Shot does 900 (base values, no mods or crits).\n\nSource: the wiki's [Weapon Comparison/CSV](https://warframe.fandom.com/wiki/Weapon_Comparison/CSV) (local copy fetched 2026-12-17); I left out Artemis Bow and Artemis Bow Prime, which are Ivara's ability weapons, and if you meant only attacks literally labelled \"Normal Attack\", the answer is MK1-Strun at 180 with all 10 pellets hitting.",
+ "error": null,
+ "cost_usd": 0.13443010000000002,
+ "turns": 18,
+ "seconds": 41.1,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "Read",
+   "input": ""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py schema warframe"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py search warframe \"Module Weapons data primary Mastery 0\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT name FROM sqlite_master WHERE type IN ('table','view')\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT title, length(text), substr(text,1,1500) FROM pages WHERE title LIKE 'Weapon Comparison%'\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py schema warframe weaponinfoboxautomatic"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT name, sql FROM sqlite_master WHERE name='pages'\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show warframe \"Weapon Comparison/CSV\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT name FROM pragma_table_info('pages')\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"WITH RECURSIVE s(line,rest) AS (SELECT '', body || char(10) FROM pages_fts WHERE title='Weapon Comparison/CSV' UNION ALL SELECT substr(rest,1,instr(rest,char(10))-1), substr(rest,instr(rest,char(10))+1) FROM s WHERE rest<>'') SELECT line FROM s WHERE line LIKE '%Name,%Trigger%' OR line LIKE '''Braton'',%' LIMIT 6\""
+  },
+  {
+   "tool": "Bash",
+   "input": "F=~/.claude/projects/~-Code--worktrees-fandom-optim-evals-results-2026-12-17-v4-run3-workdir/22658a67-6848-40f7-88da-0aacaafc7cb2/tool-results/baqcm23ha.txt; grep -n -m8 -E \"Name.*Trigger|Braton\" \"$F\""
+  },
+  {
+   "tool": "Bash",
+   "input": "grep -n -m8 -E \"Name.*Trigger|Braton\" ~/.claude/projects/~-Code--worktrees-fandom-optim-evals-results-2026-12-17-v4-run3-workdir/22658a67-6848-40f7-88da-0aacaafc7cb2/tool-results/baqcm23ha.txt"
+  },
+  {
+   "tool": "Bash",
+   "input": "python3 -I -c '\nimport csv,sys\nL=open(sys.argv[1]).read().splitlines()\nh=L[165].split(\",\")\nR=[dict(zip(h,r)) for r in csv.reader(L[166:],quotechar=chr(39)) if len(r)==len(h)]\nS=[r for r in R if r[\"Slot\"]==\"Primary\" and r[\"Mastery\"]==\"0\" and r[\"AttackName\"]==\"Normal Attack\"]\nprint(len(R),len(S))\nfor r in sorted(S,key=lambda r:-float(r[\"TotalDamage\"]))[:8]: print([r[k] for k in (\"Name\",\"Class\",\"Trigger\",\"BaseDamage\",\"Multishot\",\"TotalDamage\",\"AvgShotDmg\",\"ChargeTime\")])\nprint(\"--any attack\")\nfor r in sorted([r for r in R if r[\"Slot\"]==\"Primary\" and r[\"Mastery\"]==\"0\"],key=lambda r:-float(r[\"TotalDamage\"]))[:8]: print([r[k] for k in (\"Name\",\"AttackName\",\"TotalDamage\",\"AvgShotDmg\")])\n' ~/.claude/projects/~-Code--worktrees-fandom-optim-evals-results-2026-12-17-v4-run3-workdir/22658a67-6848-40f7-88da-0aacaafc7cb2/tool-results/baqcm23ha.txt"
+  },
+  {
+   "tool": "Bash",
+   "input": "python3 -I -c '\nimport csv,sys\nL=open(sys.argv[1]).read().splitlines()\nh=L[165].split(\",\")\nR=[dict(zip(h,r)) for r in csv.reader(L[166:],quotechar=chr(39)) if len(r)==len(h)]\nS={}\nfor r in R:\n  if r[\"Slot\"]==\"Primary\" and r[\"Mastery\"]==\"0\": S.setdefault(r[\"Name\"],[]).append((r[\"AttackName\"],r[\"TotalDamage\"]))\nfor k,v in S.items(): print(k,v)\n' ~/.claude/projects/~-Code--worktrees-fandom-optim-evals-results-2026-12-17-v4-run3-workdir/22658a67-6848-40f7-88da-0aacaafc7cb2/tool-results/baqcm23ha.txt"
+  }
+ ],
+ "denials": [
+  {
+   "tool_name": "Read",
+   "tool_use_id": "toolu_01D6xvXsgemX8enLwqzCq2Uk",
+   "tool_input": {
+    "file_path": "<repo>/skills/fandom-kb/references/cli.md"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01Ad9bqTzTU1X4u11LarF72J",
+   "tool_input": {
+    "command": "F=~/.claude/projects/~-Code--worktrees-fandom-optim-evals-results-2026-12-17-v4-run3-workdir/22658a67-6848-40f7-88da-0aacaafc7cb2/tool-results/baqcm23ha.txt; grep -n -m8 -E \"Name.*Trigger|Braton\" \"$F\""
+   }
+  }
+ ],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "correct",
+ "reason": "The candidate names Nataruk with 450 damage on its uncharged shot, matching the expected answer, and the extra details (charged values, alternative interpretation) do not contradict it."
+}

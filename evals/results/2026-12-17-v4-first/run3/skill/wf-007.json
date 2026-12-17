@@ -1,0 +1,83 @@
+{
+ "id": "wf-007",
+ "wiki": "warframe",
+ "kind": "multi-hop",
+ "arm": "skill",
+ "question": "In Warframe, which shotgun deals the most total damage per shot on its normal attack, and which Mastery Rank does it require?",
+ "answer": "**Exergis**, at 1,620 total damage per shot (3 pellets × 540), requiring **Mastery Rank 8**. Tigris Prime is next at 1,560.\n\nSource: I ranked the shotguns in the [Fandom weapon CSV](https://warframe.fandom.com/wiki/Weapon_Comparison/CSV) (unmodded, excluding alt-fires and explosions) and confirmed Exergis on the [official wiki](https://wiki.warframe.com/w/Exergis), though I didn't re-rank newer shotguns there, such as Vondar, that the Fandom data may lack.",
+ "error": null,
+ "cost_usd": 0.20051420000000003,
+ "turns": 16,
+ "seconds": 37.8,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "Read",
+   "input": ""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py schema warframe"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT name, sql FROM sqlite_master WHERE type='table' AND (name LIKE '%weapon%' OR sql LIKE '%trigger%' OR sql LIKE '%pellet%')\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py search warframe \"shotgun total damage mastery rank Module Weapons data\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT sql, name FROM sqlite_master WHERE name IN ('weaponinfoboxautomatic','weaponu17','pages')\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show warframe \"Weapon Comparison/CSV\""
+  },
+  {
+   "tool": "Bash",
+   "input": "grep -nE \"Multishot|PelletName|Slot|Class|Mastery|^'?Name,|^Name\" ~/.claude/projects/~-Code--worktrees-fandom-optim-evals-results-2026-12-17-v4-run3-workdir/52fef14d-4ac3-4216-b6ea-f7d180f0e53e/tool-results/b1zbk6qu4.txt | head -40; grep -nE \"^'?(Kuva Kohm|Tenet Arca Plasmor|Arca Plasmor|Vaykor Hek|Kuva Drakgoon|Tigris Prime|Sancti|Hek|Exergis|Kuva Sobek|Corinth|Phantasma|Cedo|Sobek|Strun|Coda|Kuva Hek|Sweeping)\" ~/.claude/projects/~-Code--worktrees-fandom-optim-evals-results-2026-12-17-v4-run3-workdir/52fef14d-4ac3-4216-b6ea-f7d180f0e53e/tool-results/b1zbk6qu4.txt | head -60"
+  },
+  {
+   "tool": "Bash",
+   "input": "python3 -I -c '\nimport sys,csv\nL=open(sys.argv[1]).read().splitlines()\nh=None;r=[]\nfor l in L:\n    if l.startswith(\"Name,Trigger,\"): h=l.split(\",\");continue\n    if h:\n        v=next(csv.reader([l],quotechar=chr(39)),[])\n        if len(v)==len(h):\n            d=dict(zip(h,v))\n            if \"Shotgun\" in d[\"Class\"]: r.append(d)\nr.sort(key=lambda d:-float(d[\"TotalDamage\"]))\nfor d in r[:25]: print(*[d[k] for k in \"Name AttackName BaseDamage Multishot TotalDamage Mastery Slot Class\".split()],sep=\" | \")\n' ~/.claude/projects/~-Code--worktrees-fandom-optim-evals-results-2026-12-17-v4-run3-workdir/52fef14d-4ac3-4216-b6ea-f7d180f0e53e/tool-results/b1zbk6qu4.txt"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show warframe \"Exergis\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show warframe \"Tigris Prime\""
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://wiki.warframe.com/w/Exergis"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "Warframe highest damage per shot shotgun 2026 wiki.warframe.com total damage Mastery Rank"
+  }
+ ],
+ "denials": [
+  {
+   "tool_name": "Read",
+   "tool_use_id": "toolu_01RVc9NuGgkTN6iyLk5tTNej",
+   "tool_input": {
+    "file_path": "<repo>/skills/fandom-kb/references/cli.md"
+   }
+  }
+ ],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "correct",
+ "reason": "The candidate names Exergis with 1,620 damage per shot and Mastery Rank 8, and mentions Tigris Prime only as the runner-up, not as the answer."
+}

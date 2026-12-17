@@ -1,0 +1,91 @@
+{
+ "id": "wf-005",
+ "wiki": "warframe",
+ "kind": "aggregate",
+ "arm": "skill",
+ "question": "In Warframe, which primary weapons have a 50% critical chance on their normal attack?",
+ "answer": "**Dread, Kuva Chakkhurr, Lenz and Prisma Lenz** have a 50% base critical chance on their first-listed attack, which I've taken as the \"normal\" one. Nataruk isn't included: its Quick Shot is 20%, though its Charged Shot is 50%.\n\nSource: the weapon infoboxes in a local copy of the WARFRAME Wiki synced today (all 184 primary entries had a crit value), for [Dread](https://warframe.fandom.com/wiki/Dread), [Kuva Chakkhurr](https://warframe.fandom.com/wiki/Kuva_Chakkhurr), [Lenz](https://warframe.fandom.com/wiki/Lenz) and [Prisma Lenz](https://warframe.fandom.com/wiki/Prisma_Lenz).",
+ "error": null,
+ "cost_usd": 0.11873399999999999,
+ "turns": 18,
+ "seconds": 29.7,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "Read",
+   "input": ""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py schema warframe"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"select name, sql from sqlite_master where sql like '%crit%'\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py search warframe \"Module Weapons data primary CritChance\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show warframe \"Weapon Comparison/CSV\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"select sql from sqlite_master where name in ('weaponinfoboxautomatic','weaponu17','infobox','companionbox')\""
+  },
+  {
+   "tool": "Grep",
+   "input": ""
+  },
+  {
+   "tool": "Bash",
+   "input": "python3 -I -c '\nimport sys\nL=open(sys.argv[1]).read().split(\"\\n\")\nfor i,l in enumerate(L[160:175],161): print(i,len(l),l[:700])\n' ~/.claude/projects/~-Code--worktrees-fandom-optim-evals-results-2026-12-17-v4-run3-workdir/3e8538d6-5f47-4176-ba75-8d7bb58bc718/tool-results/bncdeuhdz.txt"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"select title, substr(content,1,3000) from pages_fts where title in ('Soma Prime','Lanka') or title like 'Module:Weapons%'\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"select * from weaponinfoboxautomatic limit 3\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"select slot, attack1critchance, count(*) from weaponinfoboxautomatic where slot like '%Primary%' and (attack1critchance like '%50%' or attack1critchance is null) group by 1,2\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"select title, class, attack1critchance, url from weaponinfoboxautomatic where slot like '%Primary%' and attack1critchance like '%50.0%' or slot like '%Primary%' and attack1critchance like '50%' order by title\""
+  },
+  {
+   "tool": "Bash",
+   "input": "python3 -I -c '\nimport sys,csv\nL=open(sys.argv[1]).read().split(\"\\n\")\nh=L[165].split(\",\")\nseen={}\nfor l in L[166:]:\n    r=next(csv.reader([l],quotechar=chr(39)),[])\n    if len(r)!=len(h): continue\n    d=dict(zip(h,r))\n    if d[\"Slot\"]==\"Primary\": seen.setdefault(d[\"Name\"],[]).append((d[\"AttackName\"],d[\"CritChance\"]))\nprint(len(seen))\nfor n,a in seen.items():\n    if any(abs(float(c)-0.5)<1e-6 for _,c in a): print(n,a)\n' ~/.claude/projects/~-Code--worktrees-fandom-optim-evals-results-2026-12-17-v4-run3-workdir/3e8538d6-5f47-4176-ba75-8d7bb58bc718/tool-results/bncdeuhdz.txt"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"select count(*) n, count(attack1critchance) with_cc from weaponinfoboxautomatic where slot like '%Primary%'\""
+  }
+ ],
+ "denials": [
+  {
+   "tool_name": "Read",
+   "tool_use_id": "toolu_01AsYqmjyLGy92NuRh8DGSGU",
+   "tool_input": {
+    "file_path": "<repo>/skills/fandom-kb/references/cli.md"
+   }
+  }
+ ],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "correct",
+ "reason": "The candidate lists all four expected weapons (Dread, Lenz, Prisma Lenz, Kuva Chakkhurr) with 50% critical chance on the normal attack and correctly excludes Nataruk, whose 50% applies only to its charged shot."
+}

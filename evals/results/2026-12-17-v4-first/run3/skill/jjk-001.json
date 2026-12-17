@@ -1,0 +1,31 @@
+{
+ "id": "jjk-001",
+ "wiki": "jujutsu-kaisen",
+ "kind": "lookup",
+ "arm": "skill",
+ "question": "According to the Jujutsu Kaisen wiki, what are Satoru Gojo's birthday and height?",
+ "answer": "**Satoru Gojo's birthday is December 7, 1989, and their height is over 190 cm (over 6'3\").**\n\nSource: the character infobox on the [Jujutsu Kaisen Wiki's Satoru Gojo page](https://jujutsu-kaisen.fandom.com/wiki/Satoru_Gojo), from a local copy fetched today (2026-12-17).",
+ "error": null,
+ "cost_usd": 0.03954010000000001,
+ "turns": 5,
+ "seconds": 5.7,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show jujutsu-kaisen \"Satoru Gojo\""
+  }
+ ],
+ "denials": [],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "correct",
+ "reason": "The candidate gives both required facts, birthday December 7, 1989 and height over 190 cm, matching the expected answer."
+}

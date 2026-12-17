@@ -1,0 +1,95 @@
+{
+ "id": "wf-005",
+ "wiki": "warframe",
+ "kind": "aggregate",
+ "arm": "skill",
+ "question": "In Warframe, which primary weapons have a 50% critical chance on their normal attack?",
+ "answer": "**Four primary weapons have a 50% critical chance on their normal (first-listed) attack:**\n\n- [Dread](https://warframe.fandom.com/wiki/Dread) (bow)\n- [Kuva Chakkhurr](https://warframe.fandom.com/wiki/Kuva_Chakkhurr) (rifle)\n- [Lenz](https://warframe.fandom.com/wiki/Lenz) (bow)\n- [Prisma Lenz](https://warframe.fandom.com/wiki/Prisma_Lenz) (bow)\n\nNataruk is left out because only its second listed attack, the charged shot, is 50% (the first is 20%); this comes from the weapon infoboxes in a local copy of the WARFRAME Fandom wiki synced today (2026-12-17, CC BY-SA), not counting modular Kitguns or exalted weapons.",
+ "error": null,
+ "cost_usd": 0.1830212,
+ "turns": 19,
+ "seconds": 29.2,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "Read",
+   "input": ""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py schema warframe"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT name FROM sqlite_master WHERE type='table' AND (name LIKE '%weapon%' OR name LIKE '%module%')\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py search warframe \"primary weapon critical chance 50% comparison\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT title, COUNT(*) FROM pages WHERE title LIKE 'Module:%' OR title LIKE '%Comparison%' GROUP BY title LIMIT 60\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py schema warframe weaponinfoboxautomatic"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show warframe \"Weapon Comparison/Primary\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT m.name, p.name AS col, p.type FROM sqlite_master m JOIN pragma_table_info(m.name) p WHERE m.name IN ('weaponinfoboxautomatic','weaponu17')\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show warframe \"Buzlok\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py search warframe \"Module:Weapons/data primary CritChance\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT title, class, slot, trigger, attack1critchance c1, attack2critchance c2, attack3critchance c3, attack4critchance c4, attack1shottype s1, attack2shottype s2, url FROM weaponinfoboxautomatic WHERE slot LIKE '%Primary%' AND slot NOT LIKE '%Arch%' AND 50 IN (attack1critchance, attack2critchance, attack3critchance, attack4critchance) ORDER BY title\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT p.title FROM pages p WHERE p.categories LIKE '%Primary Weapons%' AND p.title NOT IN (SELECT title FROM weaponinfoboxautomatic) ORDER BY 1\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT * FROM weaponu17 LIMIT 5\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show warframe \"Nataruk\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT p.title, w.slot, w.attack1critchance c1 FROM pages p LEFT JOIN weaponinfoboxautomatic w ON w.title=p.title WHERE p.categories LIKE '%Primary Weapons%' AND (w.slot IS NULL OR w.slot<>'Primary' OR w.attack1critchance IS NULL)\""
+  }
+ ],
+ "denials": [
+  {
+   "tool_name": "Read",
+   "tool_use_id": "toolu_01VSPM3T9hpLgenZsiScL8Uc",
+   "tool_input": {
+    "file_path": "<repo>/skills/fandom-kb/references/cli.md"
+   }
+  }
+ ],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "correct",
+ "reason": "The candidate lists all four expected weapons (Dread, Lenz, Prisma Lenz, Kuva Chakkhurr) with no incorrect additions, and correctly excludes Nataruk whose 50% applies only to its charged attack."
+}

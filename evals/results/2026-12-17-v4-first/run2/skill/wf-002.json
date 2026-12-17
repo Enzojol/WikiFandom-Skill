@@ -1,0 +1,35 @@
+{
+ "id": "wf-002",
+ "wiki": "warframe",
+ "kind": "lookup",
+ "arm": "skill",
+ "question": "In Warframe, which Mastery Rank is required to use the Tigris Prime?",
+ "answer": "**You need Mastery Rank 13 to use the Tigris Prime.**\n\nSource: the \"Mastery\" field in the infobox of the [Tigris Prime page on the Warframe Fandom wiki](https://warframe.fandom.com/wiki/Tigris_Prime), from a local copy fetched today (2026-12-17).",
+ "error": null,
+ "cost_usd": 0.0548458,
+ "turns": 6,
+ "seconds": 6.8,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py search warframe \"Tigris Prime\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show warframe \"Tigris Prime\""
+  }
+ ],
+ "denials": [],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "correct",
+ "reason": "The candidate states Mastery Rank 13, matching the expected answer exactly."
+}

@@ -1,0 +1,109 @@
+{
+ "id": "wf-005",
+ "wiki": "warframe",
+ "kind": "aggregate",
+ "arm": "skill",
+ "question": "In Warframe, which primary weapons have a 50% critical chance on their normal attack?",
+ "answer": "**Dread, Kuva Chakkhurr, Lenz and Prisma Lenz** have a 50% base critical chance on their normal attack.\n\n- **Dread:** both uncharged and charged shots.\n- **Kuva Chakkhurr:** the direct hit and its explosion.\n- **Lenz and Prisma Lenz:** the arrow, initial blast and bubble collapse.\n\n**Borderline:** Nataruk is 50% only on a charged shot (20% quick shot, 60% perfect shot), so count it if you mean a charged shot. I left out Paris Prime, which is 45% uncharged and charged; only its third listed attack is 50%.\n\nThese are unmodded values from the [WARFRAME Wiki](https://warframe.fandom.com) weapon pages ([Dread](https://warframe.fandom.com/wiki/Dread), [Kuva Chakkhurr](https://warframe.fandom.com/wiki/Kuva_Chakkhurr), [Lenz](https://warframe.fandom.com/wiki/Lenz), [Prisma Lenz](https://warframe.fandom.com/wiki/Prisma_Lenz)), synced 2026-12-17 and cross-checked against its [comparison CSV](https://warframe.fandom.com/wiki/Weapon_Comparison/CSV), which doesn't list Prisma Lenz.",
+ "error": null,
+ "cost_usd": 0.1919831,
+ "turns": 19,
+ "seconds": 34.4,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "Read",
+   "input": ""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py schema warframe"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py search warframe \"Module Weapons data primary CritChance\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT name FROM sqlite_master WHERE type='table'\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show warframe \"Soma Prime\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT * FROM weaponinfoboxautomatic WHERE title='Soma Prime' LIMIT 1\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT title, class, trigger, attack1critchance AS c1, attack2critchance AS c2, attack3critchance AS c3, attack4critchance AS c4, attack5critchance AS c5, url FROM weaponinfoboxautomatic WHERE slot='Primary' AND (attack1critchance=50 OR attack2critchance=50 OR attack3critchance=50 OR attack4critchance=50 OR attack5critchance=50) ORDER BY title\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT name FROM pragma_table_info('pages')\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show warframe \"Weapon Comparison/CSV\""
+  },
+  {
+   "tool": "Bash",
+   "input": "grep -nE \"Name,|^'?(Dread|Kuva Chakkhurr|Lenz|Nataruk|Paris Prime|Prisma Lenz)'?,\" ~/.claude/projects/~-Code--worktrees-fandom-optim-evals-results-2026-12-17-v4-run1-workdir/a2fdc534-1d66-4e89-8b3f-3b0a88832077/tool-results/b3y6ldtlp.txt"
+  },
+  {
+   "tool": "Bash",
+   "input": "awk -F, 'NR>166 && NR<1100 && $21==0.5 && $(NF-8)==\"Primary\" {print $1\" | \"$3\" | \"$2}' ~/.claude/projects/~-Code--worktrees-fandom-optim-evals-results-2026-12-17-v4-run1-workdir/a2fdc534-1d66-4e89-8b3f-3b0a88832077/tool-results/b3y6ldtlp.txt"
+  },
+  {
+   "tool": "Bash",
+   "input": "awk -F, -v OFS=';' 'NR>166 && NR<1100 && $21==0.5 && $(NF-8)==\"Primary\" {print $1,$3,$2}' ~/.claude/projects/~-Code--worktrees-fandom-optim-evals-results-2026-12-17-v4-run1-workdir/a2fdc534-1d66-4e89-8b3f-3b0a88832077/tool-results/b3y6ldtlp.txt"
+  },
+  {
+   "tool": "Grep",
+   "input": ""
+  },
+  {
+   "tool": "Grep",
+   "input": ""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT title, attack1critchance, attack2critchance, attack3critchance, attack1chargetime, attack2chargetime, attack1total, attack2total, attack3total, introduced FROM weaponinfoboxautomatic WHERE title IN ('Paris Prime','Prisma Lenz','Lenz','Dread')\""
+  }
+ ],
+ "denials": [
+  {
+   "tool_name": "Read",
+   "tool_use_id": "toolu_013dDjFpiWDfKdCCWN4V4znR",
+   "tool_input": {
+    "file_path": "<repo>/skills/fandom-kb/references/cli.md"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01Ai2PYLUmKhzCgh1Zfm8XjJ",
+   "tool_input": {
+    "command": "awk -F, 'NR>166 && NR<1100 && $21==0.5 && $(NF-8)==\"Primary\" {print $1\" | \"$3\" | \"$2}' ~/.claude/projects/~-Code--worktrees-fandom-optim-evals-results-2026-12-17-v4-run1-workdir/a2fdc534-1d66-4e89-8b3f-3b0a88832077/tool-results/b3y6ldtlp.txt"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01GbFVPb8Jm5dBqyHVqUgLEz",
+   "tool_input": {
+    "command": "awk -F, -v OFS=';' 'NR>166 && NR<1100 && $21==0.5 && $(NF-8)==\"Primary\" {print $1,$3,$2}' ~/.claude/projects/~-Code--worktrees-fandom-optim-evals-results-2026-12-17-v4-run1-workdir/a2fdc534-1d66-4e89-8b3f-3b0a88832077/tool-results/b3y6ldtlp.txt"
+   }
+  }
+ ],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "correct",
+ "reason": "The candidate lists all four expected weapons (Dread, Lenz, Prisma Lenz, Kuva Chakkhurr) as the answer, and only mentions Nataruk as a separately flagged borderline charged-shot case rather than including it in the answer."
+}

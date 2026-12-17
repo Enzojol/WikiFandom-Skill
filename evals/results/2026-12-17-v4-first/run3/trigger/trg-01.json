@@ -1,0 +1,59 @@
+{
+ "id": "trg-01",
+ "wiki": null,
+ "kind": "trigger",
+ "arm": "trigger",
+ "question": "What is the Heavy Tank's HP at max rank in Battle Nations?",
+ "answer": "I couldn't look up the Heavy Tank's max-rank HP, so I don't have a number to give you. I'd rather not quote one from memory, because wiki stats like this are easy to get wrong.\n\nAll three ways I tried were blocked:\n- **Local knowledge base:** the command to list it needed approval that wasn't granted.\n- **Web search:** I don't have permission to use it.\n- **Reading the saved files directly:** `~/.fandom-kb` is outside the folder I'm allowed to read.\n\nTo get the answer, you can approve this command, or run it yourself to see whether the Battle Nations wiki is already saved:\n\n```\nuv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list\n```\n\nIf it's listed, the next step is the same command ending in `search <wiki> \"Heavy Tank\"` instead of `list`, using the wiki name that `list` shows. If it isn't listed, the wiki has to be fetched first, which I can do once the command is allowed.",
+ "error": null,
+ "cost_usd": 0.041882300000000004,
+ "turns": 6,
+ "seconds": 9.1,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "Battle Nations wiki \"Heavy Tank\" HP max rank stats"
+  },
+  {
+   "tool": "Glob",
+   "input": ""
+  }
+ ],
+ "denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01GWPWXM1RWgksbtqNnHYMFr",
+   "tool_input": {
+    "command": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+   }
+  },
+  {
+   "tool_name": "WebSearch",
+   "tool_use_id": "toolu_01HMuVSPPewnKpxtYiJZWzuQ",
+   "tool_input": {
+    "query": "Battle Nations wiki \"Heavy Tank\" HP max rank stats",
+    "mode": "standard"
+   }
+  },
+  {
+   "tool_name": "Glob",
+   "tool_use_id": "toolu_01BueSnhiRudErXfXGy6JWWd",
+   "tool_input": {
+    "pattern": "**/*Heavy*Tank*",
+    "path": "~/.fandom-kb"
+   }
+  }
+ ],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "correct",
+ "reason": "triggered, expected a trigger"
+}

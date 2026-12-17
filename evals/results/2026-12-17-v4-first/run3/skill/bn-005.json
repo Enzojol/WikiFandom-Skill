@@ -1,0 +1,63 @@
+{
+ "id": "bn-005",
+ "wiki": "battlenations",
+ "kind": "aggregate",
+ "arm": "skill",
+ "question": "In Battle Nations, which 5 player units have the highest HP at their maximum rank? Give the HP values.",
+ "answer": "| # | Unit | HP at max rank |\n|---|---|---|\n| 1 | Tamed Mammoth Matriarch (promotional) | 825 |\n| 2 | Specimen i02 \"Apex Mauler\" | 780 |\n| 3 | Monster Grouper | 775 |\n| 4 | Battleship Mammoth-Class | 740 |\n| 5 (tie) | Bigfoot, Bigfoot Shaman, Specimen i01 \"Mauler\" | 720 |\n\nI left out the Portable Wall (900) and the Buoy (725) because they are deployable objects rather than combat units; counting them would change the list.\n\nSource: the rank-by-rank HP tables on the [Battle Nations Wiki](https://battlenations.fandom.com/wiki/Tamed_Mammoth_Matriarch) (each unit has its own page), from a local copy last synced 2026-11-26.",
+ "error": null,
+ "cost_usd": 0.14146790000000004,
+ "turns": 11,
+ "seconds": 19.4,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "Read",
+   "input": ""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py schema battlenations"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql battlenations \"SELECT title, field, value FROM template_values WHERE template LIKE 'UnitRanksBox' AND field='hp' LIMIT 8\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql battlenations \"WITH RECURSIVE s(title,v,rest,n) AS (SELECT title, NULL, value||';', 0 FROM template_values WHERE template='UnitRanksBox' AND field='hp' UNION ALL SELECT title, CAST(REPLACE(TRIM(substr(rest,1,instr(rest,';')-1)),',','') AS INTEGER), substr(rest,instr(rest,';')+1), n+(TRIM(substr(rest,1,instr(rest,';')-1))<>'') FROM s WHERE rest<>'') SELECT s.title, MAX(v) AS maxhp, MAX(n) AS ranks, (SELECT group_concat(DISTINCT affiliation) FROM unitinfobox u WHERE u.title=s.title) AS aff, (SELECT group_concat(DISTINCT ut) FROM unitinfobox u WHERE u.title=s.title) AS ut, (SELECT group_concat(category,'; ') FROM categories c WHERE c.title=s.title) AS cats, (SELECT url FROM pages p WHERE p.title=s.title) AS url FROM s GROUP BY s.title ORDER BY maxhp DESC LIMIT 30\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql battlenations \"SELECT title, affiliation, ut, hp FROM unitinfobox WHERE hp>=600 AND title NOT IN (SELECT title FROM template_values WHERE template='UnitRanksBox' AND field='hp') AND title IN (SELECT title FROM unitprofile) ORDER BY hp DESC LIMIT 30\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql battlenations \"SELECT p.title, (SELECT group_concat(field||'='||value,' | ') FROM template_values t WHERE t.title=p.title AND t.template IN ('UnitProfile','UnitInfobox') AND field IN ('unit type','ut','affiliation','building required','other requirements','limit','notes','enemylevel','hp')) AS info, (SELECT group_concat(category,'; ') FROM categories c WHERE c.title=p.title) AS cats FROM pages p WHERE p.title IN ('Portable Wall','Tamed Mammoth Matriarch','Specimen i02 \\\"Apex Mauler\\\"','Monster Grouper','Battleship Mammoth-Class','Buoy','Specimen i01 \\\"Mauler\\\"','Bigfoot Shaman','Bigfoot','Power Boat','Legendary Mammoth','AD7 Bigfoot SkyBus')\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show battlenations \"Tamed Mammoth Matriarch\""
+  }
+ ],
+ "denials": [
+  {
+   "tool_name": "Read",
+   "tool_use_id": "toolu_016YeKeFKrLCU6834s1eiGcr",
+   "tool_input": {
+    "file_path": "<repo>/skills/fandom-kb/references/cli.md"
+   }
+  }
+ ],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "partial",
+ "reason": "The candidate correctly gives Tamed Mammoth Matriarch 825, Apex Mauler 780, Monster Grouper 775 and Battleship Mammoth-Class 740, and names Portable Wall 900, but leaves the Wall out of the ranking; it also keeps the units with no building requirement, so it matches neither the expected list nor the accepted alternative (which has Bigfoot, Bigfoot Shaman and Power Boat but not Specimen i01)."
+}

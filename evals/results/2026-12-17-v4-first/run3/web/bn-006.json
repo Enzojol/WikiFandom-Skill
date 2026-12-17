@@ -1,0 +1,51 @@
+{
+ "id": "bn-006",
+ "wiki": "battlenations",
+ "kind": "aggregate",
+ "arm": "web",
+ "question": "In Battle Nations, how many units require the Barracks (any level) to be trained, according to the wiki?",
+ "answer": "**I couldn't get the exact total. I found at least 22 units that require the Barracks, and there are probably more.**\n\nThis comes from search summaries of individual [Battle Nations wiki](https://battlenations.fandom.com/wiki/Barracks) pages; direct fetches were refused (HTTP 402), so I never saw the full Barracks unit list.\n\nThe 22: Trooper, Shock Trooper, Grenadier, Big Game Hunter, Hunter, Mortar Team, Gunner, Arsonist, Riot Trooper, Junior Officer, Sharpshooter, Ranger, Saboteur, Flame Trooper, Sniper, Bazooka Squad, Armadillo, Demolitionist, Commando, Lightning Trooper, Cryo Trooper and Veteran.",
+ "error": null,
+ "cost_usd": 0.13642719999999997,
+ "turns": 9,
+ "seconds": 43.4,
+ "tools": [
+  {
+   "tool": "WebSearch",
+   "input": "Battle Nations wiki Barracks units trained \"Barracks\" requirement list infantry"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.fandom.com/wiki/Barracks"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "Battle Nations wiki unit \"Barracks\" level required to train"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.fandom.com/api.php?action=query&list=search&srsearch=%22Barracks+level%22&srlimit=100&format=json"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "Battle Nations Barracks building page list of units trained at Barracks"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "Battle Nations Sniper, Mortar Team, Officer, Medic, Gunner: Barracks level required"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "Battle Nations high level infantry Trooper \"Barracks level\" 8 9 10 12 unit"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "Battle Nations Units page infantry list trained in Barracks: Lightning Trooper, Arsonist, Big Game Hunter, Sergeant, Laser Trooper, Zombie, Guard"
+  }
+ ],
+ "denials": [],
+ "used_kb": false,
+ "triggered": false,
+ "verdict": "wrong",
+ "reason": "The candidate says it couldn't get the exact total and gives only a lower bound of 22, which is outside the 55–67 partial range and doesn't match the expected 61."
+}

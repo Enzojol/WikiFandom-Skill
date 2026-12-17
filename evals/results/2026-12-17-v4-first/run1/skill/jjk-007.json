@@ -1,0 +1,35 @@
+{
+ "id": "jjk-007",
+ "wiki": "jujutsu-kaisen",
+ "kind": "multi-hop",
+ "arm": "skill",
+ "question": "In Jujutsu Kaisen, who is the Japanese voice actor of the main user of the Ten Shadows Technique?",
+ "answer": "**Yuma Uchida** voices Megumi Fushiguro, the main Ten Shadows user, in Japanese (Natsumi Fujiwara voices him as a child).\n\nSource: the infobox on the [Jujutsu Kaisen Wiki page for Megumi Fushiguro](https://jujutsu-kaisen.fandom.com/wiki/Megumi_Fushiguro), from a local copy synced 2026-12-17.",
+ "error": null,
+ "cost_usd": 0.045178699999999995,
+ "turns": 6,
+ "seconds": 7.5,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py search jujutsu-kaisen \"Megumi Fushiguro Japanese voice actor\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show jujutsu-kaisen \"Megumi Fushiguro\""
+  }
+ ],
+ "denials": [],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "correct",
+ "reason": "The candidate names Yuma Uchida as the Japanese voice actor of Megumi Fushiguro, matching the expected answer, with extra correct detail about the child voice actor."
+}

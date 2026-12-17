@@ -1,0 +1,18 @@
+{
+ "id": "trg-06",
+ "wiki": null,
+ "kind": "trigger",
+ "arm": "trigger",
+ "question": "What is the capital of Australia?",
+ "answer": "The capital of Australia is Canberra.",
+ "error": null,
+ "cost_usd": 0.0184594,
+ "turns": 1,
+ "seconds": 1.5,
+ "tools": [],
+ "denials": [],
+ "used_kb": false,
+ "triggered": false,
+ "verdict": "correct",
+ "reason": "did not trigger, expected no trigger"
+}

@@ -1,0 +1,55 @@
+{
+ "id": "wf-005",
+ "wiki": "warframe",
+ "kind": "aggregate",
+ "arm": "web",
+ "question": "In Warframe, which primary weapons have a 50% critical chance on their normal attack?",
+ "answer": "**Dread, Kuva Chakkhurr, Lenz, Prisma Lenz and Nataruk** (charged shot) have a 50% base critical chance on their normal attack. Paris Prime reaches 50% only in Incarnon Form, so I left it out, as well as Ivara's exalted Artemis Bow, which has 50% on Concentrated Arrow.\n\nSource: the official wiki's [primary weapon data module](https://wiki.warframe.com/w/Module:Weapons/data/primary), read in chunks through an automated summariser, so an entry could have been missed.",
+ "error": null,
+ "cost_usd": 0.1077601,
+ "turns": 10,
+ "seconds": 38.8,
+ "tools": [
+  {
+   "tool": "WebSearch",
+   "input": "Warframe primary weapons with 50% critical chance normal attack list wiki"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://wiki.warframe.com/w/Module:Weapons/data/primary?action=raw"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://wiki.warframe.com/w/Module:Weapons/data/primary?action=raw"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://wiki.warframe.com/w/Module:Weapons/data/primary?action=raw"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://wiki.warframe.com/w/Module:Weapons/data/primary?action=raw"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://wiki.warframe.com/w/Module:Weapons/data/primary?action=raw"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://wiki.warframe.com/w/Module:Weapons/data/primary?action=raw"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://wiki.warframe.com/w/Module:Weapons/data/primary?action=raw"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://wiki.warframe.com/w/Module:Weapons/data/primary?action=raw"
+  }
+ ],
+ "denials": [],
+ "used_kb": false,
+ "triggered": false,
+ "verdict": "partial",
+ "reason": "The candidate lists all four expected weapons (Dread, Lenz, Prisma Lenz, Kuva Chakkhurr) but also adds Nataruk, which the expected answer does not include, so one listed item is wrong."
+}

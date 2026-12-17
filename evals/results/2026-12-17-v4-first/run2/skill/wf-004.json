@@ -1,0 +1,35 @@
+{
+ "id": "wf-004",
+ "wiki": "warframe",
+ "kind": "compare",
+ "arm": "skill",
+ "question": "In Warframe, which deals more damage per shot on its normal attack, the Hek or the Tigris Prime? Give both values.",
+ "answer": "**The Tigris Prime deals more: 1,560 damage per shot vs. 525 for the Hek** (unmodded, all pellets hitting within 10 m, no crits; Tigris Prime is 8 × 195, Hek is 7 × 75, and a duplex double shot from the Tigris Prime is two of these).\n\nSource: the WARFRAME Wiki pages for [Tigris Prime](https://warframe.fandom.com/wiki/Tigris_Prime) and [Hek](https://warframe.fandom.com/wiki/Hek), from a local copy synced 2026-12-17.",
+ "error": null,
+ "cost_usd": 0.06426219999999999,
+ "turns": 6,
+ "seconds": 6.7,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show warframe \"Hek\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show warframe \"Tigris Prime\""
+  }
+ ],
+ "denials": [],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "correct",
+ "reason": "The candidate correctly identifies the Tigris Prime as dealing more damage per shot and gives both values matching the expected answer (1,560 vs 525)."
+}

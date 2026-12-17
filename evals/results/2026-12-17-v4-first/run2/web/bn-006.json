@@ -1,0 +1,39 @@
+{
+ "id": "bn-006",
+ "wiki": "battlenations",
+ "kind": "aggregate",
+ "arm": "web",
+ "question": "In Battle Nations, how many units require the Barracks (any level) to be trained, according to the wiki?",
+ "answer": "**I couldn't get a reliable count.** The wiki refused my direct page requests (HTTP 402 Payment Required), and search only returned partial summaries, so any total would be a guess.\n\nThe place to check is the wiki's [Category:Barracks](https://battlenations.fandom.com/wiki/Category:Barracks) or [Barracks](https://battlenations.fandom.com/wiki/Barracks) page, though I couldn't read either; decide whether to include limited-time promotional units, since that may change the total.\n\nSources (search summaries only): [Units](https://battlenations.fandom.com/wiki/Units), [Barracks](https://battlenations.fandom.com/wiki/Barracks)",
+ "error": null,
+ "cost_usd": 0.0739867,
+ "turns": 6,
+ "seconds": 25.3,
+ "tools": [
+  {
+   "tool": "WebSearch",
+   "input": "Battle Nations wiki Barracks units trained \"Barracks\" level required unit list"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.fandom.com/wiki/Barracks"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "Battle Nations wiki Barracks units \"Barracks Level\" training requirement"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.fandom.com/api.php?action=query&list=search&srsearch=%22Barracks%22+insource%3A%22Barracks%22&srlimit=500&format=json"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "Battle Nations complete list of Barracks units Trooper Gunner Sniper Flamethrower Mortar training"
+  }
+ ],
+ "denials": [],
+ "used_kb": false,
+ "triggered": false,
+ "verdict": "wrong",
+ "reason": "The candidate says it could not determine the count and gives no number, so the expected answer of 61 is missing."
+}

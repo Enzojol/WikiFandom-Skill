@@ -1,0 +1,39 @@
+{
+ "id": "wf-005",
+ "wiki": "warframe",
+ "kind": "aggregate",
+ "arm": "web",
+ "question": "In Warframe, which primary weapons have a 50% critical chance on their normal attack?",
+ "answer": "**Kuva Chakkhurr, Lenz, Prisma Lenz, Dread, and Nataruk (charged shot only)** have a 50% base critical chance on their normal attack. Paris Prime reaches 50% only in its Incarnon Form, so I left it out, along with the Artemis Bow, an Exalted weapon.\n\nSource: the official wiki's [primary weapon data module](https://wiki.warframe.com/w/Module:Weapons/data/primary), read in chunks through a summarising fetch tool rather than filtered by code, so an entry could have been missed.",
+ "error": null,
+ "cost_usd": 0.06716939999999999,
+ "turns": 6,
+ "seconds": 30.2,
+ "tools": [
+  {
+   "tool": "WebSearch",
+   "input": "Warframe primary weapons 50% critical chance normal attack wiki"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://wiki.warframe.com/w/Module:Weapons/data/primary?action=raw"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://wiki.warframe.com/w/Module:Weapons/data/primary?action=raw"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://wiki.warframe.com/w/Module:Weapons/data/primary?action=raw"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://wiki.warframe.com/w/Module:Weapons/data/primary?action=raw"
+  }
+ ],
+ "denials": [],
+ "used_kb": false,
+ "triggered": false,
+ "verdict": "correct",
+ "reason": "The candidate names all four expected weapons (Dread, Lenz, Prisma Lenz, Kuva Chakkhurr); it also adds Nataruk, which is not in EXPECTED, but the grading notes only penalise weapons above 50%, so the extra entry does not make the answer wrong."
+}

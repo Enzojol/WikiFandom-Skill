@@ -1,0 +1,18 @@
+{
+ "id": "jjk-007",
+ "wiki": "jujutsu-kaisen",
+ "kind": "multi-hop",
+ "arm": "web",
+ "question": "In Jujutsu Kaisen, who is the Japanese voice actor of the main user of the Ten Shadows Technique?",
+ "answer": "**Yuma Uchida (内田雄馬)**, who voices Megumi Fushiguro, the Ten Shadows Technique's main user.\n\nThis comes from my own knowledge of the anime's Japanese cast; I didn't check it against a live source.",
+ "error": null,
+ "cost_usd": 0.0071908,
+ "turns": 1,
+ "seconds": 2.5,
+ "tools": [],
+ "denials": [],
+ "used_kb": false,
+ "triggered": false,
+ "verdict": "correct",
+ "reason": "The candidate names Yuma Uchida as the Japanese voice actor of Megumi Fushiguro, matching the expected answer."
+}

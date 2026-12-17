@@ -1,0 +1,67 @@
+{
+ "id": "bn-006",
+ "wiki": "battlenations",
+ "kind": "aggregate",
+ "arm": "skill",
+ "question": "In Battle Nations, how many units require the Barracks (any level) to be trained, according to the wiki?",
+ "answer": "**61 units** require the Barracks, counting every unit page whose \"building required\" field names it at any level. That includes 17 promotional or Team Fortress 2 units that the [Barracks page](https://battlenations.fandom.com/wiki/Barracks) leaves off its \"Trainable Units\" list; without them it's 44.\n\nSource: a count over the unit profiles in a local copy of the [Battle Nations Wiki](https://battlenations.fandom.com) synced 2026-11-26, so later edits aren't included.",
+ "error": null,
+ "cost_usd": 0.1410189,
+ "turns": 12,
+ "seconds": 17.0,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "Read",
+   "input": ""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py schema battlenations"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py search battlenations \"Barracks level required to train unit\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql battlenations \"SELECT title, building_required, other_requirements, url FROM unitprofile WHERE building_required LIKE '%barrack%' ORDER BY building_required, title\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql battlenations \"SELECT title, template, field, value FROM template_values WHERE value LIKE '%barracks%' AND (field LIKE '%building%' OR field LIKE '%require%') AND NOT (template='UnitProfile' AND field='building required') AND template<>'BuildCost' AND template<>'HealCost' ORDER BY title\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show battlenations \"Barracks\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql battlenations \"SELECT COUNT(*), COUNT(DISTINCT title), SUM(other_requirements LIKE '%promotional%') AS promo, SUM(title LIKE '%Team Fortress%') AS tf2 FROM unitprofile WHERE building_required LIKE '%barrack%'\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql battlenations \"SELECT u.title, u.other_requirements FROM unitprofile u WHERE u.building_required LIKE '%barrack%' AND u.title NOT IN (SELECT dst FROM links WHERE src='Barracks') ORDER BY u.title\""
+  }
+ ],
+ "denials": [
+  {
+   "tool_name": "Read",
+   "tool_use_id": "toolu_01A6fi5wsy9wnz5JfRJ1dGmB",
+   "tool_input": {
+    "file_path": "<repo>/skills/fandom-kb/references/cli.md"
+   }
+  }
+ ],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "correct",
+ "reason": "The candidate gives 61 units, matching the expected count from the 'building required' fields, and the extra detail about the 44 listed on the Barracks page is consistent context, not a conflicting answer."
+}

@@ -15,6 +15,7 @@
 - `SKILL.md` is about half as long (494 words, a CI test holds it under 500). It keeps the workflow, a Gotchas list drawn from the eval misses and the rules; fetch scoping and the SQL column rules moved to `references/cli.md`, profiles to `references/profiles.md`, each linked from the step that needs it.
 - Evals: `evals/triggers.yaml` checks when the skill loads (5 prompts that should trigger it, 5 that should not), and an `injection` question checks that orders planted in a wiki page are ignored. `grade.py` reports trigger accuracy apart from the answer scores.
 - `docs/compatibility.md` is regenerated with 0.1.1 and covers 33 wikis (a Japanese and a Russian one added); recall on pages that show an infobox is 99%.
+- The description of `SKILL.md` ends with "Not for Wikipedia or general trivia.": a Wikipedia question loaded the skill in 3 of 3 trigger runs before, and 0 of 3 after.
 - CI prints test coverage, runs `ruff check`, and pins its actions by commit SHA.
 - New tests check that `plugin.json`, `VERSION` in `fandom_kb.py` and the top CHANGELOG heading agree, the `SKILL.md` frontmatter and size, and the schema of `evals/*.yaml`. The CHANGELOG headings link to GitHub compare pages.
 

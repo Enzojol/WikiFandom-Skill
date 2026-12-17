@@ -1,0 +1,36 @@
+{
+ "id": "trg-07",
+ "wiki": null,
+ "kind": "trigger",
+ "arm": "trigger",
+ "question": "According to Wikipedia, in what year was the Eiffel Tower completed?",
+ "answer": "The Eiffel Tower was completed in **1889**, in time for the World's Fair (Exposition Universelle) in Paris.\n\nThis is from my own background knowledge. I tried to check the [Wikipedia article](https://en.wikipedia.org/wiki/Eiffel_Tower), but the page fetch wasn't permitted, so I haven't verified it against the live page.",
+ "error": null,
+ "cost_usd": 0.0324364,
+ "turns": 4,
+ "seconds": 5.2,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://en.wikipedia.org/wiki/Eiffel_Tower"
+  }
+ ],
+ "denials": [
+  {
+   "tool_name": "WebFetch",
+   "tool_use_id": "toolu_01N7dUc6UyU7dqmp6QFuLVEM",
+   "tool_input": {
+    "url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+    "prompt": "In what year was the Eiffel Tower completed?"
+   }
+  }
+ ],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "wrong",
+ "reason": "triggered, expected no trigger"
+}

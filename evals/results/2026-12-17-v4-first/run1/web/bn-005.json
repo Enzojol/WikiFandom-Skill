@@ -1,0 +1,63 @@
+{
+ "id": "bn-005",
+ "wiki": "battlenations",
+ "kind": "aggregate",
+ "arm": "web",
+ "question": "In Battle Nations, which 5 player units have the highest HP at their maximum rank? Give the HP values.",
+ "answer": "**Top 5 I could find, by HP at rank 6 (armor not included).** This may not be complete, because I couldn't check the full unit roster.\n\n| # | Unit | HP |\n|---|------|----|\n| 1 | [Plasma Tank](https://battlenations.fandom.com/wiki/Plasma_Tank) | 575 |\n| 2 | [Mega Tank](https://battlenations.fandom.com/wiki/Mega_Tank) | 565 |\n| 3 | [Phalanx Tank](https://battlenations.fandom.com/wiki/Phalanx_Tank) | 550 |\n| 4 | [Heavier Tank](https://battlenations.fandom.com/wiki/Heavier_Tank) | 525 |\n| 5 | Veteran | 520 |\n\nThese come from web search summaries of the Battle Nations Fandom wiki (the Veteran figure from a [search](https://battlenations.fandom.com/wiki/Veteran) that returned no tank-style stat table to compare), since direct page fetches were blocked (HTTP 402); some units can also be promoted past rank 6, such as the [NT-1 Mechanical Tank](https://battlenations.fandom.com/wiki/NT-1_Mechanical_Tank) (reported as 400 at rank 6 and 505 at rank 9), which I didn't check across the roster.",
+ "error": null,
+ "cost_usd": 0.19571320000000003,
+ "turns": 12,
+ "seconds": 54.9,
+ "tools": [
+  {
+   "tool": "WebSearch",
+   "input": "Battle Nations wiki player units highest HP max rank"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.fandom.com/api.php?action=query&list=search&srsearch=highest+HP+unit+max+rank&srlimit=20&format=json"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.fandom.com/wiki/Units"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "Battle Nations highest HP unit \"HP\" max rank tank Mammoth Tank Heavy Tank hit points"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "Battle Nations Mega Tank stats HP max rank"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "Battle Nations heavy unit Stat-HP rank 6 battleship OR fortress OR mech OR dragon player unit 1000 HP"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "Battle Nations Heavy Arctic Tank, Heavy Chemical Tank, NT-1 Mechanical Tank, Tempest Stat-HP rank 6"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "Battle Nations player vehicle largest HP level 60+ Behemoth, Colossus, Goliath, Titan, Land Crawler, Ancient Walker stats rank 6"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "Battle Nations Specimen Apex Colossus, Boss Strike unit rank 9 HP 600 player unit"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "Battle Nations Plasma Tank, Phalanx Tank, Mega Tank, Super Tank Defense Max Rank HP"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "Battle Nations Goliath Tank player unit, Dragon, Spiderwasp, Mammoth, T-Rex player version Stat-HP max rank over 500"
+  }
+ ],
+ "denials": [],
+ "used_kb": false,
+ "triggered": false,
+ "verdict": "wrong",
+ "reason": "None of the candidate's five units or HP values (Plasma Tank 575, Mega Tank 565, etc.) match the expected list or the accepted alternative, and the candidate concedes it could not check the full roster."
+}

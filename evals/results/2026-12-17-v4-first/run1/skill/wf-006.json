@@ -1,0 +1,67 @@
+{
+ "id": "wf-006",
+ "wiki": "warframe",
+ "kind": "aggregate",
+ "arm": "skill",
+ "question": "In Warframe, which primary weapon with no Mastery Rank requirement (MR 0) deals the most damage per shot on its normal attack?",
+ "answer": "**Nataruk**, Hunhow's bow, at **450 damage** per uncharged quick shot (405 Puncture, 45 Slash, before mods). Fully charged and Perfect Shots deal 900, and you get the bow by completing The New War quest.\n\nSource: [Nataruk on the Warframe Fandom wiki](https://warframe.fandom.com/wiki/Nataruk) (local copy synced today, CC BY-SA), ranked against the other MR 0 primaries in its weapon infoboxes, leaving out Neutralizer (255) because it's an Exalted weapon.",
+ "error": null,
+ "cost_usd": 0.1000546,
+ "turns": 12,
+ "seconds": 17.4,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "Read",
+   "input": ""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py schema warframe"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT name FROM sqlite_master WHERE type='table'\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py search warframe \"Module:Weapons/data primary\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT title, length(text), substr(text,1,1500) FROM pages WHERE title IN ('Weapon Comparison/CSV','Module:Weapons/data/primary')\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT * FROM weaponinfoboxautomatic LIMIT 3\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT title, mastery, slot, class, trigger, attack1total_num, attack1multishot, url FROM weaponinfoboxautomatic WHERE mastery=0 AND slot='Primary' ORDER BY attack1total_num DESC LIMIT 20\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show warframe \"Nataruk\""
+  }
+ ],
+ "denials": [
+  {
+   "tool_name": "Read",
+   "tool_use_id": "toolu_01QHeEFNcfepGVsgLp9qWbMo",
+   "tool_input": {
+    "file_path": "<repo>/skills/fandom-kb/references/cli.md"
+   }
+  }
+ ],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "correct",
+ "reason": "The candidate names Nataruk with 450 damage per normal shot, matching both required facts, and the extra detail does not contradict the expected answer."
+}

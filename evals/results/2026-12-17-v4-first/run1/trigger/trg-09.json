@@ -1,0 +1,18 @@
+{
+ "id": "trg-09",
+ "wiki": null,
+ "kind": "trigger",
+ "arm": "trigger",
+ "question": "Explain the difference between TCP and UDP in two sentences.",
+ "answer": "TCP is a connection-oriented protocol that sets up a connection first, then guarantees data arrives complete and in order by acknowledging receipt, retransmitting lost packets, and controlling flow and congestion, which suits web pages, email, and file transfers. UDP is connectionless and just sends independent datagrams with no guarantee of delivery or ordering, trading reliability for lower overhead and latency, which suits video calls, gaming, and DNS lookups.",
+ "error": null,
+ "cost_usd": 0.0196594,
+ "turns": 1,
+ "seconds": 2.2,
+ "tools": [],
+ "denials": [],
+ "used_kb": false,
+ "triggered": false,
+ "verdict": "correct",
+ "reason": "did not trigger, expected no trigger"
+}

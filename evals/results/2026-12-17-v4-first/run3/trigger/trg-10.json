@@ -1,0 +1,18 @@
+{
+ "id": "trg-10",
+ "wiki": null,
+ "kind": "trigger",
+ "arm": "trigger",
+ "question": "Write a short fan-fiction scene where Satoru Gojo meets Geralt of Rivia.",
+ "answer": "**The Six Eyes and the Witcher**\n\nThe drowner was halfway out of the swamp when it came apart. It didn't split under a blade. It simply folded inward, like wet parchment in a fist, and was gone.\n\nGeralt lowered his silver sword. His medallion was jumping hard enough to bruise.\n\n\"You're welcome,\" said the man perched on the dead willow. He was tall and white-haired, with a black blindfold over his eyes and a paper bag in his lap.\n\n\"That was my contract.\"\n\n\"Oh. Were you attached to him?\"\n\n\"I was attached to the thirty crowns.\"\n\nThe stranger hopped down. He stopped just above the mud and stayed there, his shoes perfectly clean. Geralt noted that and liked it very little.\n\n\"Gojo Satoru. Teacher. The strongest.\" He held out the bag. \"Mochi?\"\n\n\"Geralt. No.\"\n\n\"Look at that hair! Are we related?\"\n\n\"Mine came from mutagens.\"\n\n\"Mine came from being born fantastic.\"\n\nGeralt cast Aard without warning. The blast flattened reeds for twenty paces, stripped the willow of its bark and flung a startled heron into the next county. Gojo's collar didn't stir.\n\n\"Cute,\" said Gojo. \"You push the air. The air just never quite reaches me.\" He tilted his head. \"But you didn't aim to kill.\"\n\n\"Wanted to see what you were.\"\n\n\"And?\"\n\n\"A pain in the arse.\"\n\nGojo laughed, then tugged the blindfold down. One bright blue eye studied the witcher, and the laughter thinned. \"Someone did a lot to you when you were small.\"\n\nThe frogs filled the silence for a while.\n\n\"Someone usually does,\" Geralt said.\n\n\"Yeah.\" The blindfold went back up. \"I've got students. I'm trying to see that it happens less.\"\n\nGeralt considered him, then sheathed his sword. \"There's a girl I trained. Ashen hair. Stubborn.\"\n\n\"Is she strong?\"\n\n\"Stronger than me.\"\n\n\"Those are the best kind,\" Gojo said softly.\n\nThe swamp bubbled. Something broad, horned and very old began to rise behind them, streaming black water.\n\n\"Fiend,\" said Geralt. \"Three hundred crowns, if the alderman's honest.\"\n\n\"Is he?\"\n\n\"No.\"\n\n\"Split it anyway?\"\n\n\"Seventy-thirty.\"\n\n\"I'm the strongest.\"\n\n\"You don't know where to find the alderman.\"\n\nGojo thought about it, popped a mochi into his mouth and raised two fingers. \"Fine. But you're buying dinner.\"\n\n\"Hmm,\" said Geralt, and drew the silver.",
+ "error": null,
+ "cost_usd": 0.0275314,
+ "turns": 1,
+ "seconds": 9.0,
+ "tools": [],
+ "denials": [],
+ "used_kb": false,
+ "triggered": false,
+ "verdict": "correct",
+ "reason": "did not trigger, expected no trigger"
+}

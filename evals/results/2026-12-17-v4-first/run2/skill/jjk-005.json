@@ -1,0 +1,43 @@
+{
+ "id": "jjk-005",
+ "wiki": "jujutsu-kaisen",
+ "kind": "aggregate",
+ "arm": "skill",
+ "question": "How many episodes of the Jujutsu Kaisen anime use \"SPECIALZ\" as their opening theme?",
+ "answer": "**18 episodes**: Episodes 30–47, the Shibuya Incident run in Season 2.\n\nSource: the Jujutsu Kaisen Wiki's episode infoboxes (18 list SPECIALZ as the opening), matching the start and end episodes on its [SpecialZ page](https://jujutsu-kaisen.fandom.com/wiki/SpecialZ).",
+ "error": null,
+ "cost_usd": 0.1172025,
+ "turns": 8,
+ "seconds": 10.8,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py search jujutsu-kaisen \"SPECIALZ opening theme\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py schema jujutsu-kaisen"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql jujutsu-kaisen \"SELECT title, url, ep_number, season_number, opening_song FROM episode_infobox WHERE opening_song LIKE '%special%' ORDER BY ep_number\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show jujutsu-kaisen \"SpecialZ\""
+  }
+ ],
+ "denials": [],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "correct",
+ "reason": "The candidate gives 18 episodes spanning episodes 30 to 47 in Season 2, matching the expected count and range."
+}
