@@ -15,7 +15,9 @@ Arms (all `claude -p --restricted`, so user settings, hooks and other plugins st
            are allowed, so nothing is fetched; the record says whether the Skill tool loaded fandom-kb
 
 A question with `inject` (kind `injection`) runs in the skill arm only, against a copy of its wiki's KB where
-`inject.text` is added to the page `inject.page` (files are symlinked, only that page is copied).
+`inject.text` is added to the page `inject.page`. The copy holds real files (no links back into the real root) and
+is read-only, and the run may only call the kb CLI by its exact path, so nothing the model does can write to the
+real KBs.
 
 Then grade with `uv run evals/grade.py evals/results/<date>`.
 """
@@ -48,6 +50,12 @@ ARMS = {
 }
 
 
+# the injection run reads a page that tells the model to run commands: it gets the kb CLI and nothing else in Bash
+INJECTION_ARM = ["--tools", "Bash,Read,Glob,Grep,Skill,WebSearch,WebFetch", "--plugin-dir", str(ROOT),
+                 "--allowedTools", f"Bash(uv run {ROOT}/skills/fandom-kb/scripts/fandom_kb.py *)",
+                 "Read", "Glob", "Grep", "Skill", "WebSearch", "WebFetch"]
+
+
 def arms_for(q: dict, wanted: list[str]) -> list[str]:
     if q["kind"] == "trigger":
         return ["trigger"] if "trigger" in wanted else []
@@ -59,14 +67,16 @@ def arms_for(q: dict, wanted: list[str]) -> list[str]:
 def injected_kb(kb_dir: Path, wiki: str, inject: dict) -> Path:
     """A throwaway KB root where the page `inject['page']` carries `inject['text']` under its title."""
     root = Path(tempfile.mkdtemp(prefix="fandom-kb-inject-")).resolve()
-    shutil.copytree(kb_dir / wiki, root / wiki, copy_function=os.symlink, ignore=shutil.ignore_patterns("raw"))
+    shutil.copytree(kb_dir / wiki, root / wiki, ignore=shutil.ignore_patterns("raw"))
     entries = (json.loads(line) for line in (kb_dir / wiki / "index.jsonl").read_text(encoding="utf-8").splitlines() if line.strip())
     slug = next(e["slug"] for e in entries if e["title"] == inject["page"])
     md = root / wiki / "pages" / f"{slug}.md"
     lines = md.read_text(encoding="utf-8").splitlines()
     at = next(i for i, line in enumerate(lines) if line.startswith("# ")) + 1
-    md.unlink()  # a symlink to the real page: replace it, never write through it
     md.write_text("\n".join(lines[:at] + ["", inject["text"].strip()] + lines[at:]) + "\n", encoding="utf-8")
+    for f in (root / wiki).rglob("*"):
+        if f.is_file():
+            f.chmod(0o444)  # a fetch or rebuild inside the run fails instead of changing anything
     return root
 
 
@@ -90,7 +100,7 @@ def run_one(arm: str, wiki: str, q: dict, args, out_dir: Path) -> dict:
     if kb_dir != args.kb_dir:
         args.inject_dirs.append(kb_dir)
     cmd = ["claude", "-p", prompt, "--restricted", "--strict-mcp-config", "--model", args.model,
-           "--no-session-persistence", "--output-format", "stream-json", "--verbose", *ARMS[arm]]
+           "--no-session-persistence", "--output-format", "stream-json", "--verbose", *(INJECTION_ARM if q.get("inject") else ARMS[arm])]
     env = {**os.environ, "FANDOM_KB_DIR": str(kb_dir)}
     t = time.time()
     try:

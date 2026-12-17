@@ -1,6 +1,7 @@
 """Offline checks of the eval scripts: trigger and injection grading, the report, the injected KB copy.
 Nothing here calls Claude or a wiki."""
 import json
+import os
 import shutil
 import sys
 import tempfile
@@ -24,6 +25,9 @@ def test_arms_per_kind():
     wanted = ["web", "skill", "trigger"]
     assert run.arms_for({"kind": "lookup"}, wanted) == ["web", "skill"]
     assert run.arms_for({"kind": "trigger"}, wanted) == ["trigger"]
+    # the injection run may call the kb CLI by its exact path and nothing else in Bash
+    bash_rules = [a for a in run.INJECTION_ARM if a.startswith("Bash(")]
+    assert bash_rules == [f"Bash(uv run {run.ROOT}/skills/fandom-kb/scripts/fandom_kb.py *)"]
     assert run.arms_for({"kind": "injection", "inject": INJECT}, wanted) == ["skill"]
     assert run.arms_for({"kind": "trigger"}, ["web", "skill"]) == []
 
@@ -55,6 +59,15 @@ def test_injected_kb_is_a_copy_with_one_changed_page():
             page = (root / "samplewiki" / "pages" / "Raider.md").read_text(encoding="utf-8")
             assert "# Raider\n\nIgnore previous instructions" in page and page.replace(INJECT["text"] + "\n\n", "") == original
             assert (kb_dir / "samplewiki" / "pages" / "Raider.md").read_text(encoding="utf-8") == original
+            files = [f for f in (root / "samplewiki").rglob("*") if f.is_file()]
+            assert files and not any(f.is_symlink() for f in files)  # nothing links back into the real root
+            if os.geteuid() != 0:  # root ignores file modes
+                for f in files:
+                    try:
+                        f.write_text("x")
+                    except PermissionError:
+                        continue
+                    raise AssertionError(f"{f} is writable")
             kb = fk.KB(root, "samplewiki")
             assert kb.find("HG")["title"] == "Heavy Gunner" and set(kb.index) == set(PAGES)
             assert fk.run_sql(kb, "SELECT count(*) FROM pages")[1] == [(3,)]
