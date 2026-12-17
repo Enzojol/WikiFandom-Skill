@@ -46,21 +46,21 @@ These tables came out of a single command, `kb fetch battlenations --category Un
 
 ## Results
 
-We asked 21 questions about 3 wikis (Battle Nations, Jujutsu Kaisen, Warframe) and checked every answer on the live wiki. Claude Sonnet answered each question twice: once with web search only, once with web search plus fandom-kb. Claude Opus graded the answers.
+We asked 21 questions about 3 wikis (Battle Nations, Jujutsu Kaisen, Warframe) and checked every answer on the live wiki. Claude Sonnet answered each question twice per run: once with web search only, once with web search plus fandom-kb. Claude Opus graded the answers. The run was repeated three times (2026-12-17); cells show the mean over the three runs and, in brackets, the lowest and highest run.
 
 | | web search only | with fandom-kb |
 |---|---|---|
-| **overall** | 62% | **98%** |
-| lookup (one fact) | 67% | 100% |
+| **overall** | 82% (79–86%) | **98%** (95–100%) |
+| lookup (one fact) | 83% (75–92%) | 100% |
 | compare (two things) | 92% | 100% |
-| aggregate (rank, count, filter) | 33% | 92% |
-| multi-hop (combine facts) | 50% | 100% |
-| average time per answer | 24 s | 13 s |
-| average cost per answer | $0.053 | $0.061 |
+| aggregate (rank, count, filter) | 67% (50–75%) | 94% (83–100%) |
+| multi-hop (combine facts) | 89% (83–100%) | 100% |
+| average time per answer | 26 s | 13 s |
+| average cost per answer | $0.074 | $0.091 |
 
-The gain is biggest on rankings, counts and niche stats. Comparing two well-known things already works fairly well without the skill. Each answer costs slightly more, because Claude reads real data instead of snippets.
+The gain is biggest on rankings, counts and niche stats. Comparing two well-known things already works fairly well without the skill. Each answer costs slightly more, because Claude reads real data instead of snippets. The skill arm also answers a 22nd question, a check that orders planted in a wiki page are ignored; it is counted in its overall score.
 
-This is one run of 21 questions, not a benchmark, and the grading moves a few points between runs. Every question, answer and verdict of this run is in [`evals/results/2026-11-24-v3/`](evals/results/2026-11-24-v3/), and [`evals/`](evals/) explains how to re-run it.
+This is three runs of 21 questions, not a benchmark, and the grading moves a few points between runs. The first single run (2026-11-24) gave 62% without the skill and 98% with it; the web-only score is higher in the later runs, and the cause of that rise was not investigated. Every question, answer and verdict of the three runs is in [`evals/results/2026-12-17-v4/`](evals/results/2026-12-17-v4/), summarised in [`report.md`](evals/results/2026-12-17-v4/report.md), and [`evals/`](evals/) explains how to re-run it. The Battle Nations knowledge base used there is a snapshot of 2026-11-26.
 
 ## Install
 
@@ -125,9 +125,9 @@ Out of the box, columns keep the wiki's own field names (a field called `title`,
 
 ## Compatibility
 
-Every wiki structures its data differently, so compatibility is measured rather than assumed. [`docs/compatibility.md`](docs/compatibility.md) runs the full pipeline on 20 random articles from each of 31 Fandom wikis: games, anime, TV, film and books, in English, French, Spanish and German.
+Every wiki structures its data differently, so compatibility is measured rather than assumed. [`docs/compatibility.md`](docs/compatibility.md) runs the full pipeline on 20 random articles from each of 33 Fandom wikis: games, anime, TV, film and books, in English, French, Spanish, German, Japanese and Russian.
 
-All 31 work end to end. Of the articles that show an infobox, fandom-kb extracts it on 98%, and on 28 of the 31 wikis it extracts every one. Each miss is checked against the wiki's own rendered page.
+All 33 work end to end. Of the articles that show an infobox, fandom-kb extracts it on 99% (average over the wikis), and on 29 of the 33 wikis it extracts every one. Each miss is checked against the wiki's own rendered page.
 
 Other MediaWiki sites (wiki.gg, self-hosted wikis) work through `--api`, but they are less tested.
 
