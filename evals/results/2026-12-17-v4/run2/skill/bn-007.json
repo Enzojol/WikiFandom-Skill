@@ -1,0 +1,51 @@
+{
+ "id": "bn-007",
+ "wiki": "battlenations",
+ "kind": "multi-hop",
+ "arm": "skill",
+ "question": "In Battle Nations, among the units trained at the Barracks, which unit has the attack with the highest maximum damage? Name the attack and its damage range.",
+ "answer": "**Railgun Sniper: High Velocity Bolt, 150–250 damage (Piercing).** This is the highest listed damage per hit; counting multi-hit attacks, Blood Ninja's Electric Strike totals more (176–184 × 3, up to 552). The figures are base values, before any rank bonuses.\n\nSource: [Battle Nations Wiki, Railgun Sniper](https://battlenations.fandom.com/wiki/Railgun_Sniper), from a local copy of the wiki synced 2026-11-26, comparing units listed with a Barracks requirement or build cost.",
+ "error": null,
+ "cost_usd": 0.11558970000000002,
+ "turns": 8,
+ "seconds": 16.3,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "Read",
+   "input": ""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py schema battlenations"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql battlenations \"WITH b AS (SELECT title FROM unitprofile WHERE building_required LIKE '%barracks%' UNION SELECT title FROM buildcost WHERE building LIKE '%barracks%') SELECT a.title, a.name, a.rank, a.mindmg, a.maxdmg, a.numattacks, a.power, a.power_4, a.damagetype, a.url FROM attackbox a JOIN b ON a.title=b.title ORDER BY a.maxdmg DESC LIMIT 15\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql battlenations \"WITH b AS (SELECT title, 'profile' s, building_required v FROM unitprofile WHERE building_required LIKE '%barracks%' UNION SELECT title, 'cost', building FROM buildcost WHERE building LIKE '%barracks%') SELECT b.title, group_concat(DISTINCT s||':'||v) src, (SELECT max(maxdmg) FROM attackbox a WHERE a.title=b.title) attackbox_max, (SELECT count(*) FROM unitattackbox u WHERE u.title=b.title) uab, (SELECT group_concat(damage,' / ') FROM unitattackbox u WHERE u.title=b.title) dmg FROM b GROUP BY b.title\""
+  }
+ ],
+ "denials": [
+  {
+   "tool_name": "Read",
+   "tool_use_id": "toolu_01XibBWZsf6vyH1NMj6B3V4d",
+   "tool_input": {
+    "file_path": "<repo>/skills/fandom-kb/references/cli.md"
+   }
+  }
+ ],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "correct",
+ "reason": "The candidate names the Railgun Sniper's High Velocity Bolt at 150–250 Piercing damage, matching every required fact, and the extra multi-hit note does not contradict the expected answer."
+}

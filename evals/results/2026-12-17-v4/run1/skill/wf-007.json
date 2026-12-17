@@ -1,0 +1,102 @@
+{
+ "id": "wf-007",
+ "wiki": "warframe",
+ "kind": "multi-hop",
+ "arm": "skill",
+ "question": "In Warframe, which shotgun deals the most total damage per shot on its normal attack, and which Mastery Rank does it require?",
+ "answer": "**The Exergis deals the most on its normal attack: 1,620 damage per shot (3 projectiles × 540). It requires Mastery Rank 8.** This is unmodded damage with all projectiles hitting, before crits; alt-fires and modular kitguns are excluded.\n\nSource: the official wiki's [Shotgun](https://wiki.warframe.com/w/Shotgun) and [Exergis](https://wiki.warframe.com/Exergis) pages, matching the local copy of the [Fandom wiki](https://warframe.fandom.com/wiki/Exergis) (CC BY-SA), though I read only the first part of each long official page.",
+ "error": null,
+ "cost_usd": 0.1852718,
+ "turns": 19,
+ "seconds": 49.1,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "Read",
+   "input": ""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py schema warframe"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT name, sql FROM sqlite_master WHERE sql LIKE '%damage%' OR name LIKE '%weapon%'\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py search warframe \"shotgun total damage mastery rank Module:Weapons\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT sql FROM sqlite_master WHERE name IN ('weaponinfoboxautomatic','weaponu17')\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py search warframe \"Module:Weapons/data primary shotgun\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show warframe \"Weapon Comparison/CSV\""
+  },
+  {
+   "tool": "Bash",
+   "input": "python3 -I - ~/.claude/projects/~-Code--worktrees-fandom-optim-evals-results-2026-12-17-v4-run1-workdir/5b134b2d-5e78-4a01-bb5e-6c358ca24c57/tool-results/blsdddaum.txt <<'E'\nimport sys,csv\nL=open(sys.argv[1]).read().split('\\n')\ni=next(i for i,l in enumerate(L) if l.lstrip().startswith(('Name,',\"'Name'\")))\nh=next(csv.reader([L[i].strip()],quotechar=\"'\"))\nprint(h)\nrows=[]\nfor l in L[i+1:]:\n    r=next(csv.reader([l],quotechar=\"'\"),[])\n    if len(r)!=len(h):\n        if l.startswith(('```','#')): break\n        continue\n    rows.append(dict(zip(h,r)))\nprint(len(rows))\ncls=[k for k in h if k in('Class','Slot','Type')]\nprint(cls,{tuple(r[k] for k in cls) for r in rows})\ndef f(x):\n    try: return float(x)\n    except: return 0\nS=[r for r in rows if any('shotgun' in r[k].lower() for k in cls)]\nfor r in sorted(S,key=lambda r:-f(r['BaseDamage'])*max(1,f(r.get('Multishot',1))))[:25]:\n    print({k:r.get(k) for k in ['Name','AttackName','Trigger','BaseDamage','Multishot','Mastery','Slot','Class']})\nE"
+  },
+  {
+   "tool": "Bash",
+   "input": "python3 -I - ~/.claude/projects/~-Code--worktrees-fandom-optim-evals-results-2026-12-17-v4-run1-workdir/5b134b2d-5e78-4a01-bb5e-6c358ca24c57/tool-results/blsdddaum.txt <<'E'\nimport sys,csv\nL=open(sys.argv[1]).read().split('\\n')\ni=next(i for i,l in enumerate(L) if l.lstrip().startswith(('Name,',\"'Name'\")))\nprint(L[i]); print(L[i+1]); print(L[i+2])\nE"
+  },
+  {
+   "tool": "Bash",
+   "input": "python3 -I - ~/.claude/projects/~-Code--worktrees-fandom-optim-evals-results-2026-12-17-v4-run1-workdir/5b134b2d-5e78-4a01-bb5e-6c358ca24c57/tool-results/blsdddaum.txt <<'E'\nimport sys,csv\nL=open(sys.argv[1]).read().split('\\n')\ni=next(i for i,l in enumerate(L) if l.startswith('Name,Trigger'))\nrows=list(csv.DictReader(L[i:],quotechar=\"'\"))\nS=[r for r in rows if r['Slot'] and 'Shotgun' in str(r['Class'])+str(r['AmmoType'])]\nS.sort(key=lambda r:-float(r['TotalDamage']))\nfor r in S[:25]:\n    print(*[r[k] for k in 'Name,AttackName,TotalDamage,BaseDamage,Multishot,Mastery,Slot,Class'.split(',')],sep=' | ')\nE"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show warframe \"Exergis\""
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://wiki.warframe.com/w/Exergis"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "Warframe highest base damage per shot shotgun 2026 wiki.warframe.com"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://wiki.warframe.com/w/Shotgun"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://wiki.warframe.com/Exergis"
+  }
+ ],
+ "denials": [
+  {
+   "tool_name": "Read",
+   "tool_use_id": "toolu_013M99a6aBy3so3C9NhPeeXB",
+   "tool_input": {
+    "file_path": "<repo>/skills/fandom-kb/references/cli.md"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01Vfy5yaiPuoyaTzVJucgxmP",
+   "tool_input": {
+    "command": "python3 -I - ~/.claude/projects/~-Code--worktrees-fandom-optim-evals-results-2026-12-17-v4-run1-workdir/5b134b2d-5e78-4a01-bb5e-6c358ca24c57/tool-results/blsdddaum.txt <<'E'\nimport sys,csv\nL=open(sys.argv[1]).read().split('\\n')\ni=next(i for i,l in enumerate(L) if l.lstrip().startswith(('Name,',\"'Name'\")))\nh=next(csv.reader([L[i].strip()],quotechar=\"'\"))\nprint(h)\nrows=[]\nfor l in L[i+1:]:\n    r=next(csv.reader([l],quotechar=\"'\"),[])\n    if len(r)!=len(h):\n        if l.startswith(('```','#')): break\n        continue\n    rows.append(dict(zip(h,r)))\nprint(len(rows))\ncls=[k for k in h if k in('Class','Slot','Type')]\nprint(cls,{tuple(r[k] for k in cls) for r in rows})\ndef f(x):\n    try: return float(x)\n    except: return 0\nS=[r for r in rows if any('shotgun' in r[k].lower() for k in cls)]\nfor r in sorted(S,key=lambda r:-f(r['BaseDamage'])*max(1,f(r.get('Multishot',1))))[:25]:\n    print({k:r.get(k) for k in ['Name','AttackName','Trigger','BaseDamage','Multishot','Mastery','Slot','Class']})\nE"
+   }
+  }
+ ],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "correct",
+ "reason": "The candidate names the Exergis with 1,620 damage per shot and Mastery Rank 8, matching every required fact in the expected answer."
+}

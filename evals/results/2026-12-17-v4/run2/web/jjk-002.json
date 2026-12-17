@@ -1,0 +1,27 @@
+{
+ "id": "jjk-002",
+ "wiki": "jujutsu-kaisen",
+ "kind": "lookup",
+ "arm": "web",
+ "question": "What is the title of Jujutsu Kaisen manga chapter 236, and which volume collects it?",
+ "answer": "Chapter 236 is titled **\"Heading South\"** (南へ, *Minami e*), and it's collected in **Volume 26**, which takes the same title.\n\nSource: Wikipedia's [List of Jujutsu Kaisen chapters](https://en.wikipedia.org/wiki/List_of_Jujutsu_Kaisen_chapters), where Volume 26 covers chapters 228–236.",
+ "error": null,
+ "cost_usd": 0.0407088,
+ "turns": 3,
+ "seconds": 16.9,
+ "tools": [
+  {
+   "tool": "WebSearch",
+   "input": "Jujutsu Kaisen chapter 236 title and volume"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://en.wikipedia.org/wiki/List_of_Jujutsu_Kaisen_chapters"
+  }
+ ],
+ "denials": [],
+ "used_kb": false,
+ "triggered": false,
+ "verdict": "correct",
+ "reason": "The candidate gives the title \"Heading South\" and volume 26, matching both required facts."
+}

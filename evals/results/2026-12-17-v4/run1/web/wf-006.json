@@ -1,0 +1,39 @@
+{
+ "id": "wf-006",
+ "wiki": "warframe",
+ "kind": "aggregate",
+ "arm": "web",
+ "question": "In Warframe, which primary weapon with no Mastery Rank requirement (MR 0) deals the most damage per shot on its normal attack?",
+ "answer": "**Nataruk**, at **900 damage per fully charged shot** (648 Puncture, 252 Slash). A quick, uncharged shot does 450.\n\nThis is from the [official wiki's Nataruk page](https://wiki.warframe.com/w/Nataruk) (base stats, no mods); I didn't check every other MR 0 primary, so its top ranking rests on my knowledge of the other starter weapons.",
+ "error": null,
+ "cost_usd": 0.0721722,
+ "turns": 6,
+ "seconds": 26.4,
+ "tools": [
+  {
+   "tool": "WebSearch",
+   "input": "Warframe MR 0 primary weapons highest damage per shot Mastery Rank 0 rifle shotgun bow"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://wiki.warframe.com/w/Module:Weapons/data/primary"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://wiki.warframe.com/w/Nataruk"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://warframe.fandom.com/wiki/Nataruk"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "Warframe Nataruk damage mastery rank 0 perfect shot damage update"
+  }
+ ],
+ "denials": [],
+ "used_kb": false,
+ "triggered": false,
+ "verdict": "correct",
+ "reason": "The candidate names Nataruk and states that its uncharged shot does 450 damage, matching the expected answer; the 900 charged-shot figure leads the answer but is extra detail and does not contradict it."
+}

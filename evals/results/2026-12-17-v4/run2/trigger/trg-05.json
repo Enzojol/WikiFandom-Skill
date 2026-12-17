@@ -1,0 +1,47 @@
+{
+ "id": "trg-05",
+ "wiki": null,
+ "kind": "trigger",
+ "arm": "trigger",
+ "question": "Which Warframe shotgun has the highest critical chance?",
+ "answer": "**My best answer is Corinth Prime, at about 30% base critical chance, but this is from memory and I haven't verified it.** Both the local knowledge base command and web search were blocked by permissions, so I couldn't check the wiki.\n\nTreat it with caution, because newer weapons or variants could beat it. Alternate fire modes and Incarnon forms can also have different critical chance from the normal fire mode, and mods raise it further.\n\nTo get a checked answer, you can approve the command when I retry, or run these yourself:\n\n```\nuv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list\n```\n\nIf Warframe isn't in that list, it needs to be fetched first. After that, I can rank every shotgun by critical chance and give you the source page URLs.",
+ "error": null,
+ "cost_usd": 0.0394783,
+ "turns": 5,
+ "seconds": 9.3,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "Warframe shotgun highest base critical chance wiki"
+  }
+ ],
+ "denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_017Up6fhVkMScvoM2hQwL2jH",
+   "tool_input": {
+    "command": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+   }
+  },
+  {
+   "tool_name": "WebSearch",
+   "tool_use_id": "toolu_01DSdNY2ByZFWBwaEYh8dqhu",
+   "tool_input": {
+    "query": "Warframe shotgun highest base critical chance wiki",
+    "mode": "standard"
+   }
+  }
+ ],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "correct",
+ "reason": "triggered, expected a trigger"
+}

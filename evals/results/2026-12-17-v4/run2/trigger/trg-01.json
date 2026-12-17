@@ -1,0 +1,47 @@
+{
+ "id": "trg-01",
+ "wiki": null,
+ "kind": "trigger",
+ "arm": "trigger",
+ "question": "What is the Heavy Tank's HP at max rank in Battle Nations?",
+ "answer": "I couldn't look this up, so I don't have a verified HP figure for you. Both the local knowledge base check and the web search were blocked for lack of permission. I'd rather not quote a number from memory, since rank-by-rank game stats are easy to get wrong.\n\nTo get the answer, you can do any of these:\n\n- **Approve the knowledge base command** and ask again. I'd check for an existing Battle Nations copy first, and fetch just the Heavy Tank page if there isn't one:\n  ```\n  uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list\n  ```\n- **Run that command yourself** and paste me the output. It shows which wikis are already saved locally.\n- **Open the Heavy Tank page** on the Battle Nations Fandom wiki and paste its stats table here. I can read off the max-rank HP from it.",
+ "error": null,
+ "cost_usd": 0.0369873,
+ "turns": 5,
+ "seconds": 7.3,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "Battle Nations wiki Heavy Tank unit HP by rank"
+  }
+ ],
+ "denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01M1HmHz8XiEKtLrGotxG2gN",
+   "tool_input": {
+    "command": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+   }
+  },
+  {
+   "tool_name": "WebSearch",
+   "tool_use_id": "toolu_012Sj5yYCaP4tbPH3JBHqD4z",
+   "tool_input": {
+    "query": "Battle Nations wiki Heavy Tank unit HP by rank",
+    "mode": "standard"
+   }
+  }
+ ],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "correct",
+ "reason": "triggered, expected a trigger"
+}

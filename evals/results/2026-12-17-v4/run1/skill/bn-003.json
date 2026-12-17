@@ -1,0 +1,51 @@
+{
+ "id": "bn-003",
+ "wiki": "battlenations",
+ "kind": "compare",
+ "arm": "skill",
+ "question": "In Battle Nations, which has more HP at rank 6, the Heavy Tank or the War Mammoth, and what are both values?",
+ "answer": "**The War Mammoth has more HP at rank 6: 450, against the Heavy Tank's 340.**\n\nSource: the rank tables on the wiki's [War Mammoth](https://battlenations.fandom.com/wiki/War_Mammoth) and [Heavy Tank](https://battlenations.fandom.com/wiki/Heavy_Tank) pages, from a local copy synced 2026-11-26.",
+ "error": null,
+ "cost_usd": 0.1039349,
+ "turns": 8,
+ "seconds": 13.5,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "Read",
+   "input": ""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py schema battlenations"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py search battlenations \"Heavy Tank War Mammoth\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql battlenations \"SELECT r.title, r.hp, u.hp AS infobox_hp, u.affiliation, r.url FROM unitranksbox r LEFT JOIN unitinfobox u ON u.title=r.title WHERE r.title LIKE '%Heavy%Tank%' OR r.title LIKE '%Mammoth%'\""
+  }
+ ],
+ "denials": [
+  {
+   "tool_name": "Read",
+   "tool_use_id": "toolu_01Djy7AvPMsdo1E1w1U7G1y2",
+   "tool_input": {
+    "file_path": "<repo>/skills/fandom-kb/references/cli.md"
+   }
+  }
+ ],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "correct",
+ "reason": "The candidate correctly identifies the War Mammoth as having more HP at rank 6 and gives both values matching the expected answer (450 vs 340)."
+}

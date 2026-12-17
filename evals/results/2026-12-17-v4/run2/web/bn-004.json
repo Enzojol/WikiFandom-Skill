@@ -1,0 +1,47 @@
+{
+ "id": "bn-004",
+ "wiki": "battlenations",
+ "kind": "compare",
+ "arm": "web",
+ "question": "In Battle Nations, how much gold does it cost to train a Sniper and a Riot Trooper? Which is more expensive?",
+ "answer": "**The Sniper is more expensive: 8,000 gold to train, against 2,250 gold for the Riot Trooper** (5,750 more). These are base costs, which drop at Barracks level 10 and up, to 5,600 and 1,575 at level 15. Both units also cost iron, and the Sniper costs bars too.\n\nSource: the Barracks training tables on the community-run Miraheze wiki for [Sniper](https://battlenations.miraheze.org/wiki/Sniper) and [Riot Trooper](https://battlenations.miraheze.org/wiki/Riot_Trooper); the Fandom pages refused my fetch (HTTP 402), so I didn't cross-check them.",
+ "error": null,
+ "cost_usd": 0.0835736,
+ "turns": 8,
+ "seconds": 28.5,
+ "tools": [
+  {
+   "tool": "WebSearch",
+   "input": "Battle Nations wiki Sniper unit training cost gold Riot Trooper"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.fandom.com/wiki/Sniper"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.fandom.com/wiki/Riot_Trooper"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "\"Battle Nations\" \"Sniper\" unit training cost gold Barracks wiki"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "\"Battle Nations\" \"Riot Trooper\" training cost gold wiki"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Sniper"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Riot_Trooper"
+  }
+ ],
+ "denials": [],
+ "used_kb": false,
+ "triggered": false,
+ "verdict": "correct",
+ "reason": "The candidate gives Sniper 8,000 gold and Riot Trooper 2,250 gold and correctly identifies the Sniper as more expensive, with extra detail that does not contradict the expected facts."
+}

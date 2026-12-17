@@ -1,0 +1,31 @@
+{
+ "id": "jjk-006",
+ "wiki": "jujutsu-kaisen",
+ "kind": "aggregate",
+ "arm": "web",
+ "question": "According to the Jujutsu Kaisen wiki, which manga arc has the most chapters, and how many?",
+ "answer": "**The Culling Game Arc is the longest, with 84 chapters (chapters 138–221).**\n\nThis comes from search-result excerpts of the wiki's [Culling Game Arc](https://jujutsu-kaisen.fandom.com/wiki/Culling_Game_Arc) page, since a direct fetch of the wiki was refused (HTTP 402); other sites that start the arc at chapter 159 give it only 63.",
+ "error": null,
+ "cost_usd": 0.05522540000000001,
+ "turns": 4,
+ "seconds": 19.2,
+ "tools": [
+  {
+   "tool": "WebSearch",
+   "input": "Jujutsu Kaisen wiki manga story arcs number of chapters per arc Culling Game Shinjuku Showdown"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://jujutsu-kaisen.fandom.com/wiki/Story_Arcs"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "Jujutsu Kaisen wiki Culling Game Arc chapters; Shinjuku Showdown Arc chapters 222-271"
+  }
+ ],
+ "denials": [],
+ "used_kb": false,
+ "triggered": false,
+ "verdict": "correct",
+ "reason": "The candidate names the Culling Game Arc with 84 chapters spanning 138–221, matching every fact in the expected answer, and the extra sourcing note does not contradict it."
+}

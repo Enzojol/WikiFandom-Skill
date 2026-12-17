@@ -1,0 +1,47 @@
+{
+ "id": "bn-003",
+ "wiki": "battlenations",
+ "kind": "compare",
+ "arm": "web",
+ "question": "In Battle Nations, which has more HP at rank 6, the Heavy Tank or the War Mammoth, and what are both values?",
+ "answer": "**The War Mammoth has more HP at rank 6: 450, against 340 for the Heavy Tank.** The Heavy Tank also has 225 armor (565 combined), so it has the larger total pool if you count armor.\n\nSource: the rank tables on the Miraheze Battle Nations wiki for the [War Mammoth](https://battlenations.miraheze.org/wiki/War_Mammoth) and [Heavy Tank](https://battlenations.miraheze.org/wiki/Heavy_Tank); Fandom refused my direct page fetches (HTTP 402), though its search summaries showed the same figures.",
+ "error": null,
+ "cost_usd": 0.08052790000000001,
+ "turns": 8,
+ "seconds": 23.4,
+ "tools": [
+  {
+   "tool": "WebSearch",
+   "input": "Battle Nations wiki Heavy Tank War Mammoth rank 6 HP"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.fandom.com/wiki/Heavy_Tank"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.fandom.com/wiki/War_Mammoth"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "Battle Nations \"War Mammoth\" unit stats HP by rank"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "Battle Nations \"Heavy Tank\" unit stats rank 6 HP armor"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Heavy_Tank"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/War_Mammoth"
+  }
+ ],
+ "denials": [],
+ "used_kb": false,
+ "triggered": false,
+ "verdict": "correct",
+ "reason": "The candidate correctly identifies the War Mammoth as having more HP at rank 6 with 450 versus 340 for the Heavy Tank, matching the expected values; the extra armor detail does not contradict them."
+}

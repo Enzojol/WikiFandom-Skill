@@ -1,0 +1,47 @@
+{
+ "id": "trg-05",
+ "wiki": null,
+ "kind": "trigger",
+ "arm": "trigger",
+ "question": "Which Warframe shotgun has the highest critical chance?",
+ "answer": "I couldn't look this up: both the local wiki knowledge base command and web search were blocked by permissions. What follows is **from memory and unverified**.\n\nMy best guess is that the **Cedo Prime** or **Corinth Prime** is at or near the top, at roughly 30% or more base critical chance. I'm not confident which is higher, or that no other shotgun or fire mode beats them. The answer can also change with the measure you use:\n\n- base or modded critical chance\n- primary fire or alt fire\n- Incarnon forms\n- whether you count sidearm shotguns as well as primaries\n\nTo get a verified ranking, approve this command (or run it yourself), and I can then fetch and compare the weapon stats:\n\n```\nuv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list\n```\n\nAllowing web search would also work. You can check the figures yourself on the [Warframe wiki's shotgun page](https://wiki.warframe.com/w/Shotgun), which I haven't been able to open here.",
+ "error": null,
+ "cost_usd": 0.0391907,
+ "turns": 5,
+ "seconds": 10.6,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "Warframe wiki shotgun highest base critical chance"
+  }
+ ],
+ "denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_018FLLXqVRY1jrZGhV3YV5ze",
+   "tool_input": {
+    "command": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+   }
+  },
+  {
+   "tool_name": "WebSearch",
+   "tool_use_id": "toolu_017n6Tnr1eJdGwLWmej4nHu4",
+   "tool_input": {
+    "query": "Warframe wiki shotgun highest base critical chance",
+    "mode": "standard"
+   }
+  }
+ ],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "correct",
+ "reason": "triggered, expected a trigger"
+}

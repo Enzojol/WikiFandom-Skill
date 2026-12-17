@@ -12,6 +12,7 @@ sys.path.insert(0, str(HERE.parent / "skills" / "fandom-kb" / "scripts"))
 sys.path.insert(0, str(HERE / "fixtures"))
 
 import fandom_kb as fk  # noqa: E402
+import aggregate  # noqa: E402
 import grade  # noqa: E402
 import run  # noqa: E402
 from sample_wiki import PAGES, FakeClient  # noqa: E402
@@ -81,6 +82,33 @@ def test_report_lists_triggers_apart():
     assert "| injection | – | 100% |" in report
     assert "Trigger accuracy **1/2**: should trigger 1/1, should not trigger 0/1." in report
     assert "| trg-2 | no | yes | Capital of Australia? |" in report
+
+
+def _rec(qid, kind, arm, verdict, **extra):
+    return {"id": qid, "wiki": "w", "kind": kind, "arm": arm, "verdict": verdict, "answer": "a", **extra}
+
+
+def test_aggregate_means_spreads_and_regression_rule():
+    specs = {"q1": {"kind": "lookup", "q": "Q1?", "answer": "A1"}, "q2": {"kind": "lookup", "q": "Q2?", "answer": "A2"},
+             "q3": {"kind": "compare", "q": "Q3?", "answer": "A3"},
+             "t1": {"kind": "trigger", "q": "T1?", "expect": False}}
+    base = [_rec("q1", "lookup", "skill", "correct"), _rec("q2", "lookup", "skill", "correct"), _rec("q3", "compare", "skill", "correct")]
+
+    def run(v1, v2, v3, fired):
+        return [_rec("q1", "lookup", "skill", v1, used_kb=True), _rec("q2", "lookup", "skill", v2, used_kb=True),
+                _rec("q3", "compare", "skill", v3, used_kb=True), _rec("q1", "lookup", "web", "wrong"),
+                {"id": "t1", "wiki": None, "kind": "trigger", "arm": "trigger", "verdict": "wrong" if fired else "correct", "triggered": fired}]
+    runs = [run("correct", "correct", "correct", False), run("wrong", "wrong", "correct", True)]
+    losses = aggregate.kind_losses([base], [[r for r in x if r["kind"] != "trigger"] for x in runs])
+    assert losses["lookup"] == {"questions": 2, "baseline": 2, "mean": 1.0, "worst": 0, "drop": 1.0}
+    assert losses["compare"]["drop"] == 0
+    text = aggregate.report(Path("2026-x-v4"), runs, specs, ("v3", [base]), {"model": "sonnet"}, "Note: web copied.")
+    assert "**2 runs**" in text and "| **overall** | 0% | 67% (33%–100%) |" in text
+    assert "| lookup | 2 | 2.00 | 1.00 | 0.0 | +1.00 | ok |" in text  # a loss of exactly one answer on average is allowed
+    losing = [[_rec("q1", "lookup", "skill", "wrong"), _rec("q2", "lookup", "skill", "wrong"), _rec("q3", "compare", "skill", "correct")]]
+    assert "**FAILS**" in aggregate.report(Path("x"), losing, specs, ("v3", [base]), {})
+    assert "Note: web copied." in text
+    assert "Trigger accuracy **50% (0%–100%)**" in text and "| t1 | no | 1/2 | T1? |" in text
 
 
 if __name__ == "__main__":

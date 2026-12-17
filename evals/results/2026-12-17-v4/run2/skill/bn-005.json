@@ -1,0 +1,83 @@
+{
+ "id": "bn-005",
+ "wiki": "battlenations",
+ "kind": "aggregate",
+ "arm": "skill",
+ "question": "In Battle Nations, which 5 player units have the highest HP at their maximum rank? Give the HP values.",
+ "answer": "| # | Unit | Max rank | HP |\n|---|---|---|---|\n| 1 | [Portable Wall](https://battlenations.fandom.com/wiki/Portable_Wall) | 6 | **900** |\n| 2 | [Tamed Mammoth Matriarch](https://battlenations.fandom.com/wiki/Tamed_Mammoth_Matriarch) | 6 | **825** |\n| 3 | [Specimen i02 \"Apex Mauler\"](https://battlenations.fandom.com/wiki/Specimen_i02_%22Apex_Mauler%22) | 9 | **780** |\n| 4 | [Monster Grouper](https://battlenations.fandom.com/wiki/Monster_Grouper) | 8 | **775** |\n| 5 | [Battleship Mammoth-Class](https://battlenations.fandom.com/wiki/Battleship_Mammoth-Class) | 8 | **740** |\n\nThis ranks base HP only (not armor) from the unit rank tables in a local copy of the Battle Nations Wiki (CC BY-SA, synced 2026-11-26), leaving out enemy-only units and bosses. The Portable Wall is a defense piece; if you don't count it, [Buoy](https://battlenations.fandom.com/wiki/Buoy) (also a defense piece, 725) enters at #5.",
+ "error": null,
+ "cost_usd": 0.196118,
+ "turns": 16,
+ "seconds": 26.0,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "Read",
+   "input": ""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py schema battlenations"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql battlenations \"SELECT r.title, r.hp, u.hp AS boxhp, u.affiliation, u.ut, r.url FROM unitranksbox r LEFT JOIN unitinfobox u ON u.title=r.title AND u.idx=0 ORDER BY CAST(REPLACE((SELECT value FROM template_values t WHERE t.title=r.title AND t.template='UnitRanksBox' AND t.field='hp' LIMIT 1),',','') AS INTEGER) DESC LIMIT 8\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql battlenations \"WITH RECURSIVE s(title,rest,v,n) AS (SELECT title, hp||';', NULL, 0 FROM unitranksbox UNION ALL SELECT title, substr(rest,instr(rest,';')+1), CAST(replace(trim(substr(rest,1,instr(rest,';')-1)),',','') AS INTEGER), n+1 FROM s WHERE rest<>'') SELECT s.title, MAX(v) AS maxhp, MAX(n) AS ranks, r.hp, (SELECT group_concat(DISTINCT affiliation) FROM unitinfobox u WHERE u.title=s.title) AS aff, (SELECT group_concat(category,'; ') FROM categories c WHERE c.title=s.title) AS cats FROM s JOIN unitranksbox r ON r.title=s.title GROUP BY s.title ORDER BY maxhp DESC LIMIT 20\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql battlenations \"SELECT title, hp, affiliation, ut, (SELECT group_concat(category,'; ') FROM categories c WHERE c.title=u.title) AS cats FROM unitinfobox u WHERE title NOT IN (SELECT title FROM unitranksbox) AND hp>=500 ORDER BY hp DESC LIMIT 40\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql battlenations \"SELECT p.title, p.url, (SELECT group_concat(category,'; ') FROM categories c WHERE c.title=p.title) AS cats, substr(p.text,1,500) AS intro FROM pages p WHERE p.title IN ('Tamed Mammoth Matriarch','Specimen i02 \\\"Apex Mauler\\\"','Monster Grouper','Battleship Mammoth-Class','Specimen i01 \\\"Mauler\\\"','Bigfoot Shaman','Bigfoot','Buoy','Portable Wall')\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql battlenations \"SELECT title, (SELECT group_concat(category,'; ') FROM categories c WHERE c.title=f.title) AS cats, substr(body,1,700) AS intro FROM pages_fts f WHERE title IN ('Tamed Mammoth Matriarch','Specimen i02 \\\"Apex Mauler\\\"','Monster Grouper','Battleship Mammoth-Class','Specimen i01 \\\"Mauler\\\"','Bigfoot Shaman','Bigfoot','Buoy','Portable Wall')\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show battlenations \"Tamed Mammoth Matriarch\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show battlenations \"Specimen i02 \\\"Apex Mauler\\\"\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show battlenations \"Monster Grouper\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show battlenations \"Battleship Mammoth-Class\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show battlenations \"Buoy\""
+  }
+ ],
+ "denials": [
+  {
+   "tool_name": "Read",
+   "tool_use_id": "toolu_01XDog1Y1sPYCE5XCAhNruXA",
+   "tool_input": {
+    "file_path": "<repo>/skills/fandom-kb/references/cli.md"
+   }
+  }
+ ],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "correct",
+ "reason": "All five units match the expected list in order with identical HP values (900, 825, 780, 775, 740); the extra note about the Buoy is additional detail that does not contradict the expected answer."
+}

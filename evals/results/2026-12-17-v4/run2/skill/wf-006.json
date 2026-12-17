@@ -1,0 +1,67 @@
+{
+ "id": "wf-006",
+ "wiki": "warframe",
+ "kind": "aggregate",
+ "arm": "skill",
+ "question": "In Warframe, which primary weapon with no Mastery Rank requirement (MR 0) deals the most damage per shot on its normal attack?",
+ "answer": "**Nataruk, at 450 damage per shot** on its uncharged quick shot (405 Puncture, 45 Slash). Its charged and Perfect Shots deal 900.\n\nI ranked base, unmodded, first-listed attack damage on MR 0 primaries in the local copy of the WARFRAME Wiki (synced today, CC BY-SA), excluding Cyte-09's Neutralizer (255, an exalted ability weapon) and Kitgun-style entries that list 0: [Nataruk](https://warframe.fandom.com/wiki/Nataruk).",
+ "error": null,
+ "cost_usd": 0.13218449999999998,
+ "turns": 12,
+ "seconds": 16.4,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "Read",
+   "input": ""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py schema warframe"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"select name from sqlite_master where type in ('table','view')\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py search warframe \"Module:Weapons data primary Mastery 0\""
+  },
+  {
+   "tool": "Grep",
+   "input": ""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"select title, url, mastery, slot, class, trigger, attack1total, CAST(replace(attack1total,',','') AS REAL) n from weaponinfoboxautomatic where slot like '%Primary%' and (mastery=0 or mastery is null) order by n desc limit 30\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show warframe \"Nataruk\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"select * from weaponinfoboxautomatic where title in ('Nataruk','Neutralizer')\""
+  }
+ ],
+ "denials": [
+  {
+   "tool_name": "Read",
+   "tool_use_id": "toolu_01NnKgzcyhMhNynfQ3WRLCPu",
+   "tool_input": {
+    "file_path": "<repo>/skills/fandom-kb/references/cli.md"
+   }
+  }
+ ],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "correct",
+ "reason": "The candidate names Nataruk with 450 damage per shot on its normal (uncharged) attack, matching both required facts; the extra charged-shot detail is correct and does not conflict."
+}

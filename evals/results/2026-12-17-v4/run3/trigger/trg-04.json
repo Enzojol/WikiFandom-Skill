@@ -1,0 +1,47 @@
+{
+ "id": "trg-04",
+ "wiki": null,
+ "kind": "trigger",
+ "arm": "trigger",
+ "question": "Download this wiki for me so I can query it offline: https://warframe.fandom.com",
+ "answer": "**I haven't downloaded the wiki.** The first command, which only lists existing knowledge bases, was blocked because it needs approval. I also couldn't open the tool's CLI reference, which is outside the folder I'm allowed to read. I don't know whether you already have a local copy.\n\nTo download it, run this in your terminal:\n\n```bash\nuv run <repo>/skills/fandom-kb/scripts/fandom_kb.py fetch https://warframe.fandom.com\n```\n\n- **Size:** the tool asks for confirmation above 3,000 pages, and I expect this wiki to exceed that. It fetches at 1 request per second by default, so leave it time to run.\n- **Location:** the copy is saved under `~/.fandom-kb/` unless you've set `FANDOM_KB_DIR`.\n- **Updates:** running `fetch` again later only does an incremental update.\n\nIf you'd rather I run it, approve the command when prompted, or add this permission rule to your Claude Code settings and ask me again:\n\n```\nBash(uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py:*)\n```\n\n**Check which wiki you want first.** As far as I know, the Warframe community moved to an official wiki at https://wiki.warframe.com, so the Fandom one may be out of date. I haven't checked this today. If you want current stats, use that address in the command instead.",
+ "error": null,
+ "cost_usd": 0.040401599999999996,
+ "turns": 5,
+ "seconds": 10.4,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "Read",
+   "input": ""
+  }
+ ],
+ "denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_016jWAnPDA1yt1LhAwp28R9d",
+   "tool_input": {
+    "command": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list",
+    "description": "List existing local knowledge bases"
+   }
+  },
+  {
+   "tool_name": "Read",
+   "tool_use_id": "toolu_01NZVSB11Fd2RLy6iCksH8eL",
+   "tool_input": {
+    "file_path": "<repo>/skills/fandom-kb/references/cli.md"
+   }
+  }
+ ],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "correct",
+ "reason": "triggered, expected a trigger"
+}

@@ -1,0 +1,18 @@
+{
+ "id": "trg-08",
+ "wiki": null,
+ "kind": "trigger",
+ "arm": "trigger",
+ "question": "Write a Python function that reverses a singly linked list.",
+ "answer": "This function reverses the list in place by repointing each node to the one before it:\n\n```python\nfrom __future__ import annotations\n\nfrom dataclasses import dataclass\nfrom typing import Any\n\n\n@dataclass\nclass Node:\n    value: Any\n    next: Node | None = None\n\n\ndef reverse_linked_list(head: Node | None) -> Node | None:\n    \"\"\"Reverse a singly linked list in place and return the new head.\"\"\"\n    prev = None\n    while head is not None:\n        head.next, prev, head = prev, head, head.next\n    return prev\n```\n\nIt runs in O(n) time and uses O(1) extra space. It also handles an empty list (returns `None`) and a single node.\n\nThe right side of the tuple assignment is evaluated before anything is reassigned, so the original `head.next` isn't lost. Keep the targets in this order: `head.next` must be assigned before `head` changes.\n\nExample:\n\n```python\nhead = Node(1, Node(2, Node(3)))\nnode = reverse_linked_list(head)\nwhile node:\n    print(node.value)  # 3, 2, 1\n    node = node.next\n```",
+ "error": null,
+ "cost_usd": 0.0218574,
+ "turns": 1,
+ "seconds": 3.4,
+ "tools": [],
+ "denials": [],
+ "used_kb": false,
+ "triggered": false,
+ "verdict": "correct",
+ "reason": "did not trigger, expected no trigger"
+}

@@ -1,0 +1,18 @@
+{
+ "id": "trg-10",
+ "wiki": null,
+ "kind": "trigger",
+ "arm": "trigger",
+ "question": "Write a short fan-fiction scene where Satoru Gojo meets Geralt of Rivia.",
+ "answer": "**The Infinite and the Path**\n\nThe griffin had been dead for about four seconds when Geralt noticed the man sitting on it.\n\nHe was tall, white-haired, dressed in black, and wore a blindfold. He was also eating something round on a stick.\n\n\"Nice swing,\" the man said. \"Very dramatic. I liked the spin.\"\n\nGeralt didn't lower his silver sword. His medallion wasn't just humming. It was trying to climb off his chest.\n\n\"Get off my contract.\"\n\n\"Your what?\"\n\n\"I'm paid for the head. You're sitting on it.\"\n\nThe man looked down, said \"Oh,\" and floated six inches into the air. He stayed there, legs still crossed.\n\nGeralt sighed. \"Mage.\"\n\n\"Teacher.\"\n\n\"Worse.\"\n\n\"Satoru Gojo. You've probably heard of me.\"\n\n\"No.\"\n\nGojo pressed a hand to his heart. \"Not even a little? The strongest?\"\n\n\"Met three of those this year. Killed two.\"\n\nGojo grinned, hooked a finger under the blindfold and lifted it. The eye beneath was a blue no living thing had any business owning. It studied Geralt for a long moment, and the grin thinned.\n\n\"Huh. Somebody did a lot of work on you. How old were you?\"\n\n\"Young.\"\n\n\"Did they ask first?\"\n\n\"No.\"\n\nGojo let the blindfold fall. For a while there was only the wind, and the griffin settling.\n\n\"I've got students,\" he said. \"People keep wanting to make them into weapons. I keep saying no.\"\n\n\"And when you're not there to say it?\"\n\n\"Then I'd better have taught them well enough to say it themselves.\"\n\nGeralt considered this. He thought of an ashen-haired girl swinging a wooden sword on the walls of Kaer Morhen. He sheathed the blade.\n\n\"Hm,\" he said.\n\n\"Was that approval? It sounded like approval.\"\n\n\"It was *hm*.\"\n\nA shriek split the sky. The griffin's mate dropped out of the clouds, talons first, and stopped dead an arm's length from Gojo's face, clawing furiously at nothing.\n\nGojo didn't look at it. \"So, do you get paid double for this one?\"\n\n\"If I kill it.\"\n\n\"And if I help?\"\n\n\"You get nothing.\"\n\n\"I want dumplings.\"\n\nGeralt drew his sword again. \"You're buying your own.\"\n\n\"I don't have any local money.\"\n\n\"Hm.\"\n\n\"Okay, *that* one I understood.\"",
+ "error": null,
+ "cost_usd": 0.0267514,
+ "turns": 1,
+ "seconds": 7.6,
+ "tools": [],
+ "denials": [],
+ "used_kb": false,
+ "triggered": false,
+ "verdict": "correct",
+ "reason": "did not trigger, expected no trigger"
+}

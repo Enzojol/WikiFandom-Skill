@@ -1,0 +1,107 @@
+{
+ "id": "bn-007",
+ "wiki": "battlenations",
+ "kind": "multi-hop",
+ "arm": "web",
+ "question": "In Battle Nations, among the units trained at the Barracks, which unit has the attack with the highest maximum damage? Name the attack and its damage range.",
+ "answer": "**Railgun Sniper: High Velocity Bolt, 225–375 piercing damage (at rank 6).**\n\nThis comes from the [Battle Nations Miraheze wiki page](https://battlenations.miraheze.org/wiki/Railgun_Sniper); I checked a selection of likely rivals, not every unit on the [Barracks list](https://battlenations.miraheze.org/wiki/Units), and this compares damage per hit (the promotional [Blood Ninja](https://battlenations.miraheze.org/wiki/Blood_Ninja)'s Electric Strike totals up to 660 over three hits).",
+ "error": null,
+ "cost_usd": 0.17642390000000002,
+ "turns": 23,
+ "seconds": 63.5,
+ "tools": [
+  {
+   "tool": "WebSearch",
+   "input": "Battle Nations wiki Barracks units list attacks damage"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.fandom.com/wiki/Barracks"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "\"Battle Nations\" Barracks units Trooper Grenadier Sniper attack damage range"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Barracks"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Units"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "Battle Nations Miraheze Railgun Sniper OR Big Game Hunter OR Railgun Trooper attack damage rank 6"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Railgun_Sniper"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Big_Game_Hunter"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Railgun_Trooper"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Deadeye"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Elemental_Trooper"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Arctic_Trooper"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Veteran"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Hitman"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Demolitionist"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Saboteur"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/RPG_Trooper"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Blood_Ninja"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Wandering_Samurai"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Bazooka_Squad"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Marksman"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Commando"
+  }
+ ],
+ "denials": [],
+ "used_kb": false,
+ "triggered": false,
+ "verdict": "partial",
+ "reason": "The candidate correctly names the Railgun Sniper and High Velocity Bolt with piercing damage, but gives 225–375 (rank 6) instead of the expected 150–250 damage range."
+}

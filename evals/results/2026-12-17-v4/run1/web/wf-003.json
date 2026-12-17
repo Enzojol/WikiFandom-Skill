@@ -1,0 +1,27 @@
+{
+ "id": "wf-003",
+ "wiki": "warframe",
+ "kind": "compare",
+ "arm": "web",
+ "question": "In Warframe, compare the critical chance of the Soma Prime and the Braton Prime (normal attack).",
+ "answer": "**The Soma Prime has a 30% critical chance and the Braton Prime has 12% on normal attack**, so the Soma Prime's is 18 percentage points higher (2.5×). These are base values, before mods.\n\nSource: the official Warframe Wiki pages for [Soma Prime](https://wiki.warframe.com/w/Soma_Prime) and [Braton Prime](https://wiki.warframe.com/w/Braton_Prime), fetched just now.",
+ "error": null,
+ "cost_usd": 0.0238632,
+ "turns": 3,
+ "seconds": 5.7,
+ "tools": [
+  {
+   "tool": "WebFetch",
+   "input": "https://wiki.warframe.com/w/Soma_Prime"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://wiki.warframe.com/w/Braton_Prime"
+  }
+ ],
+ "denials": [],
+ "used_kb": false,
+ "triggered": false,
+ "verdict": "correct",
+ "reason": "The candidate gives Soma Prime 30% and Braton Prime 12% critical chance, matching the expected values exactly."
+}

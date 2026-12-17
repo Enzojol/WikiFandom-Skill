@@ -1,0 +1,31 @@
+{
+ "id": "bn-002",
+ "wiki": "battlenations",
+ "kind": "lookup",
+ "arm": "skill",
+ "question": "In Battle Nations, which building, at which level, is required to train the Sniper?",
+ "answer": "The Sniper is trained in the **Barracks at level 5**, and also requires the SpecOps Center to have been built.\n\nSource: the [Battle Nations Wiki Sniper page](https://battlenations.fandom.com/wiki/Sniper), read from the local copy (page fetched 2026-12-17).",
+ "error": null,
+ "cost_usd": 0.0438491,
+ "turns": 5,
+ "seconds": 8.8,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show battlenations \"Sniper\""
+  }
+ ],
+ "denials": [],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "correct",
+ "reason": "The candidate correctly states the Sniper is trained at the Barracks at level 5; the extra SpecOps Center detail does not contradict the expected answer."
+}

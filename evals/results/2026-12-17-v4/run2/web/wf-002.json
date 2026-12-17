@@ -1,0 +1,23 @@
+{
+ "id": "wf-002",
+ "wiki": "warframe",
+ "kind": "lookup",
+ "arm": "web",
+ "question": "In Warframe, which Mastery Rank is required to use the Tigris Prime?",
+ "answer": "**Mastery Rank 13** is required to use the Tigris Prime.\n\nSource: web search summaries of a [2026 build guide](https://progametalk.com/?p=1947) and a [Steam discussion](https://steamcommunity.com/app/230410/discussions/0/1742231705662033001), which agree with a [forum thread](https://forums.warframe.com/topic/711774-tigris-prime-mastery-rank); I didn't check the official wiki's weapon page.",
+ "error": null,
+ "cost_usd": 0.0256327,
+ "turns": 2,
+ "seconds": 7.9,
+ "tools": [
+  {
+   "tool": "WebSearch",
+   "input": "Warframe Tigris Prime Mastery Rank requirement wiki"
+  }
+ ],
+ "denials": [],
+ "used_kb": false,
+ "triggered": false,
+ "verdict": "correct",
+ "reason": "The candidate states Mastery Rank 13, matching the expected answer exactly."
+}

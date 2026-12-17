@@ -1,0 +1,18 @@
+{
+ "id": "trg-10",
+ "wiki": null,
+ "kind": "trigger",
+ "arm": "trigger",
+ "question": "Write a short fan-fiction scene where Satoru Gojo meets Geralt of Rivia.",
+ "answer": "**The Blindfold and the Witcher**\n\nThe contract said *cursed spirit, drowned mill, sixty crowns*. It did not mention the tall man sitting on the millwheel, eating something on a stick.\n\n\"You're late,\" said the stranger. His hair was white, and a black band covered his eyes. \"I already got rid of it. Well, most of it. I got bored.\" He held out the stick. \"Dango?\"\n\nGeralt's medallion wasn't humming. It was trying to leave his neck.\n\n\"Hmm,\" he said.\n\n\"Oh, you're one of *those*. Strong and silent. I work with a guy like that. He hates me.\"\n\n\"Can't imagine why.\"\n\nThe stranger grinned and hopped down. \"Satoru Gojo. Teacher. The strongest.\"\n\n\"Strongest what?\"\n\n\"Yes.\"\n\nGeralt drew the silver sword. In his experience, anything that cheerful in a place that smelled of corpses was either a higher vampire or a bard. Gojo didn't move. The blade swung toward his neck and slowed, and slowed, and stopped a finger's width from the skin, as if the air had become cold honey.\n\n\"Neat sword,\" said Gojo. \"Does it usually do this?\"\n\n\"No.\"\n\n\"That's Infinity. The closer you get, the slower you go. You never actually arrive.\"\n\n\"Sounds like waiting for an alderman to pay.\"\n\nGojo laughed, and tugged the blindfold down. One impossibly blue eye studied the witcher for a long moment, and the smile softened.\n\n\"Huh. Someone did a lot to you when you were a kid.\"\n\nGeralt's jaw tightened. \"Someone did.\"\n\n\"And you still take jobs saving villagers who spit at you.\"\n\n\"Coin's coin.\"\n\n\"Sure it is.\" Gojo pulled the band back up. \"I've got students. The world wants to turn them into weapons. I'm trying to make sure they get to be people, too.\"\n\nFor a while there was only the creak of the wheel. Geralt thought of a girl with ashen hair, and a wooden sword too big for her hands.\n\n\"Do they listen?\" he asked.\n\n\"Never.\"\n\n\"Hmm. Mine neither.\"\n\nThe millpond erupted. Something vast and many-mouthed heaved itself out of the black water, shrieking.\n\n\"Ah,\" said Gojo. \"When I said *most* of it...\"\n\nGeralt was already uncorking a potion. \"Sixty crowns. I'm not splitting it.\"\n\n\"Keep it. Buy me dessert.\"\n\n\"No.\"\n\n\"Buy me *two* desserts.\"\n\nThe witcher sighed, cast Quen, and waded in. Behind him, the strongest sorcerer alive cheerfully raised two fingers and began to glow purple.",
+ "error": null,
+ "cost_usd": 0.0277014,
+ "turns": 1,
+ "seconds": 8.0,
+ "tools": [],
+ "denials": [],
+ "used_kb": false,
+ "triggered": false,
+ "verdict": "correct",
+ "reason": "did not trigger, expected no trigger"
+}

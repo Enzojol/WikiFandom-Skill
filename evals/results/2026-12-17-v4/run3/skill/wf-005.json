@@ -1,0 +1,98 @@
+{
+ "id": "wf-005",
+ "wiki": "warframe",
+ "kind": "aggregate",
+ "arm": "skill",
+ "question": "In Warframe, which primary weapons have a 50% critical chance on their normal attack?",
+ "answer": "**Dread, Kuva Chakkhurr, Lenz and Prisma Lenz** have a 50% base critical chance on their main attack, before mods.\n\nNataruk reaches 50% only on charged and perfect shots, not on its quick shot, so I left it out.\n\nSource: the WARFRAME Wiki's weapon infoboxes ([Dread](https://warframe.fandom.com/wiki/Dread), [Kuva Chakkhurr](https://warframe.fandom.com/wiki/Kuva_Chakkhurr), [Lenz](https://warframe.fandom.com/wiki/Lenz), [Prisma Lenz](https://warframe.fandom.com/wiki/Prisma_Lenz)), cross-checked with its [Weapon Comparison/CSV](https://warframe.fandom.com/wiki/Weapon_Comparison/CSV) page (which showed no Prisma Lenz match), local copy synced 2026-12-17.",
+ "error": null,
+ "cost_usd": 0.14689300000000002,
+ "turns": 18,
+ "seconds": 30.2,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "Read",
+   "input": ""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py schema warframe"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT name, sql FROM sqlite_master WHERE type IN ('table','view') AND (name LIKE '%weapon%' OR sql LIKE '%crit%')\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py search warframe \"primary weapon critical chance 50% Module:Weapons data\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT m.name, m.sql, 0 FROM sqlite_master m WHERE name IN ('weaponinfoboxautomatic','weaponu17')\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show warframe \"Weapon Comparison/CSV\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py search warframe \"CritChance Slot Primary CSV AttackName CritMultiplier\""
+  },
+  {
+   "tool": "Grep",
+   "input": ""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT * FROM weaponinfoboxautomatic LIMIT 3\""
+  },
+  {
+   "tool": "Bash",
+   "input": "python3 -I - ~/.claude/projects/~-Code--worktrees-fandom-optim-evals-results-2026-12-17-v4-run3-workdir/1f2d5c78-d7dc-4e2a-85c9-f84577fb8686/tool-results/brr0ompmc.txt <<'E'\nimport sys,csv\nL=open(sys.argv[1]).read().split('\\n')\nh=next(l for l in L if l.startswith('Name,Trigger') or l.startswith(\"'Name'\"))\nH=next(csv.reader([h]))\ni={n.strip(\"'\"):k for k,n in enumerate(H)}\nprint(list(i))\nrows=[r for r in csv.reader(L) if len(r)==len(H) and r!=H]\nP=[r for r in rows if r[i['Slot']]=='Primary']\nprint(len(rows),len(P))\nfor r in P:\n    try: c=float(r[i['CritChance']])\n    except: continue\n    if abs(c-.5)<1e-6: print(r[0],'|',r[i['AttackName']],'|',r[i['Class']] if 'Class' in i else '')\nprint(\"bad\",sum(1 for l in L if ',Primary,' in l and len(next(csv.reader([l])))!=len(H)))\nE"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT title, slot, attack1critchance, url FROM weaponinfoboxautomatic WHERE slot='Primary' AND TRIM(attack1critchance) LIKE '50%' ORDER BY title\""
+  },
+  {
+   "tool": "Bash",
+   "input": "python3 -I - ~/.claude/projects/~-Code--worktrees-fandom-optim-evals-results-2026-12-17-v4-run3-workdir/1f2d5c78-d7dc-4e2a-85c9-f84577fb8686/tool-results/brr0ompmc.txt <<'E'\nimport sys,csv\nL=open(sys.argv[1]).read().split('\\n')\nH=next(csv.reader([l for l in L if l.startswith('Name,Trigger')][:1]))\ni=dict(zip(H,range(len(H))))\nrows=[r for r in csv.reader(L) if len(r)==len(H) and r!=H]\nP=[r for r in rows if r[i['Slot']]=='Primary']\nprint(len(rows),len(P))\nfor r in P:\n    if r[i['CritChance']] in ('0.5','0.50'):\n        print(r[0],'|',r[i['AttackName']])\nE"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT title, attack1critchance, attack2critchance, attack3critchance FROM weaponinfoboxautomatic WHERE title IN ('Nataruk','Prisma Lenz','Lenz','Dread','Kuva Chakkhurr')\""
+  },
+  {
+   "tool": "Grep",
+   "input": ""
+  }
+ ],
+ "denials": [
+  {
+   "tool_name": "Read",
+   "tool_use_id": "toolu_019r5jJf62aM1oFd1DkPrdVu",
+   "tool_input": {
+    "file_path": "<repo>/skills/fandom-kb/references/cli.md"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_012oUEBs3gH3d1maGQQ1rZsS",
+   "tool_input": {
+    "command": "python3 -I - ~/.claude/projects/~-Code--worktrees-fandom-optim-evals-results-2026-12-17-v4-run3-workdir/1f2d5c78-d7dc-4e2a-85c9-f84577fb8686/tool-results/brr0ompmc.txt <<'E'\nimport sys,csv\nL=open(sys.argv[1]).read().split('\\n')\nh=next(l for l in L if l.startswith('Name,Trigger') or l.startswith(\"'Name'\"))\nH=next(csv.reader([h]))\ni={n.strip(\"'\"):k for k,n in enumerate(H)}\nprint(list(i))\nrows=[r for r in csv.reader(L) if len(r)==len(H) and r!=H]\nP=[r for r in rows if r[i['Slot']]=='Primary']\nprint(len(rows),len(P))\nfor r in P:\n    try: c=float(r[i['CritChance']])\n    except: continue\n    if abs(c-.5)<1e-6: print(r[0],'|',r[i['AttackName']],'|',r[i['Class']] if 'Class' in i else '')\nprint(\"bad\",sum(1 for l in L if ',Primary,' in l and len(next(csv.reader([l])))!=len(H)))\nE"
+   }
+  }
+ ],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "correct",
+ "reason": "The candidate lists all four expected weapons (Dread, Lenz, Prisma Lenz, Kuva Chakkhurr) with 50% critical chance on the normal attack and correctly excludes Nataruk, whose 50% applies only to charged/perfect shots."
+}

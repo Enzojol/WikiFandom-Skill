@@ -1,0 +1,83 @@
+{
+ "id": "bn-006",
+ "wiki": "battlenations",
+ "kind": "aggregate",
+ "arm": "skill",
+ "question": "In Battle Nations, how many units require the Barracks (any level) to be trained, according to the wiki?",
+ "answer": "**61 units** list a Barracks level (1–11) as their required building.\n\nSource: the \"building required\" field of each unit's infobox on the [Battle Nations Wiki](https://battlenations.fandom.com/wiki/Barracks), counted in a local copy last synced 2026-11-26. Five more promotional units (Blood Ninja, Raider Recruit, Railgun Trooper, Special Agent, Zombie Hunter) leave that field blank but give the Barracks as their build location (66 if included), while the Barracks page's own list names only 44.",
+ "error": null,
+ "cost_usd": 0.18874580000000002,
+ "turns": 16,
+ "seconds": 22.8,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "Read",
+   "input": ""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py schema battlenations"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql battlenations \"SELECT building_required, COUNT(*) n, COUNT(DISTINCT title) pages FROM unitprofile WHERE building_required LIKE '%barrack%' GROUP BY 1\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql battlenations \"WITH p AS (SELECT DISTINCT title FROM unitprofile WHERE building_required LIKE '%barrack%'), c AS (SELECT DISTINCT title FROM buildcost WHERE building LIKE '%barrack%') SELECT 'cost_only' AS src, c.title, u.building_required, u.other_requirements FROM c LEFT JOIN unitprofile u ON u.title=c.title WHERE c.title NOT IN (SELECT title FROM p) UNION ALL SELECT 'profile_only', p.title, u.building_required, u.other_requirements FROM p JOIN unitprofile u ON u.title=p.title WHERE p.title NOT IN (SELECT title FROM c)\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql battlenations \"SELECT title, template, field, value FROM template_values WHERE (title IN ('Blood Ninja','Raider Recruit','Railgun Trooper','Special Agent','Zombie Hunter') AND (template IN ('UnitProfile','BuildCost','LegacyUnitInfobox','UnitInfobox') AND field IN ('building','building required','other requirements','notes','affiliation','production','unit level'))) OR (value LIKE '%barracks%' AND field IN ('production','other requirements','building required') AND value NOT LIKE 'Barracks level%')\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql battlenations \"SELECT p.title, substr(p.body, max(1, instr(lower(p.body),'barracks')-200), 400) AS ctx FROM pages p WHERE p.title IN ('Blood Ninja','Raider Recruit','Railgun Trooper','Special Agent','Zombie Hunter','Barracks')\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show battlenations \"Blood Ninja\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show battlenations \"Raider Recruit\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show battlenations \"Railgun Trooper\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show battlenations \"Special Agent\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show battlenations \"Zombie Hunter\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show battlenations \"Barracks\""
+  }
+ ],
+ "denials": [
+  {
+   "tool_name": "Read",
+   "tool_use_id": "toolu_01D1kj7RTyzhiGmfLrvf5kc5",
+   "tool_input": {
+    "file_path": "<repo>/skills/fandom-kb/references/cli.md"
+   }
+  }
+ ],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "correct",
+ "reason": "The candidate's headline count of 61 units matches the expected answer, and the extra context about promotional units and the Barracks page list does not contradict it."
+}

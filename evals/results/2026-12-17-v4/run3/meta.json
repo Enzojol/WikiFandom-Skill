@@ -1,0 +1,10 @@
+{
+ "model": "sonnet",
+ "kb_dir": "~/.fandom-kb-evals",
+ "files": [
+  "battlenations.yaml",
+  "jujutsu-kaisen.yaml",
+  "triggers.yaml",
+  "warframe.yaml"
+ ]
+}

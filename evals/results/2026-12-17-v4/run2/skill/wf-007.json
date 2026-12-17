@@ -1,0 +1,71 @@
+{
+ "id": "wf-007",
+ "wiki": "warframe",
+ "kind": "multi-hop",
+ "arm": "skill",
+ "question": "In Warframe, which shotgun deals the most total damage per shot on its normal attack, and which Mastery Rank does it require?",
+ "answer": "**Exergis** does the most, with **1,620 total damage per shot** (3 projectiles × 540, unmodded). It requires **Mastery Rank 8**.\n\nSource: the [WARFRAME Wiki Exergis page](https://warframe.fandom.com/wiki/Exergis), ranked against the other shotgun infoboxes' first-listed attack in a local copy synced 2026-12-17.",
+ "error": null,
+ "cost_usd": 0.1066314,
+ "turns": 13,
+ "seconds": 18.4,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "Read",
+   "input": ""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py schema warframe"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT name, sql FROM sqlite_master WHERE sql LIKE '%mastery%' OR name LIKE '%weapon%'\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py search warframe \"shotgun total damage normal attack mastery rank\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT sql FROM sqlite_master WHERE name IN ('weaponinfoboxautomatic','weaponu17')\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT substr(body,1,600) FROM pages WHERE title='Weapon Comparison/CSV'\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT m.name AS tbl, p.name AS col FROM sqlite_master m, pragma_table_info(m.name) p WHERE m.name IN ('weaponinfoboxautomatic','pages')\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT title, class, slot, mastery, attack1total, attack1total_num, attack1multishot, attack1shottype, attack1chargetime, attack1falloff, attack2total, url FROM weaponinfoboxautomatic WHERE class LIKE '%Shotgun%' ORDER BY attack1total_num DESC LIMIT 15\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT title, class, mastery, attack1total FROM weaponinfoboxautomatic WHERE (class LIKE '%Shotgun%' AND attack1total_num IS NULL) OR (class IS NULL AND categories LIKE '%Shotgun%')\""
+  }
+ ],
+ "denials": [
+  {
+   "tool_name": "Read",
+   "tool_use_id": "toolu_017rd4jTfUBN6f1fmMF9Y7g1",
+   "tool_input": {
+    "file_path": "<repo>/skills/fandom-kb/references/cli.md"
+   }
+  }
+ ],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "correct",
+ "reason": "The candidate names Exergis with 1,620 damage per shot and Mastery Rank 8, matching every required fact in the expected answer."
+}

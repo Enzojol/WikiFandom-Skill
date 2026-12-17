@@ -1,0 +1,39 @@
+{
+ "id": "bn-001",
+ "wiki": "battlenations",
+ "kind": "lookup",
+ "arm": "web",
+ "question": "In Battle Nations, what is the Riot Trooper's HP at each rank?",
+ "answer": "I've read the HP table on the community wiki, so here is the answer.\n\n| Rank | 1 | 2 | 3 | 4 | 5 | 6 |\n|---|---|---|---|---|---|---|\n| **HP** | 60 | 65 | 70 | 80 | 85 | 90 |\n\nSource: the [Battle Nations Miraheze wiki's Riot Trooper page](https://battlenations.miraheze.org/wiki/Riot_Trooper); Fandom refused my fetch (HTTP 402), though a search summary showed the same HP values for [its page](https://battlenations.fandom.com/wiki/Riot_Trooper).",
+ "error": null,
+ "cost_usd": 0.0611259,
+ "turns": 6,
+ "seconds": 26.2,
+ "tools": [
+  {
+   "tool": "WebSearch",
+   "input": "Battle Nations Riot Trooper unit HP per rank wiki"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.fandom.com/wiki/Riot_Trooper"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.fandom.com/api.php?action=parse&page=Riot_Trooper&prop=wikitext&format=json&redirects=1"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "\"Riot Trooper\" \"Battle Nations\" HP rank 1 2 3 4 5 6 stats"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Riot_Trooper"
+  }
+ ],
+ "denials": [],
+ "used_kb": false,
+ "triggered": false,
+ "verdict": "wrong",
+ "reason": "The candidate gives 60, 65, 70, 80, 85, 90 without noting the page's HP/armor inconsistency, which the grading notes require for that alternative to count, and it does not match the expected 70, 85, 105, 120, 140, 155."
+}

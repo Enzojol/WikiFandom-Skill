@@ -1,0 +1,39 @@
+{
+ "id": "bn-002",
+ "wiki": "battlenations",
+ "kind": "lookup",
+ "arm": "web",
+ "question": "In Battle Nations, which building, at which level, is required to train the Sniper?",
+ "answer": "**The Sniper needs a level 5 Barracks.** It also requires a SpecOps Center (I saw no level given for it) and player level 24.\n\nSource: the [community Battle Nations wiki on Miraheze, Sniper page](https://battlenations.miraheze.org/wiki/Sniper). The Fandom wiki refused my fetch (HTTP 402), so I didn't check it against that one.",
+ "error": null,
+ "cost_usd": 0.0631364,
+ "turns": 6,
+ "seconds": 24.0,
+ "tools": [
+  {
+   "tool": "WebSearch",
+   "input": "Battle Nations Sniper unit train building level required wiki"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.fandom.com/wiki/Sniper"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.fandom.com/wiki/Sharpshooter"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "\"Sniper\" Battle Nations unit \"Barracks level\" OR \"Special Ops\" sniper requirement, distinct from Sharpshooter"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Sniper"
+  }
+ ],
+ "denials": [],
+ "used_kb": false,
+ "triggered": false,
+ "verdict": "correct",
+ "reason": "The candidate states the Sniper requires a level 5 Barracks, matching the expected answer, and the extra prerequisites do not contradict it."
+}

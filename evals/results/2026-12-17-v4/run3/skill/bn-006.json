@@ -1,0 +1,83 @@
+{
+ "id": "bn-006",
+ "wiki": "battlenations",
+ "kind": "aggregate",
+ "arm": "skill",
+ "question": "In Battle Nations, how many units require the Barracks (any level) to be trained, according to the wiki?",
+ "answer": "**66 units** are built at the Barracks according to the wiki, though only 61 of them list a Barracks level as \"Building required\"; the other 5 (Blood Ninja, Raider Recruit, Railgun Trooper, Special Agent, Zombie Hunter) name it only in their build cost, and several of those were limited-time promotions.\n\nSource: a count over the unit pages' cost and profile boxes in a local copy of the [Battle Nations Wiki](https://battlenations.fandom.com) (last synced 2026-11-26), e.g. [Zombie Hunter](https://battlenations.fandom.com/wiki/Zombie_Hunter).",
+ "error": null,
+ "cost_usd": 0.1808324,
+ "turns": 16,
+ "seconds": 20.2,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "Read",
+   "input": ""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py schema battlenations"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql battlenations \"SELECT building_required, COUNT(*) n, COUNT(DISTINCT title) pages FROM unitprofile WHERE building_required LIKE '%barrack%' GROUP BY 1 ORDER BY 2 DESC\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql battlenations \"WITH p AS (SELECT DISTINCT title FROM unitprofile WHERE building_required LIKE '%barrack%'), b AS (SELECT DISTINCT title FROM buildcost WHERE building LIKE '%barrack%') SELECT 'cost_only' src, title, (SELECT group_concat(building_required) FROM unitprofile u WHERE u.title=b.title) req FROM b WHERE title NOT IN (SELECT title FROM p) UNION ALL SELECT 'profile_only', title, (SELECT group_concat(building) FROM buildcost c WHERE c.title=p.title) FROM p WHERE title NOT IN (SELECT title FROM b)\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql battlenations \"SELECT p.title, substr(p.body,1,1200) FROM pages p WHERE p.title IN ('Blood Ninja','Raider Recruit','Railgun Trooper','Special Agent','Zombie Hunter')\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql battlenations \"SELECT title, template, field, value FROM template_values WHERE (value LIKE '%barracks%' AND field NOT IN ('building')) AND title NOT IN (SELECT title FROM unitprofile WHERE building_required LIKE '%barrack%') AND template IN ('UnitProfile','UnitInfobox','LegacyUnitInfobox','HealCost','Infobox/NPC')\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py search battlenations \"Barracks units trained\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show battlenations \"Blood Ninja\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show battlenations \"Raider Recruit\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show battlenations \"Railgun Trooper\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show battlenations \"Special Agent\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show battlenations \"Zombie Hunter\""
+  }
+ ],
+ "denials": [
+  {
+   "tool_name": "Read",
+   "tool_use_id": "toolu_01AQPBRBKffPQk42djE2G2VD",
+   "tool_input": {
+    "file_path": "<repo>/skills/fandom-kb/references/cli.md"
+   }
+  }
+ ],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "partial",
+ "reason": "The headline answer is 66, which falls in the partial range; the candidate does report 61 units listing Barracks under 'Building required', matching EXPECTED, but presents that as a sub-count rather than its answer."
+}

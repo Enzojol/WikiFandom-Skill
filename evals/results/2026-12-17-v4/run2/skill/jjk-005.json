@@ -1,0 +1,39 @@
+{
+ "id": "jjk-005",
+ "wiki": "jujutsu-kaisen",
+ "kind": "aggregate",
+ "arm": "skill",
+ "question": "How many episodes of the Jujutsu Kaisen anime use \"SPECIALZ\" as their opening theme?",
+ "answer": "**18 episodes**, Episodes 30–47 (the Shibuya Incident run of season 2).\n\nSource: the Jujutsu Kaisen Wiki's [SpecialZ page](https://jujutsu-kaisen.fandom.com/wiki/SpecialZ) gives that range, and its episode infoboxes list SPECIALZ as the opening for 18 episodes (local copy synced 2026-12-17).",
+ "error": null,
+ "cost_usd": 0.1118776,
+ "turns": 7,
+ "seconds": 7.8,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py search jujutsu-kaisen \"SPECIALZ\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py schema jujutsu-kaisen"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show jujutsu-kaisen \"SpecialZ\""
+  }
+ ],
+ "denials": [],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "correct",
+ "reason": "The candidate gives 18 episodes, episodes 30 to 47, matching the expected count and range; the season 2 arc label is extra correct detail."
+}

@@ -36,14 +36,18 @@ uv run evals/grade.py evals/results/<date>                    # judge + evals/re
 - `skill` arm: the same, plus this repo loaded with `--plugin-dir`, Bash limited to `uv run` / `python3`, and the pre-built KBs.
 - `trigger` arm: `triggers.yaml` only, prompts sent as written; `--arms web,skill` leaves it out.
 - `--restricted` keeps user settings, hooks and other plugins out of both arms. Each run starts in an empty working directory.
+- For a result with several runs, send each run to its own directory (`--out evals/results/<date>/run1`, `run2`, …), grade each one, then `uv run evals/aggregate.py evals/results/<date> --baseline evals/results/<earlier run>`. The report shows the mean over the runs with the lowest and highest run, and a regression check: the skill arm may lose at most one answer on any question kind against the baseline.
 - The judge (`opus` by default, no tools) grades correct / partial / wrong and keeps a one-line reason for each verdict.
 
 ## Results kept in the repository
 
 | Run | Overall (web / skill) | |
 |---|---|---|
+| [`2026-12-17-v4`](results/2026-12-17-v4/) | 82% / 98% | three runs, mean over the runs; the same 21 questions plus the injection question, and the trigger set (100% accuracy). Not yet the numbers in the main README |
+| [`2026-12-17-v4-first`](results/2026-12-17-v4-first/) | 82% / 98% | the first three runs, before the description sentence about Wikipedia; trigger accuracy 90% |
+| [`2026-12-17-v4-profiles`](results/2026-12-17-v4-profiles/) | – / 97% | skill arm against the KBs rebuilt with the shipped profiles, three runs |
 | [`2026-11-24-v3`](results/2026-11-24-v3/) | 62% / 98% | the run behind the numbers in the main README |
 | [`2026-11-24-v2`](results/2026-11-24-v2/) | 64% / 95% | earlier iteration, kept for comparison |
 | [`2026-11-24`](results/2026-11-24/) | 64% / 86% | earlier iteration, kept for comparison |
 
-All three runs answer the same 21 questions, and the grading moves a few points from one run to the next. Read the two earlier runs as steps on the way to v3, not as separate benchmarks.
+The three 2026-11-24 runs answer the same 21 questions, and the grading moves a few points from one run to the next. Read the two earlier runs as steps on the way to v3, not as separate benchmarks.

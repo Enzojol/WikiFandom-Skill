@@ -1,0 +1,27 @@
+{
+ "id": "jjk-002",
+ "wiki": "jujutsu-kaisen",
+ "kind": "lookup",
+ "arm": "web",
+ "question": "What is the title of Jujutsu Kaisen manga chapter 236, and which volume collects it?",
+ "answer": "Chapter 236 is titled **\"Heading South\"** (南へ, *Minami e*), and it's collected in **Volume 26**, also titled *Heading South*.\n\nSource: Wikipedia's [List of Jujutsu Kaisen chapters](https://en.wikipedia.org/wiki/List_of_Jujutsu_Kaisen_chapters), which gives the volume's release dates as April 4, 2024 in Japan and May 20, 2025 in English.",
+ "error": null,
+ "cost_usd": 0.0372011,
+ "turns": 3,
+ "seconds": 12.4,
+ "tools": [
+  {
+   "tool": "WebSearch",
+   "input": "Jujutsu Kaisen chapter 236 title volume"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://en.wikipedia.org/wiki/List_of_Jujutsu_Kaisen_chapters"
+  }
+ ],
+ "denials": [],
+ "used_kb": false,
+ "triggered": false,
+ "verdict": "correct",
+ "reason": "The candidate gives the title \"Heading South\" and volume 26, both matching the expected answer, and the extra detail does not contradict them."
+}

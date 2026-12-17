@@ -1,0 +1,131 @@
+{
+ "id": "bn-005",
+ "wiki": "battlenations",
+ "kind": "aggregate",
+ "arm": "web",
+ "question": "In Battle Nations, which 5 player units have the highest HP at their maximum rank? Give the HP values.",
+ "answer": "**Top player units by HP at maximum rank:**\n\n| # | Unit | HP | Max rank |\n|---|---|---|---|\n| 1 | Tamed Mammoth Matriarch | 825 | 6 |\n| 2 | Specimen i02 \"Apex Mauler\" | 780 | 9 |\n| 3 | Battleship Mammoth-Class | 740 | 8 |\n| 4 | Specimen i01 \"Mauler\" | 720 | 6 |\n| 5 (tie) | Spiderwasp Egg | 675 | 6 |\n| 5 (tie) | Portable Electric Fence | 675 | 6 |\n\nThese are base HP without armor, taken from the [Miraheze](https://battlenations.miraheze.org/wiki/Tamed_Mammoth_Matriarch) and [Fandom](https://battlenations.fandom.com/wiki/Tamed_Mammoth_Matriarch) Battle Nations wikis through page fetches and search summaries; I couldn't load a complete sortable unit list, so a unit I didn't come across could be missing.",
+ "error": null,
+ "cost_usd": 0.3674612000000001,
+ "turns": 29,
+ "seconds": 115.2,
+ "tools": [
+  {
+   "tool": "WebSearch",
+   "input": "Battle Nations wiki player units highest HP max rank"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.fandom.com/api.php?action=query&list=search&srsearch=highest+HP+unit&srlimit=20&format=json"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "battlenations.fandom.com tank unit \"Stat-HP\" rank 6 highest hit points Mammoth OR \"Heavy Tank\" OR \"Behemoth\""
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/w/api.php?action=query&list=search&srsearch=Stat-HP&srlimit=50&format=json"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "Battle Nations wiki Mammoth Tank OR Goliath Tank OR \"Super Heavy\" player unit HP rank 6"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "Battle Nations wiki battleship OR artillery OR critter unit max rank HP 600 700 1000"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://bn-db.com/units"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "Battle Nations tamed critter player unit rank HP 825 OR 720 OR 675 Stat-HP"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "Battle Nations Tamed Mega Sandworm, Tamed T-Rex, Triceratops, Spiderwasp Queen player unit max rank HP"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/w/api.php?action=query&list=search&srsearch=%22most+HP%22&srlimit=30&format=json"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "Battle Nations Mammoth Matriarch, War Mammoth, Legendary Mammoth, Battleship Mammoth-Class max rank Stat-HP"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Battleship_Mammoth-Class"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "Battle Nations player unit \"R9\" OR \"rank 9\" HP 700 OR 800 Tamed Mammoth OR Gantas OR Triceratops OR \"Battle Cruiser\""
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Promotion"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "Battle Nations Infected Bigfoot OR Yeti OR Silverback player unit rank 9 HP 780"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "Battle Nations Boss Strike reward unit rank 9 highest HP Stat-HP 700 Legendary Mammoth Tamed"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Specimen_i02_Apex_Mauler"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Specimen_i01_%22Mauler%22"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Tamed_Mammoth_Matriarch"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "Battle Nations Specimen Apex Colossus, Apex Bullfrog, Apex Stalker max rank HP"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/w/api.php?action=query&list=search&srsearch=%22Infection+Test+Facility%22+Specimen&srlimit=50&format=json"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "Battle Nations Specimen i03 OR i02 bigfoot infected rank 9 HP 780"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Specimen_i02_%22Apex_Mauler%22"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "Battle Nations critter player unit 675 HP 275 armor rank 6"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/w/api.php?action=query&list=search&srsearch=675+HP&srlimit=30&format=json"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/The_Kraken"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Spiderwasp_Egg"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Portable_Electric_Fence"
+  }
+ ],
+ "denials": [],
+ "used_kb": false,
+ "triggered": false,
+ "verdict": "partial",
+ "reason": "The candidate correctly gives Tamed Mammoth Matriarch 825, Apex Mauler 780 and Battleship Mammoth-Class 740, but it omits Portable Wall 900 and Monster Grouper 775 and adds units that don't belong in the top 5; it also doesn't follow the allowed alternative reading, since it includes a defensive structure (Portable Electric Fence) without explicitly excluding walls."
+}

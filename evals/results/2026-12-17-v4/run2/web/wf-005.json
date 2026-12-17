@@ -1,0 +1,39 @@
+{
+ "id": "wf-005",
+ "wiki": "warframe",
+ "kind": "aggregate",
+ "arm": "web",
+ "question": "In Warframe, which primary weapons have a 50% critical chance on their normal attack?",
+ "answer": "**Dread, Kuva Chakkhurr, Lenz and Prisma Lenz** have 50% base crit chance on their main attack (for Dread and the Lenzes, that's a bow shot). Nataruk has a 50% attack too, but it isn't its first-listed one.\n\nSource: the official wiki's [primary weapon data module](https://wiki.warframe.com/w/Module:Weapons/data/primary), read in chunks through an automated summariser, so a weapon could have been missed, especially where the chunks split.",
+ "error": null,
+ "cost_usd": 0.06765700000000001,
+ "turns": 6,
+ "seconds": 31.7,
+ "tools": [
+  {
+   "tool": "WebSearch",
+   "input": "Warframe primary weapons 50% critical chance normal attack wiki comparison"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://wiki.warframe.com/w/Module:Weapons/data/primary?action=raw"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://wiki.warframe.com/w/Module:Weapons/data/primary?action=raw"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://wiki.warframe.com/w/Module:Weapons/data/primary?action=raw"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://wiki.warframe.com/w/Module:Weapons/data/primary?action=raw"
+  }
+ ],
+ "denials": [],
+ "used_kb": false,
+ "triggered": false,
+ "verdict": "correct",
+ "reason": "The candidate names all four expected weapons (Dread, Lenz, Prisma Lenz, Kuva Chakkhurr) and adds no weapon above 50%; Nataruk is mentioned only as a side note and explicitly left out of the answer."
+}

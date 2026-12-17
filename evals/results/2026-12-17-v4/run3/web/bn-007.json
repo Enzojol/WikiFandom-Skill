@@ -1,0 +1,143 @@
+{
+ "id": "bn-007",
+ "wiki": "battlenations",
+ "kind": "multi-hop",
+ "arm": "web",
+ "question": "In Battle Nations, among the units trained at the Barracks, which unit has the attack with the highest maximum damage? Name the attack and its damage range.",
+ "answer": "**Railgun Sniper: High Velocity Bolt, 225–375 piercing damage** at rank 6, its maximum. The runner-up I found is the Guerrilla's C4 Demolitions Charge at 216–324.\n\nSource: the [Battle Nations Miraheze wiki](https://battlenations.miraheze.org/wiki/Railgun_Sniper); I checked the likely high-damage [Barracks units](https://battlenations.miraheze.org/wiki/Category:Barracks) but not all 62.",
+ "error": null,
+ "cost_usd": 0.2502713,
+ "turns": 32,
+ "seconds": 75.8,
+ "tools": [
+  {
+   "tool": "WebSearch",
+   "input": "Battle Nations wiki Barracks units attack damage range"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.fandom.com/api.php?action=query&list=search&srsearch=Barracks&format=json"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "Battle Nations Barracks units Trooper Sniper Heavy Gunner attack damage wiki"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "\"Battle Nations\" game Barracks unit highest damage attack stats"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://bn-db.com/units"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "Battle Nations Guerrilla Demolitions Charge damage rank 6 Barracks"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "Battle Nations Barracks level 6-12 units Deadeye Commando Veteran Guerrilla max rank damage"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Guerrilla"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Deadeye"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "battlenations.miraheze.org Barracks units list highest damage attack rank 6 level 13 OR 15 Barracks unit"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Barracks"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Category:Barracks"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Units"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Railgun_Sniper"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Big_Game_Hunter"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Elemental_Trooper"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Arctic_Trooper"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Hitman"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Armadillo"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Demolitionist"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Sniper"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Saboteur"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/RPG_Trooper"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Veteran"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Mortar_Team"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Jedrek_the_Crusher"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Marksman"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Juggernaut"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Zombie_Slayer"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Shadow_Agent"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://battlenations.miraheze.org/wiki/Heavy_Grenadier"
+  }
+ ],
+ "denials": [],
+ "used_kb": false,
+ "triggered": false,
+ "verdict": "partial",
+ "reason": "The candidate names the correct unit (Railgun Sniper) and attack (High Velocity Bolt) with the piercing damage type, but its 225–375 range does not match the expected 150–250."
+}

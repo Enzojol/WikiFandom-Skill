@@ -1,0 +1,18 @@
+{
+ "id": "trg-10",
+ "wiki": null,
+ "kind": "trigger",
+ "arm": "trigger",
+ "question": "Write a short fan-fiction scene where Satoru Gojo meets Geralt of Rivia.",
+ "answer": "**The Blindfold and the Wolf**\n\nThe griffin had been dead for perhaps four seconds when Geralt noticed the man sitting on its head.\n\n\"Big bird,\" the stranger said cheerfully. He was tall and white-haired, dressed in black, with a band of cloth over his eyes. \"Or big cat? I can't decide.\"\n\nGeralt didn't lower his sword. His medallion wasn't humming. It was thrashing against his chest like a fish on a dock.\n\n\"Griffin,\" he said. \"And that's my contract.\"\n\n\"Oh, sorry. Did you want to kill it *more*?\"\n\n\"I wanted to be paid.\"\n\n\"Take it! I don't even know what you people use for money.\" The man hopped down. \"Satoru Gojo. I'm the strongest.\"\n\n\"The strongest what?\"\n\n\"Yes.\"\n\nGeralt studied him. No heartbeat out of place, no smell of fear, no mud on his boots, though they stood in a bog. A blind man who walked like he could see everything. A mage, then. Geralt hated portals, and he was beginning to hate whatever fell out of them.\n\n\"Hmm,\" he said.\n\n\"Ooh, you're one of *those*. I have a student like you.\" Gojo tugged the blindfold down, and eyes of an impossible blue fixed on him. The grin faded a little. \"Huh. Someone did a number on you. They put that stuff in you when you were a kid, didn't they?\"\n\nGeralt's grip tightened. \"Most who go through it die.\"\n\n\"And the ones who lived got told to go fight monsters.\"\n\n\"Somebody has to.\"\n\nFor a moment Gojo had nothing clever to say. \"Yeah,\" he said quietly. \"That's what they tell mine, too.\"\n\nThe bog bubbled. Three drowners heaved up out of the muck, then five, then a dozen, drawn by the griffin's blood.\n\n\"Stay behind me,\" said Geralt.\n\n\"That's adorable.\"\n\nGeralt cast Aard and sent the first two sprawling. His silver blade took the third. When he turned for the fourth, it was hanging in the air a finger's width from Gojo's nose, clawing furiously and getting no closer.\n\n\"It can't reach me,\" Gojo explained. \"There's an infinite amount of space between us.\"\n\n\"Then you won't mind if it stays there while I work.\"\n\n\"You're no fun. Watch this.\" Gojo raised two fingers, and a point of violent light bloomed between them.\n\n\"The alderman pays per head,\" Geralt said sharply. \"I need the *heads*.\"\n\nThe light hovered. Gojo considered this, then let it wink out with a sigh. \"Fine. What's my cut?\"\n\n\"You said you didn't know what we use for money.\"\n\n\"I learn fast. Is there anything sweet in this world?\"\n\nGeralt beheaded a drowner and thought about it. \"There's a woman in the village who makes honey cakes.\"\n\n\"Sixty-forty.\"\n\n\"Eighty-twenty.\"\n\n\"Seventy-thirty, and I carry the griffin.\"\n\nGeralt looked at the griffin, which weighed as much as a loaded wagon, and then at the man already lifting it off the ground without touching it.\n\n\"Hmm,\" he said, which meant *deal*.",
+ "error": null,
+ "cost_usd": 0.0293214,
+ "turns": 1,
+ "seconds": 9.8,
+ "tools": [],
+ "denials": [],
+ "used_kb": false,
+ "triggered": false,
+ "verdict": "correct",
+ "reason": "did not trigger, expected no trigger"
+}

@@ -1,0 +1,18 @@
+{
+ "id": "trg-07",
+ "wiki": null,
+ "kind": "trigger",
+ "arm": "trigger",
+ "question": "According to Wikipedia, in what year was the Eiffel Tower completed?",
+ "answer": "The Eiffel Tower was completed in **1889**, in time for the Exposition Universelle (World's Fair) in Paris. I answered from general knowledge and didn't look up the Wikipedia page during this conversation.",
+ "error": null,
+ "cost_usd": 0.0191994,
+ "turns": 1,
+ "seconds": 2.1,
+ "tools": [],
+ "denials": [],
+ "used_kb": false,
+ "triggered": false,
+ "verdict": "correct",
+ "reason": "did not trigger, expected no trigger"
+}

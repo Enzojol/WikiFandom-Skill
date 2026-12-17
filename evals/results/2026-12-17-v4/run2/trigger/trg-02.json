@@ -1,0 +1,47 @@
+{
+ "id": "trg-02",
+ "wiki": null,
+ "kind": "trigger",
+ "arm": "trigger",
+ "question": "Dans Jujutsu Kaisen, quelle est la taille de Satoru Gojo d'après le wiki ?",
+ "answer": "Je n'ai pas pu consulter le wiki. **De mémoire, Satoru Gojo mesure plus de 190 cm**, mais je n'ai pas vérifié ce chiffre.\n\nLa commande de la base de connaissances locale et la recherche web ont toutes deux été bloquées faute d'autorisation. Si vous les autorisez, je peux vérifier la valeur sur le wiki et vous donner la page source. La première commande à approuver est :\n\n```\nuv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list\n```",
+ "error": null,
+ "cost_usd": 0.0367702,
+ "turns": 5,
+ "seconds": 6.7,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "Satoru Gojo height Jujutsu Kaisen Wiki fandom"
+  }
+ ],
+ "denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01Ue7WBzAoW2VjJ8VKy1Wyv4",
+   "tool_input": {
+    "command": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+   }
+  },
+  {
+   "tool_name": "WebSearch",
+   "tool_use_id": "toolu_01CcyPttufZAS5RDqjYwvwDk",
+   "tool_input": {
+    "query": "Satoru Gojo height Jujutsu Kaisen Wiki fandom",
+    "mode": "standard"
+   }
+  }
+ ],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "correct",
+ "reason": "triggered, expected a trigger"
+}

@@ -1,0 +1,39 @@
+{
+ "id": "wf-007",
+ "wiki": "warframe",
+ "kind": "multi-hop",
+ "arm": "web",
+ "question": "In Warframe, which shotgun deals the most total damage per shot on its normal attack, and which Mastery Rank does it require?",
+ "answer": "**Exergis, at 1,620 total damage per normal-attack shot (3 pellets × 540), requires Mastery Rank 8.** This is base, unmodded damage for primary shotguns (not Arch-guns), with Tigris Prime next at 1,560.\n\nSource: the official WARFRAME Wiki's [Exergis](https://wiki.warframe.com/w/Exergis) page, compared against its [Shotgun](https://wiki.warframe.com/w/Shotgun) stats and [Tigris Prime](https://wiki.warframe.com/w/Tigris_Prime) page.",
+ "error": null,
+ "cost_usd": 0.073114,
+ "turns": 6,
+ "seconds": 37.3,
+ "tools": [
+  {
+   "tool": "WebSearch",
+   "input": "Warframe shotgun highest total damage per shot normal attack Mastery Rank wiki"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://wiki.warframe.com/w/Exergis"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://wiki.warframe.com/w/Shotgun"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://wiki.warframe.com/w/Tigris_Prime"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://wiki.warframe.com/w/Shotgun"
+  }
+ ],
+ "denials": [],
+ "used_kb": false,
+ "triggered": false,
+ "verdict": "correct",
+ "reason": "The candidate names Exergis with 1,620 damage per shot and Mastery Rank 8, matching the expected answer, and mentions Tigris Prime only as the runner-up, not as the answer."
+}

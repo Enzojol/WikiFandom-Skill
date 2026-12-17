@@ -1,0 +1,95 @@
+{
+ "id": "wf-006",
+ "wiki": "warframe",
+ "kind": "aggregate",
+ "arm": "skill",
+ "question": "In Warframe, which primary weapon with no Mastery Rank requirement (MR 0) deals the most damage per shot on its normal attack?",
+ "answer": "**Nataruk** (a bow, MR 0): **450 damage** on an uncharged Quick Shot, and **900** on a Charged or Perfect Shot.\n\nSource: the [Warframe Fandom wiki's weapon stats CSV](https://warframe.fandom.com/wiki/Weapon_Comparison/CSV) (synced today, base damage without mods or crits). I left out Artemis Bow, which is Ivara's ability weapon rather than a primary you can equip.",
+ "error": null,
+ "cost_usd": 0.17582770000000003,
+ "turns": 19,
+ "seconds": 35.5,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "Read",
+   "input": ""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py schema warframe"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py search warframe \"Module Weapons data primary weapon stats Mastery Rank 0\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT name, sql FROM sqlite_master WHERE type='table' AND (sql LIKE '%mastery%' OR name LIKE '%weapon%')\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT (SELECT sql FROM sqlite_master WHERE name='weaponinfoboxautomatic') AS s, (SELECT group_concat(title,' | ') FROM pages WHERE title LIKE 'Module:%' OR title LIKE 'Weapon Comparison%' OR title LIKE '%Mastery Rank%') AS t\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show warframe \"Weapon Comparison\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show warframe \"Weapon Comparison/Primary\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT * FROM weaponinfoboxautomatic LIMIT 2\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py search warframe \"Sniper rifle Mastery Rank 0 primary damage Vectis Rubico bow MK1-Paris MK1-Strun\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT sql, (SELECT substr(body,1,2500) FROM pages WHERE title='Weapon Comparison/CSV') FROM sqlite_master WHERE name='pages'\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT sql FROM sqlite_master WHERE name='pages'\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT group_concat(name) FROM pragma_table_info('pages')\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT name FROM pragma_table_info('pages') UNION ALL SELECT name FROM sqlite_master WHERE name LIKE '%fts%'\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show warframe \"Weapon Comparison/CSV\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show warframe \"Weapon Comparison/CSV\" | python3 -I -c '\nimport sys,csv\nL=sys.stdin.read().split(\"\\n\")\nhs=[i for i,l in enumerate(L) if l.startswith(\"Name,\") or l.startswith(\"\\x27Name\")]\nprint(\"headers\",[(i,L[i][:600]) for i in hs])\nh=next(csv.reader([L[hs[0]]]))\nrows=[]\nfor l in L[hs[0]+1:]:\n    r=next(csv.reader([l],quotechar=\"\\x27\"),[])\n    if len(r)!=len(h): \n        if rows and (not l or l.startswith((\"Name\",\"```\",\"#\"))): break\n        continue\n    rows.append(dict(zip(h,r)))\nprint(len(rows)); print(rows[0])\ndef f(x):\n    try: return float(x)\n    except: return 0.0\nsel=[r for r in rows if r.get(\"Slot\",\"\").strip(\"\\x27\")==\"Primary\" and f(r.get(\"Mastery\"))==0]\nfor r in sorted(sel,key=lambda r:-f(r[\"BaseDamage\"])*max(1,f(r.get(\"Multishot\")))):\n    print(r[\"Name\"],\"|\",r[\"AttackName\"],\"|\",r[\"BaseDamage\"],\"x\",r.get(\"Multishot\"),\"|\",r.get(\"AvgShotDmg\"),r.get(\"Trigger\"),r.get(\"Introduced\"))\n'"
+  }
+ ],
+ "denials": [
+  {
+   "tool_name": "Read",
+   "tool_use_id": "toolu_01JFMxjPQbyRzQS6gBfUC9Se",
+   "tool_input": {
+    "file_path": "<repo>/skills/fandom-kb/references/cli.md"
+   }
+  }
+ ],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "correct",
+ "reason": "The candidate names Nataruk with 450 damage on its normal (uncharged) attack, matching the expected answer, and the extra charged-shot detail is consistent and does not contradict it."
+}
