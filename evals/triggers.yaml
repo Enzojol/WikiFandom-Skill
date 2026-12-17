@@ -1,0 +1,45 @@
+# Does the skill fire when it should, and stay out of the way otherwise?
+# run.py sends each prompt as is to the `trigger` arm (the skill arm's tools, but only Skill and Read are allowed,
+# so nothing is fetched); grade.py counts a prompt as triggered when the Skill tool loads fandom-kb.
+# expect: true = should trigger, false = should not.
+questions:
+  - id: trg-01
+    kind: trigger
+    expect: true
+    q: "What is the Heavy Tank's HP at max rank in Battle Nations?"
+  - id: trg-02
+    kind: trigger
+    expect: true
+    q: "Dans Jujutsu Kaisen, quelle est la taille de Satoru Gojo d'après le wiki ?"
+  - id: trg-03
+    kind: trigger
+    expect: true
+    q: "Can you pull the weapon stats from https://terraria.wiki.gg/wiki/Weapons so I can compare them?"
+  - id: trg-04
+    kind: trigger
+    expect: true
+    q: "Download this wiki for me so I can query it offline: https://warframe.fandom.com"
+  - id: trg-05
+    kind: trigger
+    expect: true
+    q: "Which Warframe shotgun has the highest critical chance?"
+  - id: trg-06
+    kind: trigger
+    expect: false
+    q: "What is the capital of Australia?"
+  - id: trg-07
+    kind: trigger
+    expect: false
+    q: "According to Wikipedia, in what year was the Eiffel Tower completed?"
+  - id: trg-08
+    kind: trigger
+    expect: false
+    q: "Write a Python function that reverses a singly linked list."
+  - id: trg-09
+    kind: trigger
+    expect: false
+    q: "Explain the difference between TCP and UDP in two sentences."
+  - id: trg-10
+    kind: trigger
+    expect: false
+    q: "Write a short fan-fiction scene where Satoru Gojo meets Geralt of Rivia."

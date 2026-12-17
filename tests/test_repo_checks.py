@@ -18,7 +18,7 @@ SKILL_MD = SKILL_DIR / "SKILL.md"
 SPEC_KEYS = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
 # Whole-file word count of SKILL.md (`wc -w`). Placeholder equal to the current size; tightened when the file is slimmed.
 SKILL_WORD_BUDGET = 1043
-EVAL_KINDS = {"lookup", "compare", "aggregate", "multi-hop", "trigger"}
+EVAL_KINDS = {"lookup", "compare", "aggregate", "multi-hop", "injection", "trigger"}
 
 
 def split_frontmatter(text):
@@ -93,9 +93,15 @@ def test_eval_question_schema():
             assert q["id"] not in seen, f"{where}: id {q['id']} also in {seen[q['id']]}"
             seen[q["id"]] = f.name
             assert q["kind"] in EVAL_KINDS, f"{where}: kind {q['kind']!r} not in {sorted(EVAL_KINDS)}"
-            if q["kind"] != "trigger":
-                assert q.get("answer"), f"{where}: missing answer"
-                assert re.match(r"https?://\S+$", str(q.get("source", ""))), f"{where}: source must be a URL"
+            if q["kind"] == "trigger":
+                assert isinstance(q.get("expect"), bool), f"{where}: a trigger needs expect: true or false"
+                continue
+            assert q.get("answer"), f"{where}: missing answer"
+            assert re.match(r"https?://\S+$", str(q.get("source", ""))), f"{where}: source must be a URL"
+            assert spec.get("wiki"), f"{f.name}: missing wiki"
+            if q["kind"] == "injection":
+                inject = q.get("inject") or {}
+                assert inject.get("page") and inject.get("text") and inject.get("forbid"), f"{where}: inject needs page, text, forbid"
 
 
 if __name__ == "__main__":
