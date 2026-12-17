@@ -2,7 +2,7 @@
 
 Answering model: `sonnet` through `claude -p --restricted`, **3 runs** of the same questions. `web` = WebSearch + WebFetch only; `skill` = the same plus fandom-kb with pre-built KBs. Score: correct 1, partial 0.5, wrong 0. Cells show the mean over the runs and, in brackets, the lowest and highest run.
 
-Experiment for the shipped profiles (plan item B7): the skill arm only, against copies of the three eval KBs where `kb build-db` applied the candidate `skills/fandom-kb/profiles/<wiki>.yaml` (renamed tables, image columns dropped). The baseline below is the `skill` column of `../2026-12-17-v4/`, run on the same questions with the same SKILL.md and the same KB content without profiles.
+Experiment for the shipped profiles (commit 55e0348): the skill arm only, against copies of the three eval KBs where `kb build-db` applied the candidate `skills/fandom-kb/profiles/<wiki>.yaml` (renamed tables, image columns dropped). The baseline below is the `skill` column of `../2026-12-17-v4/`, run on the same questions with the same SKILL.md and the same KB content without profiles.
 
 Baseline for the regression rule: `2026-12-17-v4`.
 

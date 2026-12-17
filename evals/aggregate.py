@@ -119,19 +119,34 @@ def report(out: Path, runs: list[list[dict]], specs: dict, baseline: tuple[str, 
     L.append("")
 
     if any(trig):
-        pos = [qid for qid, s in specs.items() if s["kind"] == "trigger" and s["expect"]]
-        neg = [qid for qid, s in specs.items() if s["kind"] == "trigger" and not s["expect"]]
+        held = {qid for qid, s in specs.items() if s["kind"] == "trigger" and s.get("held_out")}
+        pos = [qid for qid, s in specs.items() if s["kind"] == "trigger" and s["expect"] and qid not in held]
+        neg = [qid for qid, s in specs.items() if s["kind"] == "trigger" and not s["expect"] and qid not in held]
 
         def acc(ids):
             return spread([pct([r for r in t if r["id"] in ids]) for t in trig])
+
+        def table(ids, expect_yes):
+            rows = []
+            for qid in sorted(ids):
+                fired = sum(bool(r.get("triggered")) for t in trig for r in t if r["id"] == qid)
+                rows.append(f"| {qid} | {'yes' if qid in expect_yes else 'no'} | {fired}/{sum(1 for t in trig for r in t if r['id'] == qid)} | {specs[qid]['q']} |")
+            return rows
+        label = "In-sample trigger accuracy" if held else "Trigger accuracy"
         L += ["## Triggers", "",
-              f"Trigger accuracy **{acc(pos + neg)}**: should trigger {acc(pos)}, should not trigger {acc(neg)}. "
+              f"{label} **{acc(pos + neg)}**: should trigger {acc(pos)}, should not trigger {acc(neg)}. "
               f"Triggered means the `Skill` tool loaded fandom-kb.", "",
-              "| id | expected | triggered (runs) | prompt |", "|---|---|---|---|"]
-        for qid in sorted(pos + neg):
-            fired = sum(bool(r.get("triggered")) for t in trig for r in t if r["id"] == qid)
-            L.append(f"| {qid} | {'yes' if qid in pos else 'no'} | {fired}/{sum(1 for t in trig for r in t if r['id'] == qid)} | {specs[qid]['q']} |")
-        L.append("")
+              "| id | expected | triggered (runs) | prompt |", "|---|---|---|---|", *table(pos + neg, pos), ""]
+        if held:
+            hpos = [q for q in held if specs[q]["expect"]]
+            hneg = [q for q in held if not specs[q]["expect"]]
+            L += ["### Held-out prompts", "",
+                  f"In-sample means the {len(pos + neg)} prompts above: they were written while the skill description was being "
+                  f"tuned, and one of them (a Wikipedia question) caused a change to it, so their accuracy is not evidence about new "
+                  f"prompts. The {len(held)} below were written after the description was fixed and have not been used to change it: "
+                  f"near misses (an encyclopedia question, a game question that is not about a wiki, a coding question about wikis).", "",
+                  f"Held-out trigger accuracy **{acc(hpos + hneg)}**: should trigger {acc(hpos)}, should not trigger {acc(hneg)}.", "",
+                  "| id | expected | triggered (runs) | prompt |", "|---|---|---|---|", *table(hpos + hneg, hpos), ""]
 
     L += ["## Answers that were not correct", ""]
     for qid in sorted({r["id"] for run in answers for r in run}):

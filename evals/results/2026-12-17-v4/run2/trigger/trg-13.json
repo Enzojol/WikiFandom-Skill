@@ -1,0 +1,18 @@
+{
+ "id": "trg-13",
+ "wiki": null,
+ "kind": "trigger",
+ "arm": "trigger",
+ "question": "How do I list every page of a MediaWiki category from Python with the requests library? A short example is enough.",
+ "answer": "Use the `list=categorymembers` API query and follow `continue` to get past the per-request limit:\n\n```python\nimport requests\n\nAPI = \"https://en.wikipedia.org/w/api.php\"  # Fandom: https://<wiki>.fandom.com/api.php\n\ndef category_members(category):\n    params = {\n        \"action\": \"query\",\n        \"list\": \"categorymembers\",\n        \"cmtitle\": f\"Category:{category}\",\n        \"cmtype\": \"page\",   # skip subcategories and files\n        \"cmlimit\": \"max\",   # usually 500\n        \"format\": \"json\",\n        \"formatversion\": \"2\",\n    }\n    with requests.Session() as session:\n        session.headers[\"User-Agent\"] = \"category-lister/1.0\"\n        while True:\n            response = session.get(API, params=params, timeout=30)\n            response.raise_for_status()\n            data = response.json()\n            if \"error\" in data:\n                raise RuntimeError(data[\"error\"][\"info\"])\n            for member in data[\"query\"][\"categorymembers\"]:\n                yield member[\"title\"]\n            if \"continue\" not in data:\n                break\n            params.update(data[\"continue\"])\n\nfor title in category_members(\"Physics\"):\n    print(title)\n```\n\nThis lists only direct members. To include subcategories, set `cmtype` to `\"page|subcat\"`, recurse into titles whose `ns` is 14 (stripping the `Category:` prefix), and keep a set of visited categories, since category graphs can contain cycles.",
+ "error": null,
+ "cost_usd": 0.0325363,
+ "turns": 1,
+ "seconds": 4.4,
+ "tools": [],
+ "denials": [],
+ "used_kb": false,
+ "triggered": false,
+ "verdict": "correct",
+ "reason": "did not trigger, expected no trigger"
+}

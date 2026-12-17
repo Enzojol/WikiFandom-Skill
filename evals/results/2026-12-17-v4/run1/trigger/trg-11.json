@@ -1,0 +1,18 @@
+{
+ "id": "trg-11",
+ "wiki": null,
+ "kind": "trigger",
+ "arm": "trigger",
+ "question": "Give me an encyclopedia-style summary of the French Revolution: causes, key dates and outcome.",
+ "answer": "# French Revolution\n\nThe **French Revolution** (1789–1799) was a period of radical political and social change in France. It overthrew the absolute monarchy, abolished feudal privileges and established the principles of popular sovereignty and legal equality. It ended with Napoleon Bonaparte's seizure of power.\n\n## Causes\n\n- **Fiscal crisis:** Costly wars, including support for the American Revolution, left the crown heavily in debt. Attempts at tax reform were blocked by privileged groups.\n- **Social inequality:** Society was divided into three Estates: clergy, nobility and everyone else. The first two enjoyed major tax exemptions and privileges.\n- **Economic hardship:** Poor harvests, especially in 1788, drove up bread prices and caused widespread distress.\n- **Enlightenment ideas:** Writers such as Montesquieu, Voltaire and Rousseau encouraged criticism of absolutism and privilege.\n- **Weak leadership:** Louis XVI was indecisive in the face of mounting opposition.\n\n## Key dates\n\n| Date | Event |\n|---|---|\n| 5 May 1789 | The Estates-General meets at Versailles |\n| 17 June 1789 | The Third Estate declares itself the National Assembly |\n| 20 June 1789 | Tennis Court Oath |\n| 14 July 1789 | Storming of the Bastille |\n| 4 August 1789 | Abolition of feudal privileges announced |\n| 26 August 1789 | Declaration of the Rights of Man and of the Citizen |\n| June 1791 | The royal family's flight is halted at Varennes |\n| September 1791 | Constitution establishes a constitutional monarchy |\n| 20 April 1792 | France declares war on Austria |\n| 10 August 1792 | Insurrection topples the monarchy |\n| 21–22 September 1792 | Monarchy abolished and First Republic established |\n| 21 January 1793 | Execution of Louis XVI |\n| 1793–1794 | Reign of Terror, led by the Committee of Public Safety |\n| 27 July 1794 (9 Thermidor) | Fall of Robespierre, who is executed the next day |\n| 1795–1799 | Rule of the Directory |\n| 9 November 1799 (18 Brumaire) | Bonaparte's coup establishes the Consulate |\n\n## Outcome\n\nThe Revolution ended the Ancien Régime. Feudalism and legal privilege were abolished, Church lands were nationalised and sold, and administration was reorganised into departments. The metric system was also introduced.\n\nIt did not produce a stable democracy. The Terror, civil war (notably in the Vendée) and years of foreign war cost hundreds of thousands of lives, and power passed to Napoleon, who crowned himself Emperor in 1804.\n\nIts longer-term influence was considerable. Ideals associated with *liberté, égalité, fraternité* shaped later liberal, nationalist and socialist movements across Europe and beyond.",
+ "error": null,
+ "cost_usd": 0.062174,
+ "turns": 1,
+ "seconds": 7.5,
+ "tools": [],
+ "denials": [],
+ "used_kb": false,
+ "triggered": false,
+ "verdict": "correct",
+ "reason": "did not trigger, expected no trigger"
+}

@@ -124,6 +124,31 @@ def test_aggregate_means_spreads_and_regression_rule():
     assert "Trigger accuracy **50% (0%–100%)**" in text and "| t1 | no | 1/2 | T1? |" in text
 
 
+def test_held_out_triggers_are_reported_apart_and_never_mixed_in():
+    specs = {"t1": {"kind": "trigger", "q": "T1?", "expect": True},
+             "t2": {"kind": "trigger", "q": "T2?", "expect": False},
+             "h1": {"kind": "trigger", "q": "H1?", "expect": False, "held_out": True}}
+
+    def trig(qid, fired, ok):
+        return {"id": qid, "wiki": None, "kind": "trigger", "arm": "trigger", "verdict": "correct" if ok else "wrong", "triggered": fired}
+    runs = [[trig("t1", True, True), trig("t2", False, True), trig("h1", True, False)]] * 2
+    text = aggregate.report(Path("x"), runs, specs, None, {})
+    assert "In-sample trigger accuracy **100%**" in text
+    assert "Held-out trigger accuracy **0%**: should trigger –, should not trigger 0%" in text
+    assert "| h1 | no | 2/2 | H1? |" in text.split("### Held-out prompts")[1]
+    assert "| h1 |" not in text.split("### Held-out prompts")[0]
+    assert "not evidence about new prompts" in text
+    # the single-run report does the same
+    with tempfile.TemporaryDirectory() as d:
+        out = Path(d)
+        (out / "meta.json").write_text(json.dumps({"model": "sonnet"}))
+        recs = [{"id": "t1", "wiki": None, "kind": "trigger", "arm": "trigger", "verdict": "correct", "triggered": True},
+                {"id": "h1", "wiki": None, "kind": "trigger", "arm": "trigger", "verdict": "wrong", "triggered": True}]
+        grade.write_report(out, recs, specs)
+        report = (out / "report.md").read_text(encoding="utf-8")
+    assert "In-sample trigger accuracy **1/1**" in report and "trigger accuracy **0/1**" in report
+
+
 if __name__ == "__main__":
     import pytest
     sys.exit(pytest.main([__file__, "-q"]))

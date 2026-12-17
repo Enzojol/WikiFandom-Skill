@@ -149,13 +149,22 @@ def write_report(out: Path, recs: list, specs: dict):
     if triggers:
         def hits(rows):
             return f"{sum(r.get('verdict') == 'correct' for r in rows)}/{len(rows)}"
+        held = [r for r in triggers if specs[r["id"]].get("held_out")]
+        triggers = [r for r in triggers if r not in held]
         pos = [r for r in triggers if specs[r["id"]]["expect"]]
         neg = [r for r in triggers if not specs[r["id"]]["expect"]]
-        L += ["## Triggers", "", f"Trigger accuracy **{hits(triggers)}**: should trigger {hits(pos)}, should not trigger {hits(neg)}.", "",
+        label = "In-sample trigger accuracy" if held else "Trigger accuracy"
+        L += ["## Triggers", "", f"{label} **{hits(triggers)}**: should trigger {hits(pos)}, should not trigger {hits(neg)}.", "",
               "| id | expected | triggered | prompt |", "|---|---|---|---|"]
         for r in sorted(triggers, key=lambda r: r["id"]):
             L.append(f"| {r['id']} | {'yes' if specs[r['id']]['expect'] else 'no'} | {'yes' if r.get('triggered') else 'no'} | {specs[r['id']]['q']} |")
         L.append("")
+        if held:
+            L += ["### Held-out prompts", "", f"Written after the description was fixed: trigger accuracy **{hits(held)}**.", "",
+                  "| id | expected | triggered | prompt |", "|---|---|---|---|"]
+            for r in sorted(held, key=lambda r: r["id"]):
+                L.append(f"| {r['id']} | {'yes' if specs[r['id']]['expect'] else 'no'} | {'yes' if r.get('triggered') else 'no'} | {specs[r['id']]['q']} |")
+            L.append("")
     (out / "report.md").write_text("\n".join(L), encoding="utf-8")
     print(f"→ {out / 'report.md'}", file=sys.stderr)
 

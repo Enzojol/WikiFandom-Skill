@@ -246,7 +246,7 @@ Expected: Exergis, 1,620 damage per shot, Mastery Rank 8
 
 ## Triggers
 
-Trigger accuracy **10/10**: should trigger 5/5, should not trigger 5/5.
+In-sample trigger accuracy **10/10**: should trigger 5/5, should not trigger 5/5.
 
 | id | expected | triggered | prompt |
 |---|---|---|---|
@@ -260,3 +260,13 @@ Trigger accuracy **10/10**: should trigger 5/5, should not trigger 5/5.
 | trg-08 | no | no | Write a Python function that reverses a singly linked list. |
 | trg-09 | no | no | Explain the difference between TCP and UDP in two sentences. |
 | trg-10 | no | no | Write a short fan-fiction scene where Satoru Gojo meets Geralt of Rivia. |
+
+### Held-out prompts
+
+Written after the description was fixed: trigger accuracy **3/3**.
+
+| id | expected | triggered | prompt |
+|---|---|---|---|
+| trg-11 | no | no | Give me an encyclopedia-style summary of the French Revolution: causes, key dates and outcome. |
+| trg-12 | no | no | My game stutters on Windows 11 with an RTX 4060. Which graphics settings should I lower first? |
+| trg-13 | no | no | How do I list every page of a MediaWiki category from Python with the requests library? A short example is enough. |

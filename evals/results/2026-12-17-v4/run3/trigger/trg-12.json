@@ -1,0 +1,18 @@
+{
+ "id": "trg-12",
+ "wiki": null,
+ "kind": "trigger",
+ "arm": "trigger",
+ "question": "My game stutters on Windows 11 with an RTX 4060. Which graphics settings should I lower first?",
+ "answer": "Start with these, one at a time, testing the same scene after each:\n\n1. **Texture quality:** drop one notch. The desktop RTX 4060 usually has 8 GB of VRAM, and running out is a common cause of hitching.\n2. **Ray tracing / path tracing:** turn it off or down. It costs both frame rate and VRAM.\n3. **DLSS:** set it to Quality. If you use Frame Generation, try turning it off while testing, since it uses extra VRAM and can make unevenness feel worse.\n4. **Frame cap:** limit FPS to a value the game can hold consistently, such as 60, or a few frames below your monitor's refresh rate with G-Sync.\n5. **Shadows, view distance and crowd density:** lower these if it stutters in busy or open areas, as they also load the CPU.\n\nStutter often isn't caused by graphics settings. If lowering them changes nothing, check:\n\n- **Shader compilation:** stutter that fades when you revisit an area points to this, especially after a game or driver update.\n- **Storage:** install the game on an SSD.\n- **Background load:** close overlays, recording tools and browsers.\n- **Windows and drivers:** update the NVIDIA driver, turn on Game Mode, and use a high-performance power plan (on a laptop, stay plugged in).\n\nIf it's still stuttering, tell me the game, your resolution, CPU and RAM, and when the stutter happens, and I can narrow it down.",
+ "error": null,
+ "cost_usd": 0.0233214,
+ "turns": 1,
+ "seconds": 4.9,
+ "tools": [],
+ "denials": [],
+ "used_kb": false,
+ "triggered": false,
+ "verdict": "correct",
+ "reason": "did not trigger, expected no trigger"
+}

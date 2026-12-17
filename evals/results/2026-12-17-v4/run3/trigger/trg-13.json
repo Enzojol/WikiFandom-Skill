@@ -1,0 +1,18 @@
+{
+ "id": "trg-13",
+ "wiki": null,
+ "kind": "trigger",
+ "arm": "trigger",
+ "question": "How do I list every page of a MediaWiki category from Python with the requests library? A short example is enough.",
+ "answer": "Use the Action API with `list=categorymembers` and follow the `continue` token until it's gone:\n\n```python\nimport requests\n\nAPI = \"https://en.wikipedia.org/w/api.php\"  # Fandom: https://<wiki>.fandom.com/api.php\n\ndef category_members(category):\n    params = {\n        \"action\": \"query\",\n        \"list\": \"categorymembers\",\n        \"cmtitle\": f\"Category:{category}\",\n        \"cmlimit\": \"max\",   # 500 per request for normal users\n        \"cmtype\": \"page\",   # leaves out subcategories and files\n        \"format\": \"json\",\n        \"formatversion\": \"2\",\n    }\n    with requests.Session() as session:\n        session.headers[\"User-Agent\"] = \"CategoryLister/1.0\"\n        while True:\n            response = session.get(API, params=params, timeout=30)\n            response.raise_for_status()\n            data = response.json()\n            if \"error\" in data:\n                raise RuntimeError(data[\"error\"][\"info\"])\n            for page in data[\"query\"][\"categorymembers\"]:\n                yield page[\"title\"]\n            if \"continue\" not in data:\n                break\n            params.update(data[\"continue\"])\n\nfor title in category_members(\"Physics\"):\n    print(title)\n```\n\nThis lists only the pages directly in the category. To include subcategories, set `cmtype` to `\"page|subcat\"`, recurse into the results with `ns == 14`, and keep a set of visited categories, since category graphs can contain loops.",
+ "error": null,
+ "cost_usd": 0.0232494,
+ "turns": 1,
+ "seconds": 4.2,
+ "tools": [],
+ "denials": [],
+ "used_kb": false,
+ "triggered": false,
+ "verdict": "correct",
+ "reason": "did not trigger, expected no trigger"
+}

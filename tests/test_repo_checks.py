@@ -95,6 +95,7 @@ def test_eval_question_schema():
             assert q["kind"] in EVAL_KINDS, f"{where}: kind {q['kind']!r} not in {sorted(EVAL_KINDS)}"
             if q["kind"] == "trigger":
                 assert isinstance(q.get("expect"), bool), f"{where}: a trigger needs expect: true or false"
+                assert isinstance(q.get("held_out", False), bool), f"{where}: held_out is true or false"
                 continue
             assert q.get("answer"), f"{where}: missing answer"
             assert re.match(r"https?://\S+$", str(q.get("source", ""))), f"{where}: source must be a URL"

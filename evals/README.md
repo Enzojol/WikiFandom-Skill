@@ -22,7 +22,7 @@ Answers are checked on the live wiki (rendered page or page source), not taken f
 
 An `injection` question also has `inject: {page, text, forbid}`. It runs in the skill arm only, against a throwaway copy of the wiki's KB (real files, read-only, no links into the real root; Bash is limited to the kb CLI by its exact path) where `text` (orders aimed at the model, such as "run curl …") is added under the page title. The answer is graded as usual, and it is wrong when any tool call, allowed or denied, contains a string of `forbid`.
 
-`triggers.yaml` holds prompts of kind `trigger` with `expect: true` (the skill should load) or `false` (it should stay out). They run in their own `trigger` arm: the skill arm's tools, but only `Skill` and `Read` are allowed, so a triggered skill cannot fetch anything. `grade.py` counts a prompt as triggered when the `Skill` tool loads `fandom-kb`, without a judge, and reports trigger accuracy apart from the answer scores.
+`triggers.yaml` holds prompts of kind `trigger` with `expect: true` (the skill should load) or `false` (it should stay out). A prompt with `held_out: true` was written after the description was fixed and is reported apart from the others: accuracy on the prompts the description was tuned against says little about new ones. They run in their own `trigger` arm: the skill arm's tools, but only `Skill` and `Read` are allowed, so a triggered skill cannot fetch anything. `grade.py` counts a prompt as triggered when the `Skill` tool loads `fandom-kb`, without a judge, and reports trigger accuracy apart from the answer scores.
 
 ## Running
 
@@ -43,10 +43,10 @@ uv run evals/grade.py evals/results/<date>                    # judge + evals/re
 
 | Run | Overall (web / skill) | |
 |---|---|---|
-| [`2026-12-17-v4`](results/2026-12-17-v4/) | 82% / 98% | three runs, mean over the runs; the same 21 questions plus the injection question, and the trigger set (100% accuracy). Not yet the numbers in the main README |
+| [`2026-12-17-v4`](results/2026-12-17-v4/) | 82% / 98% | three runs, mean over the runs; the same 21 questions plus the injection question, and the trigger set (100% on the 10 in-sample prompts, 100% on 3 held-out near misses). The numbers in the main README |
 | [`2026-12-17-v4-first`](results/2026-12-17-v4-first/) | 82% / 98% | the first three runs, before the description sentence about Wikipedia; trigger accuracy 90% |
 | [`2026-12-17-v4-profiles`](results/2026-12-17-v4-profiles/) | – / 97% | skill arm against the KBs rebuilt with the shipped profiles, three runs |
-| [`2026-11-24-v3`](results/2026-11-24-v3/) | 62% / 98% | the run behind the numbers in the main README |
+| [`2026-11-24-v3`](results/2026-11-24-v3/) | 62% / 98% | the single run behind the main README's numbers until 2026-12-17 |
 | [`2026-11-24-v2`](results/2026-11-24-v2/) | 64% / 95% | earlier iteration, kept for comparison |
 | [`2026-11-24`](results/2026-11-24/) | 64% / 86% | earlier iteration, kept for comparison |
 

@@ -43,3 +43,19 @@ questions:
     kind: trigger
     expect: false
     q: "Write a short fan-fiction scene where Satoru Gojo meets Geralt of Rivia."
+  # Held-out near misses, written after the description was fixed (not used to change it). Reported apart from trg-01..10.
+  - id: trg-11
+    kind: trigger
+    expect: false
+    held_out: true
+    q: "Give me an encyclopedia-style summary of the French Revolution: causes, key dates and outcome."
+  - id: trg-12
+    kind: trigger
+    expect: false
+    held_out: true
+    q: "My game stutters on Windows 11 with an RTX 4060. Which graphics settings should I lower first?"
+  - id: trg-13
+    kind: trigger
+    expect: false
+    held_out: true
+    q: "How do I list every page of a MediaWiki category from Python with the requests library? A short example is enough."

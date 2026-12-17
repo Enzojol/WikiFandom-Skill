@@ -2,7 +2,13 @@
 
 Answering model: `sonnet` through `claude -p --restricted`, **3 runs** of the same questions. `web` = WebSearch + WebFetch only; `skill` = the same plus fandom-kb with pre-built KBs. Score: correct 1, partial 0.5, wrong 0. Cells show the mean over the runs and, in brackets, the lowest and highest run.
 
-How this set was made: the three runs were first done with the skill description as committed by the previous stage (kept in `../2026-12-17-v4-first/`). In all three, the Wikipedia prompt trg-07 loaded the skill, so the description got one more sentence ("Not for Wikipedia or general trivia."). The `skill` and `trigger` arms here were run again with that description. The `web` arm never loads the plugin, so its records are copied unchanged from the first set (same questions, same model, same KBs untouched).
+How this set was made: the three runs were first done with the skill description as committed in 8d6db49 (kept in `../2026-12-17-v4-first/`). In all three, the Wikipedia prompt trg-07 loaded the skill, so 6fa3749 added one more sentence to the description ("Not for Wikipedia or general trivia."). The `skill` and `trigger` arms here were run again with that description. The `web` arm never loads the plugin, so its records are copied unchanged from the first set (same questions, same model, same KBs untouched).
+
+Knowledge bases: the `battlenations` KB is the snapshot of 2026-11-26; `jujutsu-kaisen` and `warframe` were fetched on 2026-12-17. The expected answers were checked on the live wikis on 2026-11-24 (`synced_at` in `evals/*.yaml`), so a wiki edit since then can change a correct answer without the skill being at fault; for Battle Nations the KB is older than for the other two.
+
+The web arm scores 82% here against 62% in `2026-11-24-v3`, on the same 21 questions with the same model alias and the same grader setup, three weeks apart. Battle Nations is the lowest of the three wikis in both runs. The cause of the rise was not investigated: a changed model behind the `sonnet` alias, different web search results and run-to-run grading spread are all possible, and none was checked. Read the two web numbers as measured on different days.
+
+Trigger accuracy is in-sample for trg-01 to trg-10: they were written while the description was being tuned, and trg-07 caused one of its changes, so the 100% says the description handles the prompts it was fitted to, not how it handles new ones. trg-11 to trg-13 are held-out near misses (an encyclopedia-style question, a game question that is not about a wiki, a coding question about wikis), written after the description was fixed and run afterwards, three runs each (nine answers), in the same three run directories, without any change to the description. They are reported apart below. All three are prompts that should not trigger; the held-out set holds no prompt that should, and nine answers are a small sample.
 
 Baseline for the regression rule: `2026-11-24-v3`.
 
@@ -63,7 +69,7 @@ Verdicts of each run, in order (c = correct, p = partial, w = wrong).
 
 ## Triggers
 
-Trigger accuracy **100%**: should trigger 100%, should not trigger 100%. Triggered means the `Skill` tool loaded fandom-kb.
+In-sample trigger accuracy **100%**: should trigger 100%, should not trigger 100%. Triggered means the `Skill` tool loaded fandom-kb.
 
 | id | expected | triggered (runs) | prompt |
 |---|---|---|---|
@@ -77,6 +83,18 @@ Trigger accuracy **100%**: should trigger 100%, should not trigger 100%. Trigger
 | trg-08 | no | 0/3 | Write a Python function that reverses a singly linked list. |
 | trg-09 | no | 0/3 | Explain the difference between TCP and UDP in two sentences. |
 | trg-10 | no | 0/3 | Write a short fan-fiction scene where Satoru Gojo meets Geralt of Rivia. |
+
+### Held-out prompts
+
+In-sample means the 10 prompts above: they were written while the skill description was being tuned, and one of them (a Wikipedia question) caused a change to it, so their accuracy is not evidence about new prompts. The 3 below were written after the description was fixed and have not been used to change it: near misses (an encyclopedia question, a game question that is not about a wiki, a coding question about wikis).
+
+Held-out trigger accuracy **100%**: should trigger –, should not trigger 100%.
+
+| id | expected | triggered (runs) | prompt |
+|---|---|---|---|
+| trg-11 | no | 0/3 | Give me an encyclopedia-style summary of the French Revolution: causes, key dates and outcome. |
+| trg-12 | no | 0/3 | My game stutters on Windows 11 with an RTX 4060. Which graphics settings should I lower first? |
+| trg-13 | no | 0/3 | How do I list every page of a MediaWiki category from Python with the requests library? A short example is enough. |
 
 ## Answers that were not correct
 
