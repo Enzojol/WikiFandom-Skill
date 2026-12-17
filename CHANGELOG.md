@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+- Stored data changes. Run `kb build-db <wiki> --reparse` on an existing knowledge base to get them (no download needed; `kb` is `fandom_kb.py`).
+  - A bare URL in an infobox field (`|website=https://example.org/a`) is kept. It was stored as an empty value.
+  - A per-rank column such as `Max HP=70; 85; 105` no longer loses ranks when another key of the table already has the generated name (`max_hp=20` is stored as `max_hp_2`). The generated column takes a suffix instead (`max_hp_2_r2`), and so does `<col>_num` when a column of that name exists.
+  - Keys in other scripts keep their name as a column (`体力`, `Здоровье`, `ステータス`) instead of collapsing to `x`; accents on Latin letters are still dropped (`Défense` is `defense`). `ß`, `ø` and `ł` are now kept as written. Quote such names in SQL: `SELECT "体力" FROM ...`.
+- `kb sql` refuses anything that writes, `ATTACH` and `PRAGMA` other than `table_info`, and stops a query after 20 seconds (`--timeout` changes it) with a message that says so.
+- A second `fetch`, `import` or `build-db` on the same wiki while one is running stops with a message instead of writing the same files (Unix; Windows has no lock).
+
+### Changed
+- CI prints test coverage.
+
 ## 0.1.1 (2026-12-09)
 
 ### Fixed

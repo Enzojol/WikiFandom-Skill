@@ -7,6 +7,7 @@ import json
 import re
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -14,6 +15,7 @@ sys.path.insert(0, str(HERE.parent / "skills" / "fandom-kb" / "scripts"))
 sys.path.insert(0, str(HERE / "fixtures"))
 
 import fandom_kb as fk  # noqa: E402
+fcntl = fk.fcntl
 from sample_wiki import PAGES, FakeClient, to_xml_dump  # noqa: E402
 from portable_wiki import PI_PAGES, PI_PROPS  # noqa: E402
 
@@ -429,6 +431,290 @@ def test_import_dump():
         kb = fk.KB(root, "samplewiki")
         assert len(kb.index) == 3 and kb.aliases["HG"] == "Heavy Gunner"
         assert kb.index["Raider"]["url"] == "https://samplewiki.fandom.com/wiki/Raider"
+
+
+# ---------------------------------------------------------------------------
+# Parser and CLI fixes
+# ---------------------------------------------------------------------------
+
+import contextlib  # noqa: E402
+import io  # noqa: E402
+import sqlite3  # noqa: E402
+
+
+def _cli(*argv) -> str:
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        fk.main(list(argv))
+    return out.getvalue()
+
+
+def _exits(fn, *args, **kw) -> str:
+    """The message of the SystemExit that fn raises (the tests also run without pytest)."""
+    try:
+        fn(*args, **kw)
+    except SystemExit as e:
+        return str(e.code)
+    raise AssertionError("expected SystemExit")
+
+
+LINK_PAGES = {
+    "Alpha": "{{Infobox Gadget\n|website=https://example.org/a\n|official=[https://example.org Site]\n|cost=5\n}}\nAlpha text.",
+    "Beta": "{{Infobox Gadget\n|website=https://example.org/b\n|official=[https://example.org/b B site]\n|cost=6\n}}\nBeta text.",
+}
+
+
+def test_bare_urls_in_infobox_fields_are_kept():
+    box = fk.parse_wikitext(LINK_PAGES["Alpha"], "Alpha")["infoboxes"][0]
+    assert box["fields"]["website"] == "https://example.org/a"
+    assert box["fields"]["official"] == "Site"  # a titled link keeps its title
+    with tempfile.TemporaryDirectory() as d:
+        root = Path(d)
+        _sync(root, FakeClient(pages=LINK_PAGES, redirects={}))
+        kb = fk.KB(root, "samplewiki")
+        assert "https://example.org/a" in (kb.pages / "Alpha.md").read_text(encoding="utf-8")
+        cols, rows = fk.run_sql(kb, "SELECT title, website, official FROM infobox_gadget ORDER BY title")
+        assert rows == [("Alpha", "https://example.org/a", "Site"), ("Beta", "https://example.org/b", "B site")]
+
+
+RANK_PAGES = {
+    "Alpha": "{{Infobox Gadget\n|Max HP=70; 85; 105\n|max_hp=20\n|cost=1,200 (base)\n|cost_num=7\n}}\nAlpha text.",
+    "Beta": "{{Infobox Gadget\n|Max HP=50; 60\n|max_hp=30\n|cost=800 (base)\n|cost_num=8\n}}\nBeta text.",
+}
+
+
+def test_generated_rank_and_number_columns_never_replace_existing_ones():
+    with tempfile.TemporaryDirectory() as d:
+        root = Path(d)
+        _sync(root, FakeClient(pages=RANK_PAGES, redirects={}))
+        kb = fk.KB(root, "samplewiki")
+        # "Max HP" is the ranked text, max_hp_2 the second key (20, 30); the generated rank 2 moves to max_hp_2_r2
+        cols, rows = fk.run_sql(kb, "SELECT title, max_hp, max_hp_2, max_hp_1, max_hp_2_r2, max_hp_3, max_hp_last "
+                                    "FROM infobox_gadget ORDER BY title")
+        assert rows == [("Alpha", "70; 85; 105", 20, 70, 85, 105, 105), ("Beta", "50; 60", 30, 50, 60, None, 60)]
+        # the numeric key `cost_num` is kept, the generated number goes to cost_num_r2
+        cols, rows = fk.run_sql(kb, "SELECT title, cost_num, cost_num_r2 FROM infobox_gadget ORDER BY title")
+        assert rows == [("Alpha", 7, 1200), ("Beta", 8, 800)]
+        schema_out = _cli("--root", str(root), "schema", "samplewiki")
+        for name in ("max_hp_2_r2", "max_hp_3", "max_hp_last", "cost_num_r2"):
+            assert name in schema_out
+
+
+def test_generated_names_in_isolation():
+    rows = [("A", "u", i, (None, None, None), dict(f)) for i, f in enumerate([
+        {"hp": "1; 2", "hp_1": 9, "hp_last": 8}, {"hp": "3; 4", "hp_1": 7, "hp_last": 6}])]
+    assert fk.add_rank_columns(rows) == {"hp"}
+    assert [f["hp_1_r2"] for *_, f in rows] == [1, 3] and [f["hp_1"] for *_, f in rows] == [9, 7]
+    assert [f["hp_2"] for *_, f in rows] == [2, 4] and [f["hp_last_r2"] for *_, f in rows] == [2, 4]
+
+
+def test_sql_ident_keeps_non_latin_scripts():
+    assert fk.sql_ident("Max HP") == "max_hp"
+    assert fk.sql_ident("Défense") == "defense" and fk.sql_ident("naïve café") == "naive_cafe"
+    assert fk.sql_ident("体力") == "体力" and fk.sql_ident("Здоровье") == "здоровье"
+    assert fk.sql_ident("が") == "が"  # kana with a voicing mark stays one letter
+    assert fk.sql_ident("3x3") == "t_3x3" and fk.sql_ident("???") == "x"
+
+
+NON_LATIN_PAGES = {
+    "勇者": "{{Infobox 英雄\n|体力=100\n|Здоровье=70\n|Défense=3\n}}\n勇者の説明。",
+    "戦士": "{{Infobox 英雄\n|体力=120\n|Здоровье=90\n|Défense=4\n}}\n戦士の説明。",
+}
+
+
+def test_non_latin_keys_give_distinct_readable_columns():
+    with tempfile.TemporaryDirectory() as d:
+        root = Path(d)
+        _sync(root, FakeClient(pages=NON_LATIN_PAGES, redirects={}))
+        kb = fk.KB(root, "samplewiki")
+        table = fk.run_sql(kb, "SELECT table_name FROM template_tables")[1][0][0]
+        assert table == "infobox_英雄"
+        cols, rows = fk.run_sql(kb, f'SELECT title, "体力", "здоровье", defense FROM "{table}" ORDER BY title')
+        assert rows == [("勇者", 100, 70, 3), ("戦士", 120, 90, 4)]
+        out = _cli("--root", str(root), "schema", "samplewiki")
+        assert "体力" in out and "здоровье" in out
+        assert "勇者" in _cli("--root", str(root), "sql", "samplewiki", f'SELECT title FROM "{table}" WHERE "体力" = 100')
+
+
+def test_sql_refuses_writes_and_attach():
+    with tempfile.TemporaryDirectory() as d:
+        root = Path(d)
+        _sync(root)
+        kb = fk.KB(root, "samplewiki")
+        for q in ("INSERT INTO pages(title) VALUES('x')", "DROP TABLE pages", "DELETE FROM pages",
+                  f"ATTACH DATABASE '{root / 'other.db'}' AS o", "CREATE TABLE t(a)", "PRAGMA query_only=OFF",
+                  "UPDATE pages SET title='x'"):
+            try:
+                fk.run_sql(kb, q)
+            except fk.QueryError as e:
+                assert "read-only" in str(e).lower(), (q, str(e))
+            else:
+                raise AssertionError(f"accepted: {q}")
+        assert not (root / "other.db").exists()
+        assert fk.run_sql(kb, "SELECT count(*) FROM pages")[1] == [(3,)]  # nothing changed
+        assert fk.run_sql(kb, "PRAGMA table_info(pages)")[0]
+        # through the CLI the same refusals read as a message, not a traceback
+        assert "read-only" in _exits(fk.main, ["--root", str(root), "sql", "samplewiki", "WITH x AS (SELECT 1) DELETE FROM pages"]).lower()
+
+
+def test_sql_stops_a_runaway_query():
+    with tempfile.TemporaryDirectory() as d:
+        root = Path(d)
+        _sync(root)
+        kb = fk.KB(root, "samplewiki")
+        runaway = "WITH RECURSIVE c(x) AS (SELECT 1 UNION ALL SELECT x + 1 FROM c) SELECT count(*) FROM c"
+        started = time.monotonic()
+        try:
+            fk.run_sql(kb, runaway, timeout=0.3)
+        except fk.QueryError as e:
+            assert "stopped after 0.3 s" in str(e) and "--timeout" in str(e)
+        else:
+            raise AssertionError("the query was not stopped")
+        assert time.monotonic() - started < 10
+        assert "stopped after" in _exits(fk.main, ["--root", str(root), "sql", "samplewiki", runaway, "--timeout", "0.3"])
+        assert fk.run_sql(kb, "SELECT count(*) FROM pages", timeout=0.3)[1] == [(3,)]  # a normal query is not affected
+
+
+@contextlib.contextmanager
+def _held_lock(root, slug="samplewiki"):
+    (root / slug).mkdir(parents=True, exist_ok=True)
+    with open(root / slug / ".fetch.lock", "a") as f:
+        fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        yield
+
+
+def test_second_writer_is_refused_while_the_lock_is_held():
+    if fcntl is None:
+        return  # Windows: no lock
+    with tempfile.TemporaryDirectory() as d:
+        root = Path(d)
+        dump = root / "dump.xml"
+        dump.write_text(to_xml_dump(), encoding="utf-8")
+        fk.main(["--root", str(root), "import", str(dump)])
+        with _held_lock(root):
+            for argv in (["fetch", "samplewiki"], ["import", str(dump), "--name", "samplewiki"], ["build-db", "samplewiki"]):
+                msg = _exits(fk.main, ["--root", str(root), *argv])
+                assert "already writing" in msg and ".fetch.lock" in msg, (argv, msg)
+            _cli("--root", str(root), "sql", "samplewiki", "SELECT count(*) FROM pages")  # reading is not blocked
+        assert json.loads(_cli("--root", str(root), "build-db", "samplewiki"))  # released: it runs
+        assert (root / "samplewiki" / ".fetch.lock").exists() and not list(root.glob("samplewiki/*.tmp"))
+
+
+class FakeResponse:
+    def __init__(self, status=200, body=None, headers=None):
+        self.status_code, self.headers, self._body = status, headers or {}, body if body is not None else {"query": {}}
+
+    def json(self):
+        return self._body
+
+    def raise_for_status(self):
+        pass
+
+
+class FakeSession:
+    def __init__(self, *responses):
+        self.responses, self.headers, self.calls = list(responses), {}, 0
+
+    def get(self, url, params=None, timeout=None):
+        self.calls += 1
+        return self.responses.pop(0)
+
+
+@contextlib.contextmanager
+def _recorded_sleeps():
+    sleeps, real = [], fk.time.sleep
+    fk.time.sleep = sleeps.append
+    try:
+        yield sleeps
+    finally:
+        fk.time.sleep = real
+
+
+def _client(*responses):
+    c = fk.Client("https://samplewiki.fandom.com/api.php", delay=0)
+    c.s = FakeSession(*responses)
+    return c
+
+
+def test_client_waits_for_retry_after_on_429():
+    c = _client(FakeResponse(429, headers={"Retry-After": "7"}), FakeResponse(200, {"query": {"ok": 1}}))
+    with _recorded_sleeps() as sleeps:
+        assert c.get(action="query") == {"query": {"ok": 1}}
+    assert 7.0 in sleeps and c.s.calls == 2
+
+
+def test_client_retries_maxlag_and_gives_up_after_repeated_errors():
+    c = _client(FakeResponse(200, {"error": {"code": "maxlag", "info": "lagged"}}), FakeResponse(200, {"query": {"ok": 1}}))
+    with _recorded_sleeps() as sleeps:
+        assert c.get(action="query") == {"query": {"ok": 1}}
+    assert 5 in sleeps and c.s.calls == 2
+    c = _client(*[FakeResponse(503) for _ in range(6)])
+    with _recorded_sleeps():
+        try:
+            c.get(action="query")
+        except RuntimeError as e:
+            assert "Giving up" in str(e) and "503" in str(e)
+        else:
+            raise AssertionError("no error after six 503")
+    assert c.s.calls == 6
+
+
+class RecordingClient(FakeClient):
+    def __init__(self, *a, **kw):
+        super().__init__(*a, **kw)
+        self.downloaded = []
+
+    def get(self, **q):
+        if "revisions" in (q.get("prop") or "").split("|") and "clcontinue" not in q:
+            self.downloaded += q["titles"].split("|")
+        return super().get(**q)
+
+
+def test_second_fetch_downloads_only_the_changed_page():
+    with tempfile.TemporaryDirectory() as d:
+        root = Path(d)
+        first = RecordingClient()
+        _sync(root, first)
+        assert sorted(first.downloaded) == sorted(PAGES)
+        second = RecordingClient()
+        second.revs["Raider"] += 1
+        res, _, _ = _sync(root, second)
+        assert second.downloaded == ["Raider"] and res["downloaded"] == 1
+
+
+def test_large_fetch_needs_yes():
+    pages = {f"Page {i:04d}": f"Text of page {i}." for i in range(fk.CONFIRM_THRESHOLD + 1)}
+    with tempfile.TemporaryDirectory() as d:
+        client = FakeClient(pages=pages, redirects={})
+        wiki = fk.resolve("samplewiki")
+        kb = fk.KB(Path(d), wiki.slug)
+        msg = _exits(fk.sync, kb, client, wiki, {})
+        assert "3001 pages to download" in msg and "--yes" in msg
+        assert client.content_requests == 0 and not kb.index
+
+
+def test_reparse_after_a_parser_change():
+    with tempfile.TemporaryDirectory() as d:
+        root = Path(d)
+        _sync(root)
+        before = fk.KB(root, "samplewiki").index["Raider"]["summary"]
+        real = fk.parse_wikitext
+
+        def changed(*a, **kw):
+            doc = real(*a, **kw)
+            doc["summary"] = "PARSED AGAIN"
+            return doc
+
+        fk.parse_wikitext = changed
+        try:
+            fk.main(["--root", str(root), "build-db", "samplewiki"])  # without --reparse the stored pages stay as they are
+            assert fk.KB(root, "samplewiki").index["Raider"]["summary"] == before
+            fk.main(["--root", str(root), "build-db", "samplewiki", "--reparse"])
+        finally:
+            fk.parse_wikitext = real
+        kb = fk.KB(root, "samplewiki")
+        assert kb.index["Raider"]["summary"] == "PARSED AGAIN" and kb.load_doc(kb.index["Raider"])["summary"] == "PARSED AGAIN"
+        assert fk.run_sql(kb, "SELECT summary FROM pages WHERE title = 'Raider'")[1] == [("PARSED AGAIN",)]
 
 
 if __name__ == "__main__":

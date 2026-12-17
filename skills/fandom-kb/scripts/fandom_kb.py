@@ -35,6 +35,7 @@ import sys
 import time
 import unicodedata
 import xml.etree.ElementTree as ET
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
@@ -49,6 +50,11 @@ except ImportError:  # pragma: no cover
              "or: pip install mwparserfromhell requests pyyaml")
 
 try:
+    import fcntl  # Unix only: on Windows the fetch lock is skipped
+except ImportError:  # pragma: no cover
+    fcntl = None
+
+try:
     import yaml  # optional: profiles can also be JSON
 except ImportError:  # pragma: no cover
     yaml = None
@@ -59,6 +65,7 @@ DEFAULT_ROOT = Path(os.environ.get("FANDOM_KB_DIR", Path.home() / ".fandom-kb"))
 PROFILES_DIR = Path(__file__).resolve().parent.parent / "profiles"
 CONFIRM_THRESHOLD = 3000  # pages; above this `fetch` needs --yes
 AUTO_TABLE_MIN_PAGES = 2  # a body or nested data template used on this many pages gets its own SQL table
+SQL_TIMEOUT = 20  # seconds a `sql` query may run
 RANK_SEPARATORS = ("/", ";", "·")  # "40 / 46 / 52", "70; 85; 105" → one column per rank via `split`
 
 
@@ -294,7 +301,7 @@ def render_node(n, ctx: Ctx) -> str:
             ctx.links.append(page[:1].upper() + page[1:])
         return render(n.text, ctx) if n.text else target
     if isinstance(n, ExternalLink):
-        return render(n.title, ctx) if n.title else ""
+        return render(n.title, ctx) if n.title else str(n.url)  # a bare URL is its own text
     if isinstance(n, Template):
         return render_template(n, ctx)
     if isinstance(n, Argument):
@@ -616,8 +623,19 @@ def parse_number(v):
 
 
 def sql_ident(name: str) -> str:
-    s = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower()
-    s = re.sub(r"[^a-z0-9]+", "_", s).strip("_") or "x"
+    """SQL table or column name from a wiki key. Accents on Latin letters are dropped ("Défense" → "defense");
+    every other script is kept ("体力", "Здоровье"). Generated SQL always double-quotes these names."""
+    kept, latin = [], False
+    for ch in unicodedata.normalize("NFKD", name):
+        if unicodedata.combining(ch):
+            if not latin:  # a mark on a non-Latin letter belongs to it (kana voicing, Indic vowel signs)
+                kept.append(ch)
+            continue
+        latin = unicodedata.name(ch, "").startswith("LATIN")
+        kept.append(ch)
+    s = unicodedata.normalize("NFC", "".join(kept)).lower()
+    s = "".join(c if c.isalnum() or unicodedata.category(c)[0] == "M" else "_" for c in s)  # marks: Indic vowel signs
+    s = re.sub(r"_+", "_", s).strip("_") or "x"
     return ("t_" + s) if s[0].isdigit() else s
 
 
@@ -883,8 +901,7 @@ class KB:
             while table in used_names:
                 table += "_t"
             used_names.add(table)
-            add_rank_columns(rows)
-            add_number_columns(rows)
+            add_number_columns(rows, add_rank_columns(rows))
             nested = any(parent[0] is not None for *_, parent, _ in rows)
             fixed = ["title", "url", "idx"] + (["parent_template", "parent_idx", "parent_field"] if nested else [])
             cols: list[str] = []
@@ -1118,6 +1135,23 @@ def import_dump(kb: KB, path: Path, wiki: Wiki | None, all_ns: bool = False) -> 
 # Query commands
 # ---------------------------------------------------------------------------
 
+@contextmanager
+def kb_lock(kb: KB):
+    """One fetch, import or build-db at a time per knowledge base: two at once would write the same files.
+    The lock is a flock on <kb>/.fetch.lock, released when the process ends. Windows has no fcntl: no lock there."""
+    if fcntl is None:
+        yield
+        return
+    kb.dir.mkdir(parents=True, exist_ok=True)
+    with open(kb.dir / ".fetch.lock", "a") as f:
+        try:
+            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            raise SystemExit(f"Another fandom-kb command is already writing to {kb.dir} (lock: .fetch.lock). "
+                             f"Wait for it to finish, then run this again.") from None
+        yield
+
+
 def open_kb(root: Path, name: str) -> KB:
     kb = KB(root, name)
     if not kb.exists():
@@ -1172,15 +1206,47 @@ def connect_readonly(db: Path) -> sqlite3.Connection:
     return sqlite3.connect(db.resolve().as_uri() + "?mode=ro", uri=True)
 
 
-def run_sql(kb: KB, query: str, limit: int = 200) -> tuple[list, list]:
+class QueryError(Exception):
+    """A `sql` query that was refused or aborted; the message says why."""
+
+
+READ_ONLY_ACTIONS = {sqlite3.SQLITE_SELECT, sqlite3.SQLITE_READ, sqlite3.SQLITE_FUNCTION, sqlite3.SQLITE_RECURSIVE}
+
+
+def _read_only_authorizer(action, arg1, arg2, dbname, source):
+    """Allow reading only: no ATTACH, no writes, no pragma but the table listings."""
+    if action in READ_ONLY_ACTIONS:
+        return sqlite3.SQLITE_OK
+    if action == sqlite3.SQLITE_PRAGMA and (arg1 or "").lower() in ("table_info", "table_xinfo", "table_list"):
+        return sqlite3.SQLITE_OK
+    return sqlite3.SQLITE_DENY
+
+
+def run_sql(kb: KB, query: str, limit: int = 200, timeout: float = SQL_TIMEOUT) -> tuple[list, list]:
+    """Run a read-only query on kb.sqlite. Writes and ATTACH are refused; a query running longer than
+    `timeout` seconds is aborted. Both raise QueryError."""
     db = kb.dir / "kb.sqlite"
     if not db.exists():
         kb.build_db()
     con = connect_readonly(db)
-    cur = con.execute(query)
-    cols = [d[0] for d in cur.description or []]
-    rows = cur.fetchmany(limit)
-    con.close()
+    try:
+        con.execute("PRAGMA query_only=ON")
+        con.set_authorizer(_read_only_authorizer)
+        deadline = time.monotonic() + timeout
+        con.set_progress_handler(lambda: time.monotonic() > deadline, 10000)
+        try:
+            cur = con.execute(query)
+            cols = [d[0] for d in cur.description or []]
+            rows = cur.fetchmany(limit)
+        except sqlite3.DatabaseError as e:
+            if "interrupted" in str(e):
+                raise QueryError(f"Query stopped after {timeout:g} s. Narrow it with WHERE or LIMIT, "
+                                 f"or raise the limit with --timeout.") from None
+            if "not authorized" in str(e):
+                raise QueryError("Only read-only queries are allowed (no ATTACH, no writes, no PRAGMA except table_info).") from None
+            raise QueryError(f"SQL error: {e}") from None
+    finally:
+        con.close()
     return cols, rows
 
 
@@ -1217,44 +1283,67 @@ def plural(word: str) -> str:
     return word + "s"
 
 
-def add_rank_columns(rows: list) -> None:
+def free_name(base: str, taken: set) -> str:
+    """`base`, or `base_r2`, `base_r3`… when a column of that name exists. The name is added to `taken`."""
+    name, n = base, 2
+    while name in taken:
+        name, n = f"{base}_r{n}", n + 1
+    taken.add(name)
+    return name
+
+
+def add_rank_columns(rows: list) -> set:
     """Text columns holding per-rank number lists ("70; 85; 105", "40 / 46 / 52") get one numeric column per
-    rank (`hp_1`, `hp_2`…) plus `hp_last` (the maximum rank, whatever the list length). The text column stays."""
+    rank (`hp_1`, `hp_2`…) plus `hp_last` (the maximum rank, whatever the list length). The text column stays.
+    A generated name never replaces a column that already exists (`hp_2` from another key): it gets a suffix
+    (`hp_2_r2`), the same on every row. Returns the text columns that were split."""
+    taken = {k for *_, f in rows for k in f}
     candidates = list(dict.fromkeys(c for *_, f in rows for c, v in f.items() if isinstance(v, str) and v))
+    split = set()
     for c in candidates:
         vals = [f[c] for *_, f in rows if isinstance(f.get(c), str) and f[c]]
         sep = rank_separator(vals[:200]) if len(vals) >= 2 else None
         if not sep:
             continue
+        parsed = []
         for *_, f in rows:
             v = f.get(c)
-            if not (isinstance(v, str) and v):
-                continue
-            nums = [parse_number(x) for x in (y.strip() for y in v.split(sep)) if x]
-            if nums and all(n is not None for n in nums):
-                for i, n in enumerate(nums, 1):
-                    f.setdefault(f"{c}_{i}", n)
-                f.setdefault(f"{c}_last", nums[-1])
+            nums = [parse_number(x) for x in (y.strip() for y in v.split(sep)) if x] if isinstance(v, str) and v else []
+            parsed.append(nums if nums and all(n is not None for n in nums) else [])
+        if not any(parsed):
+            continue
+        split.add(c)
+        names = {i: free_name(f"{c}_{i}", taken) for i in range(1, max(map(len, parsed)) + 1)}
+        names["last"] = free_name(f"{c}_last", taken)
+        for (*_, f), nums in zip(rows, parsed):
+            for i, n in enumerate(nums, 1):
+                f[names[i]] = n
+            if nums:
+                f[names["last"]] = nums[-1]
+    return split
 
 
 LEADING_NUMBER = re.compile(r"^\s*[-+]?\d")
 
 
-def add_number_columns(rows: list) -> None:
+def add_number_columns(rows: list, skip: set = frozenset()) -> None:
     """Text columns whose values start with a number ("1,620 (48.15% Slash)", "8.75 attacks/sec", "1,70 m")
-    get a numeric `<col>_num` with that leading number, so they can be sorted and compared in SQL."""
+    get a numeric `<col>_num` with that leading number, so they can be sorted and compared in SQL.
+    `skip`: columns already split into ranks. An existing `<col>_num` is kept: the new column gets a suffix."""
+    taken = {k for *_, f in rows for k in f}
     candidates = list(dict.fromkeys(c for *_, f in rows for c, v in f.items() if isinstance(v, str) and v))
     for c in candidates:
-        if f"{c}_num" in candidates or f"{c}_last" in {k for *_, f in rows for k in f}:
+        if c in skip:
             continue
         vals = [f[c] for *_, f in rows if isinstance(f.get(c), str) and f[c].strip()]
         lead = [v for v in vals if LEADING_NUMBER.match(v)]
         if not vals or len(lead) < 0.8 * len(vals):
             continue
+        name = free_name(f"{c}_num", taken)
         for *_, f in rows:
             v = f.get(c)
             if isinstance(v, str) and LEADING_NUMBER.match(v):
-                f[f"{c}_num"] = parse_number(v)
+                f[name] = parse_number(v)
 
 
 def rank_separator(samples: list) -> str | None:
@@ -1375,6 +1464,7 @@ def main(argv=None):
     p = sub.add_parser("sql", help="read-only SQL over kb.sqlite")
     p.add_argument("wiki"); p.add_argument("query"); p.add_argument("--format", choices=["table", "json", "csv"], default="table")
     p.add_argument("--limit", type=int, default=200)
+    p.add_argument("--timeout", type=float, default=SQL_TIMEOUT, help=f"stop the query after this many seconds (default {SQL_TIMEOUT})")
 
     p = sub.add_parser("schema", help="infobox/data templates and their fields; SQL tables")
     p.add_argument("wiki"); p.add_argument("--json", action="store_true")
@@ -1399,7 +1489,8 @@ def main(argv=None):
         scope = {"categories": a.category, "limit": a.limit,
                  "pages": [x.strip() for x in a.pages.split(",") if x.strip()] if a.pages else ([wiki.page] if wiki.page else None)}
         kb = KB(root, wiki.slug)
-        res = sync(kb, Client(wiki.api, a.delay), wiki, scope, yes=a.yes, force=a.force)
+        with kb_lock(kb):
+            res = sync(kb, Client(wiki.api, a.delay), wiki, scope, yes=a.yes, force=a.force)
         print(json.dumps(res, ensure_ascii=False, indent=1))
     elif a.cmd == "import":
         wiki = None
@@ -1412,7 +1503,9 @@ def main(argv=None):
                 raise SystemExit("Could not detect the wiki from the dump; pass --name.")
             wiki = resolve(m.group(1))
             name = wiki.slug
-        res = import_dump(KB(root, name), a.dump, wiki, a.all_namespaces)
+        kb = KB(root, name)
+        with kb_lock(kb):
+            res = import_dump(kb, a.dump, wiki, a.all_namespaces)
         print(json.dumps(res, ensure_ascii=False, indent=1))
     elif a.cmd == "list":
         rows = []
@@ -1449,7 +1542,10 @@ def main(argv=None):
         kb = open_kb(root, a.wiki)
         if not re.match(r"^\s*(select|with|pragma\s+table_info|explain)\b", a.query, re.I):
             raise SystemExit("Only SELECT / WITH / PRAGMA table_info queries are allowed.")
-        cols, rows = run_sql(kb, a.query, a.limit)
+        try:
+            cols, rows = run_sql(kb, a.query, a.limit, a.timeout)
+        except QueryError as e:
+            raise SystemExit(str(e))
         print_table(cols, rows, a.format)
     elif a.cmd == "schema":
         kb = open_kb(root, a.wiki)
@@ -1506,9 +1602,11 @@ def main(argv=None):
         log(f"Draft profile → {target}. Edit it, then run `build-db {kb.slug}`. Share it upstream in profiles/{kb.slug}.yaml!")
     elif a.cmd == "build-db":
         kb = open_kb(root, a.wiki)
-        if a.reparse:
-            log(f"Re-parsed {kb.reparse()} pages from {kb.raw}")
-        print(json.dumps(kb.build_db(), ensure_ascii=False, indent=1))
+        with kb_lock(kb):
+            if a.reparse:
+                log(f"Re-parsed {kb.reparse()} pages from {kb.raw}")
+            res = kb.build_db()
+        print(json.dumps(res, ensure_ascii=False, indent=1))
 
 
 if __name__ == "__main__":

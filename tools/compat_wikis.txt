@@ -32,3 +32,5 @@ disney
 onepiece/fr
 dragonball/es
 harrypotter/de
+dragonball/ja
+naruto/ru

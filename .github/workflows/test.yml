@@ -21,5 +21,6 @@ jobs:
       - uses: astral-sh/setup-uv@v10.4.2
       # offline tests only: tools/compat.py talks to live wikis and is not run here
       - run: >
-          uv run --python ${{ matrix.python }} --with pytest
-          --with-requirements skills/fandom-kb/requirements.txt pytest tests/ -q
+          uv run --python ${{ matrix.python }} --with pytest --with pytest-cov
+          --with-requirements skills/fandom-kb/requirements.txt
+          pytest tests/ -q --cov=skills/fandom-kb/scripts --cov-report=term
