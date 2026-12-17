@@ -16,8 +16,8 @@ SKILL_MD = SKILL_DIR / "SKILL.md"
 
 # Agent Skills spec keys. Claude Code adds more, but this skill does not use them.
 SPEC_KEYS = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
-# Whole-file word count of SKILL.md (`wc -w`). Placeholder equal to the current size; tightened when the file is slimmed.
-SKILL_WORD_BUDGET = 1043
+# Whole-file word count of SKILL.md (`wc -w`), frontmatter included. Detail belongs in references/*.md.
+SKILL_WORD_BUDGET = 500
 EVAL_KINDS = {"lookup", "compare", "aggregate", "multi-hop", "injection", "trigger"}
 
 

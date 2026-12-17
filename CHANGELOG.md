@@ -12,6 +12,8 @@
 
 ### Changed
 - `kb show` and `kb search` print wiki text between two delimiter lines that name it untrusted wiki content and give its source URL; a page cannot close the block early. `--json` output is unchanged.
+- `SKILL.md` is about half as long (494 words, a CI test holds it under 500). It keeps the workflow, a Gotchas list drawn from the eval misses and the rules; fetch scoping and the SQL column rules moved to `references/cli.md`, profiles to `references/profiles.md`, each linked from the step that needs it.
+- Evals: `evals/triggers.yaml` checks when the skill loads (5 prompts that should trigger it, 5 that should not), and an `injection` question checks that orders planted in a wiki page are ignored. `grade.py` reports trigger accuracy apart from the answer scores.
 - CI prints test coverage, runs `ruff check`, and pins its actions by commit SHA.
 - New tests check that `plugin.json`, `VERSION` in `fandom_kb.py` and the top CHANGELOG heading agree, the `SKILL.md` frontmatter and size, and the schema of `evals/*.yaml`. The CHANGELOG headings link to GitHub compare pages.
 
