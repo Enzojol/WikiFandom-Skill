@@ -1,0 +1,91 @@
+{
+ "id": "wf-006",
+ "wiki": "warframe",
+ "kind": "aggregate",
+ "arm": "skill",
+ "question": "In Warframe, which primary weapon with no Mastery Rank requirement (MR 0) deals the most damage per shot on its normal attack?",
+ "answer": "**Nataruk** (bow): **450 damage per shot** on its uncharged quick shot (405 Puncture, 45 Slash), before mods and crits. Its charged and perfect shots deal 900.\n\nSource: the [Nataruk wiki page](https://warframe.fandom.com/wiki/Nataruk), ranked against the other MR 0 primaries in a local copy of the wiki synced today (excluding the Neutralizer, an exalted weapon); the next best normal attacks are MK1-Strun (180 across all pellets) and Snipetron (180).",
+ "error": null,
+ "cost_usd": 0.1333997,
+ "turns": 18,
+ "seconds": 27.9,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "Read",
+   "input": ""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py schema warframe"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT name, sql FROM sqlite_master WHERE type='table' AND (name LIKE '%weapon%' OR sql LIKE '%mastery%')\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py search warframe \"Module:Weapons/data primary mastery rank 0 weapons\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT sql FROM sqlite_master WHERE name IN ('weapons','weaponu17')\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show warframe \"Weapon Comparison\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py schema warframe weapons"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show warframe \"Weapon Comparison/Primary\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT * FROM weapons LIMIT 3\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT * FROM weaponu17 LIMIT 3\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py search warframe \"Mastery Rank Required 0 primary Total Damage normal attack\" --limit 20"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT title, mastery, slot, class, trigger, attack1total, attack1total_num t, attack1multishot, attack2total, updateinfoboxdata IS NOT NULL u FROM weapons WHERE slot LIKE '%Primary%' AND (mastery IS NULL OR CAST(mastery AS REAL)=0) ORDER BY t*COALESCE(attack1multishot_num,1) DESC LIMIT 40\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT slot, mastery, COUNT(*) FROM weapons WHERE slot LIKE '%Primary%' GROUP BY 1,2\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show warframe \"Nataruk\""
+  }
+ ],
+ "denials": [
+  {
+   "tool_name": "Read",
+   "tool_use_id": "toolu_011BLnxLkcQ5uAWNuKneQNPt",
+   "tool_input": {
+    "file_path": "<repo>/skills/fandom-kb/references/cli.md"
+   }
+  }
+ ],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "correct",
+ "reason": "The candidate names the Nataruk with 450 damage per shot on its normal (uncharged) attack, matching both required facts; the extra detail does not contradict them."
+}

@@ -1,0 +1,59 @@
+{
+ "id": "bn-007",
+ "wiki": "battlenations",
+ "kind": "multi-hop",
+ "arm": "skill",
+ "question": "In Battle Nations, among the units trained at the Barracks, which unit has the attack with the highest maximum damage? Name the attack and its damage range.",
+ "answer": "Checking how power scaling and multi-hit attacks affect the maximum damage ranking among Barracks units.**Railgun Sniper: High Velocity Bolt, 150–250 damage** (piercing).\n\nSource: the [Battle Nations Wiki Railgun Sniper page](https://battlenations.fandom.com/wiki/Railgun_Sniper) (CC BY-SA), compared by listed base damage per hit across Barracks units, so rank \"power\" bonuses and multi-shot totals aren't counted and could change the ranking.",
+ "error": null,
+ "cost_usd": 0.1368186,
+ "turns": 10,
+ "seconds": 20.2,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "Read",
+   "input": ""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py schema battlenations"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql battlenations \"WITH b AS (SELECT title FROM build_costs WHERE lower(building) LIKE '%barracks%' UNION SELECT title FROM unit_profiles WHERE lower(building_required) LIKE '%barracks%') SELECT a.title, a.name, a.rank, a.mindmg, a.maxdmg, a.numattacks, a.url FROM attacks a JOIN b USING(title) ORDER BY a.maxdmg DESC LIMIT 20\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql battlenations \"WITH b AS (SELECT title, 'cost' s FROM build_costs WHERE lower(building) LIKE '%barracks%' UNION SELECT title,'profile' FROM unit_profiles WHERE lower(building_required) LIKE '%barracks%') SELECT b.title, group_concat(DISTINCT b.s) src, (SELECT count(*) FROM attacks a WHERE a.title=b.title) n_attackbox, (SELECT count(*) FROM unit_attacks u WHERE u.title=b.title) n_unitattack, (SELECT group_concat(damage,' | ') FROM unit_attacks u WHERE u.title=b.title) dmg FROM b GROUP BY b.title\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show battlenations \"Railgun Sniper\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql battlenations \"SELECT title,name,mindmg,maxdmg,numattacks,power,power_6 FROM attacks WHERE title IN (SELECT title FROM build_costs WHERE lower(building) LIKE '%barracks%' UNION SELECT title FROM unit_profiles WHERE lower(building_required) LIKE '%barracks%') AND (maxdmg IS NULL OR numattacks>1 OR power IS NOT NULL) ORDER BY maxdmg*coalesce(numattacks,1) DESC LIMIT 20\""
+  }
+ ],
+ "denials": [
+  {
+   "tool_name": "Read",
+   "tool_use_id": "toolu_01EoDGYxdBc9QNhqFuahWPmj",
+   "tool_input": {
+    "file_path": "<repo>/skills/fandom-kb/references/cli.md"
+   }
+  }
+ ],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "correct",
+ "reason": "The candidate names the Railgun Sniper's High Velocity Bolt with 150–250 piercing damage, matching every required fact in the expected answer."
+}

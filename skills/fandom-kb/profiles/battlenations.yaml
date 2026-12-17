@@ -1,0 +1,54 @@
+# Table names and dropped image columns for the main data templates of the Battle Nations Wiki.
+# Drafted with `fandom_kb.py profile-init battlenations`, then pruned to the templates that carry data and renamed by hand.
+# Field types stay automatic: numbers and per-rank lists are detected without listing fields.
+wiki: battlenations
+sitename: Battle Nations Wiki
+templates:
+  UnitInfobox:
+    table: units
+    drop: [image]
+  UnitProfile:
+    table: unit_profiles
+    drop: [image]
+  UnitAttackBox:
+    table: unit_attacks
+    drop: [weaponicon, image]
+  UnitRanksBox:
+    table: unit_ranks
+    drop: []
+  AttackBox:
+    table: attacks
+    drop: [weaponicon, image]
+  WeaponBox:
+    table: weapons
+    drop: []
+  BuildingInfoBox:
+    table: buildings
+    drop: [image]
+  BuildCost:
+    table: build_costs
+    drop: []
+  HealCost:
+    table: heal_costs
+    drop: []
+  BuildingLevelBox:
+    table: building_levels
+    drop: []
+  "Infobox/NPC":
+    table: npcs
+    drop: [image]
+  LocationInfoBox:
+    table: locations
+    drop: [image]
+  MissionInfo:
+    table: missions
+    drop: [image, goal1image, goal2image, goal3image, goal4image, goal5image]
+  EventInfoBox:
+    table: events
+    drop: [image]
+  FactionInfoBox:
+    table: factions
+    drop: [image, icon]
+  LegacyUnitInfobox:
+    table: legacy_units
+    drop: [image]

@@ -1,0 +1,54 @@
+# Table names and dropped image columns for the main data templates of the WARFRAME Wiki.
+# Drafted with `fandom_kb.py profile-init warframe`, then pruned to the templates that carry data and renamed by hand.
+# Field types stay automatic: numbers and per-rank lists are detected without listing fields.
+wiki: warframe
+sitename: WARFRAME Wiki
+templates:
+  Infobox:
+    table: infoboxes
+    drop: [image, caption, imagewidth]
+  ModBox:
+    table: mods
+    drop: [image]
+  WeaponInfoboxAutomatic:
+    table: weapons
+    drop: []
+  Enemy:
+    table: enemies
+    drop: [image, imgcodex, imgfull, image2, Image, image3, image4, image5, image6, image7, image8, image9, image10, image11, image12]
+  BuildRequire:
+    table: build_requirements
+    drop: []
+  ResourceInfobox:
+    table: resources
+    drop: []
+  Component:
+    table: components
+    drop: [image]
+  Character:
+    table: characters
+    drop: [image, caption]
+  ArcaneBox:
+    table: arcanes
+    drop: []
+  Quest:
+    table: quests
+    drop: [image]
+  Planet:
+    table: planets
+    drop: [image, caption]
+  Syndicate:
+    table: syndicates
+    drop: [image]
+  CompanionBox:
+    table: companions
+    drop: []
+  ArchModBox:
+    table: archwing_mods
+    drop: [image]
+  Update:
+    table: updates
+    drop: [image]
+  Specie:
+    table: species
+    drop: [image]

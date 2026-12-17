@@ -1,0 +1,45 @@
+# Table names and dropped image columns for the main data templates of the Jujutsu Kaisen Wiki.
+# Drafted with `fandom_kb.py profile-init jujutsu-kaisen`, then pruned to the templates that carry data and renamed by hand.
+# Field types stay automatic: numbers and per-rank lists are detected without listing fields.
+wiki: jujutsu-kaisen
+sitename: Jujutsu Kaisen Wiki
+templates:
+  "Chapter Infobox":
+    table: chapters
+    drop: [image]
+  "Technique Infobox":
+    table: techniques
+    drop: [image]
+  "Character Infobox":
+    table: characters
+    drop: [image, image gallery, caption]
+  "Battle Infobox":
+    table: battles
+    drop: [image]
+  "Episode Infobox":
+    table: episodes
+    drop: [image]
+  "Volume Infobox":
+    table: volumes
+    drop: [image]
+  "Music Infobox":
+    table: music
+    drop: [image]
+  "Item Infobox":
+    table: items
+    drop: [image]
+  "Location Infobox":
+    table: locations
+    drop: [image]
+  "Event Infobox":
+    table: events
+    drop: [image]
+  "Story Arcs Infobox":
+    table: story_arcs
+    drop: [image]
+  "Organizations Infobox":
+    table: organizations
+    drop: [image, caption]
+  "Species Infobox":
+    table: species
+    drop: [image]

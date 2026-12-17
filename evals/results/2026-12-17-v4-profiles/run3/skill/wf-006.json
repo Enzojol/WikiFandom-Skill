@@ -1,0 +1,59 @@
+{
+ "id": "wf-006",
+ "wiki": "warframe",
+ "kind": "aggregate",
+ "arm": "skill",
+ "question": "In Warframe, which primary weapon with no Mastery Rank requirement (MR 0) deals the most damage per shot on its normal attack?",
+ "answer": "**Nataruk: 450 damage per shot** on its normal (uncharged) quick shot, or 900 on charged and perfect shots. It's a bow you get by completing The New War quest.\n\nSource: [Fandom's Nataruk page](https://warframe.fandom.com/wiki/Nataruk) (fetched today), compared against the MR 0 primaries in its weapon infoboxes, excluding the Neutralizer (255) because it's listed as an exalted weapon; the official wiki at wiki.warframe.com may be more current.",
+ "error": null,
+ "cost_usd": 0.11441299999999999,
+ "turns": 10,
+ "seconds": 18.4,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "Read",
+   "input": ""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py schema warframe"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py schema warframe | grep -i -E -A4 'weapon|mastery'"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py search warframe \"Module:Weapons/data primary Mastery 0\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT title, mastery, slot, class, trigger, attack1total, attack1multishot, url FROM weapons WHERE slot LIKE '%Primary%' AND (mastery=0 OR mastery IS NULL) ORDER BY CAST(REPLACE(attack1total,',','') AS REAL) DESC\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show warframe \"Nataruk\""
+  }
+ ],
+ "denials": [
+  {
+   "tool_name": "Read",
+   "tool_use_id": "toolu_01ByJdJxmsspwLYeWzrhK3Vi",
+   "tool_input": {
+    "file_path": "<repo>/skills/fandom-kb/references/cli.md"
+   }
+  }
+ ],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "correct",
+ "reason": "The candidate names the Nataruk with 450 damage on its normal shot, matching both required facts; the extra charged-shot and source detail is correct and harmless."
+}

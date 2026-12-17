@@ -1,0 +1,55 @@
+{
+ "id": "jjk-006",
+ "wiki": "jujutsu-kaisen",
+ "kind": "aggregate",
+ "arm": "skill",
+ "question": "According to the Jujutsu Kaisen wiki, which manga arc has the most chapters, and how many?",
+ "answer": "I checked the chapter counts against the Culling Game Arc page, and they agree.\n\n**The Culling Game Arc is the longest, with 84 chapters (chapters 138–221).**\n\nSource: the [Culling Game Arc page](https://jujutsu-kaisen.fandom.com/wiki/Culling_Game_Arc) gives that range, and a count of the wiki's chapter infoboxes also gives 84 (next is Shibuya Incident at 58), from a local copy synced 2026-12-17.",
+ "error": null,
+ "cost_usd": 0.093173,
+ "turns": 9,
+ "seconds": 10.4,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "Read",
+   "input": ""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py schema jujutsu-kaisen"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql jujutsu-kaisen \"SELECT arc, COUNT(*) n, MIN(CAST(substr(title,9) AS INT)) lo, MAX(CAST(substr(title,9) AS INT)) hi, SUM(title LIKE '%Modulo%') modulo, MIN(url) url FROM chapters GROUP BY arc ORDER BY n DESC\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql jujutsu-kaisen \"SELECT title, chapters, url FROM story_arcs\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show jujutsu-kaisen \"Culling Game Arc\""
+  }
+ ],
+ "denials": [
+  {
+   "tool_name": "Read",
+   "tool_use_id": "toolu_01VWVnWhtoQk6EfK2rJ533u8",
+   "tool_input": {
+    "file_path": "<repo>/skills/fandom-kb/references/cli.md"
+   }
+  }
+ ],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "correct",
+ "reason": "The candidate names the Culling Game Arc with 84 chapters spanning 138–221, matching every required fact in the expected answer."
+}

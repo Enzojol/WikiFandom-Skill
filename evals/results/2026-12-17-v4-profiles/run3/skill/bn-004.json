@@ -1,0 +1,39 @@
+{
+ "id": "bn-004",
+ "wiki": "battlenations",
+ "kind": "compare",
+ "arm": "skill",
+ "question": "In Battle Nations, how much gold does it cost to train a Sniper and a Riot Trooper? Which is more expensive?",
+ "answer": "**The Sniper costs 8,000 gold to train and the Riot Trooper 2,250, so the Sniper is more expensive by 5,750 gold.** The Sniper also needs 1,200 iron and 5 bars, against 335 iron for the Riot Trooper.\n\nSource: the Build Cost sections of the Battle Nations Wiki pages for [Sniper](https://battlenations.fandom.com/wiki/Sniper) and [Riot Trooper](https://battlenations.fandom.com/wiki/Riot_Trooper), from the local copy (pages fetched 2026-12-17).",
+ "error": null,
+ "cost_usd": 0.0637511,
+ "turns": 7,
+ "seconds": 6.9,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py search battlenations \"Sniper training cost gold\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show battlenations \"Sniper\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show battlenations \"Riot Trooper\""
+  }
+ ],
+ "denials": [],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "correct",
+ "reason": "The candidate gives Sniper 8,000 gold and Riot Trooper 2,250 gold and correctly identifies the Sniper as more expensive, with extra detail that does not contradict the expected answer."
+}

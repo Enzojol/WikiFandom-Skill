@@ -1,0 +1,75 @@
+{
+ "id": "bn-005",
+ "wiki": "battlenations",
+ "kind": "aggregate",
+ "arm": "skill",
+ "question": "In Battle Nations, which 5 player units have the highest HP at their maximum rank? Give the HP values.",
+ "answer": "**Top 5 player units by HP at maximum rank:**\n\n| # | Unit | Max-rank HP |\n|---|---|---|\n| 1 | Tamed Mammoth Matriarch | 825 |\n| 2 | Specimen i02 \"Apex Mauler\" | 780 |\n| 3 | Monster Grouper | 775 |\n| 4 | Battleship Mammoth-Class | 740 |\n| 5 (tie) | Bigfoot, Bigfoot Shaman, Specimen i01 \"Mauler\" | 720 |\n\nI left out Portable Wall (900) and Buoy (725) because they are ignorable defensive objects rather than combat units. If you count them, Portable Wall is first. The unreleased Diamond Tank and Plasma Mammoth have no HP listed.\n\nSource: the rank stats and unit profiles on the [Battle Nations Wiki](https://battlenations.fandom.com/wiki/Tamed_Mammoth_Matriarch) (CC BY-SA), from a local copy last fully synced on 2026-11-26.",
+ "error": null,
+ "cost_usd": 0.1782549,
+ "turns": 14,
+ "seconds": 21.1,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "Read",
+   "input": ""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py schema battlenations"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql battlenations \"SELECT * FROM unit_ranks WHERE title IN ('Mammoth Tank','Trooper','Heavy Tank') LIMIT 5\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql battlenations \"SELECT title, idx, template, field, value FROM template_values WHERE title IN (SELECT title FROM unit_ranks LIMIT 2) AND template IN ('UnitRanksBox','UnitInfobox','UnitProfile')\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql battlenations \"SELECT r.title, r.idx, r.hp, CAST(REPLACE(r.hp_last,',','') AS REAL) AS maxhp, p.unit_type, p.building_required, p.other_requirements, p.hp_defense, r.url FROM unit_ranks r LEFT JOIN unit_profiles p ON p.title=r.title AND p.idx=(SELECT MIN(idx) FROM unit_profiles WHERE title=r.title) ORDER BY maxhp DESC LIMIT 20\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql battlenations \"SELECT p.title, p.unit_type, p.building_required, p.other_requirements, p.hp_defense, r.hp FROM unit_profiles p LEFT JOIN unit_ranks r ON r.title=p.title WHERE r.title IS NULL OR r.hp IS NULL OR r.hp=''\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql battlenations \"SELECT title, idx, hp, hp_last, levelreq FROM unit_ranks WHERE title IN ('Tamed Mammoth Matriarch','Specimen i02 \\\"Apex Mauler\\\"','Monster Grouper','Battleship Mammoth-Class','Bigfoot','Bigfoot Shaman','Specimen i01 \\\"Mauler\\\"','Power Boat','Legendary Mammoth','Plasma Mammoth','Diamond Tank')\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show battlenations \"Plasma Mammoth\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show battlenations \"Diamond Tank\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show battlenations \"Tamed Mammoth Matriarch\""
+  }
+ ],
+ "denials": [
+  {
+   "tool_name": "Read",
+   "tool_use_id": "toolu_018KEY9HSDcq6jEnHW4M82H2",
+   "tool_input": {
+    "file_path": "<repo>/skills/fandom-kb/references/cli.md"
+   }
+  }
+ ],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "partial",
+ "reason": "The candidate gives 4 of the 5 expected units with correct HP (Matriarch 825, Apex Mauler 780, Monster Grouper 775, Battleship 740) but drops Portable Wall 900 from the ranking, and it does not fit the alternative reading because it excludes defensive structures while keeping units with no building requirement."
+}

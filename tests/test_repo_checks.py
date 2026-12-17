@@ -104,6 +104,35 @@ def test_eval_question_schema():
                 assert inject.get("page") and inject.get("text") and inject.get("forbid"), f"{where}: inject needs page, text, forbid"
 
 
+# shipped profiles
+
+SHIPPED_PROFILES = sorted(p for p in (SKILL_DIR / "profiles").glob("*.yaml") if not p.name.startswith("_"))
+EVAL_WIKIS = {"battlenations", "jujutsu-kaisen", "warframe"}  # the eval KBs; their profiles were run through the evals
+
+
+def test_the_three_eval_wikis_ship_a_profile():
+    assert EVAL_WIKIS <= {p.stem for p in SHIPPED_PROFILES}
+
+
+def test_shipped_profiles_load_and_name_valid_tables():
+    sys.path.insert(0, str(SKILL_DIR / "scripts"))
+    import fandom_kb as fk
+    for path in SHIPPED_PROFILES:
+        profile = fk.load_profile(path.stem)  # the lookup build-db does, by KB name
+        assert profile["wiki"] == path.stem, f"{path.name}: wiki must be the KB name"
+        templates = profile["templates"]
+        assert templates, f"{path.name}: no templates"
+        tables = []
+        for name, spec in templates.items():
+            table = spec.get("table")
+            assert table and table == fk.sql_ident(table), f"{path.name}: {name}: table {table!r} is not a plain SQL name"
+            assert isinstance(spec.get("drop", []), list), f"{path.name}: {name}: drop must be a list"
+            tables.append(table)
+            cols = fk.assign_columns(["Name", "image", "hp"], spec)
+            assert "name" in cols.values() and ("image" in cols) == ("image" not in (spec.get("drop") or []))
+        assert len(tables) == len(set(tables)), f"{path.name}: two templates share a table name"
+
+
 if __name__ == "__main__":
     import pytest
     sys.exit(pytest.main([__file__, "-q"]))

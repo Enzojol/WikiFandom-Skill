@@ -1,0 +1,47 @@
+{
+ "id": "jjk-006",
+ "wiki": "jujutsu-kaisen",
+ "kind": "aggregate",
+ "arm": "skill",
+ "question": "According to the Jujutsu Kaisen wiki, which manga arc has the most chapters, and how many?",
+ "answer": "The **Culling Game Arc** has the most manga chapters: **84** (chapters 138–221).\n\nSource: the wiki's [Culling Game Arc](https://jujutsu-kaisen.fandom.com/wiki/Culling_Game_Arc) page gives that range, and a count of chapter infoboxes in the local copy (synced 2026-12-17) also gives 84.",
+ "error": null,
+ "cost_usd": 0.08201470000000001,
+ "turns": 7,
+ "seconds": 8.9,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "Read",
+   "input": ""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py schema jujutsu-kaisen"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql jujutsu-kaisen \"SELECT 'box' AS src, arc AS name, COUNT(*) AS n, MIN(title) AS a, MAX(title) AS b, MIN(url) AS url FROM chapters GROUP BY arc UNION ALL SELECT 'arcpage', title, NULL, chapters, NULL, url FROM story_arcs ORDER BY src DESC, n DESC\""
+  }
+ ],
+ "denials": [
+  {
+   "tool_name": "Read",
+   "tool_use_id": "toolu_014xCcUyYCsj3GUFtyim1TBr",
+   "tool_input": {
+    "file_path": "<repo>/skills/fandom-kb/references/cli.md"
+   }
+  }
+ ],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "correct",
+ "reason": "The candidate names the Culling Game Arc with 84 chapters (138–221), matching every fact in the expected answer."
+}

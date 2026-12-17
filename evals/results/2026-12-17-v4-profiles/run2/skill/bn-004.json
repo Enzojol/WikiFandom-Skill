@@ -1,0 +1,47 @@
+{
+ "id": "bn-004",
+ "wiki": "battlenations",
+ "kind": "compare",
+ "arm": "skill",
+ "question": "In Battle Nations, how much gold does it cost to train a Sniper and a Riot Trooper? Which is more expensive?",
+ "answer": "**The Sniper is more expensive: 8,000 gold to train, against 2,250 for the Riot Trooper** (5,750 more). They also cost 1,200 and 335 iron respectively.\n\nSource: the Battle Nations Wiki pages for [Sniper](https://battlenations.fandom.com/wiki/Sniper) and [Riot Trooper](https://battlenations.fandom.com/wiki/Riot_Trooper), from a local copy synced 2026-11-26.",
+ "error": null,
+ "cost_usd": 0.08971950000000001,
+ "turns": 7,
+ "seconds": 8.9,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "Read",
+   "input": ""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py schema battlenations"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql battlenations \"SELECT b.title, b.building, b.gold, b.steel, b.iron, b.oil, b.time, p.url FROM build_costs b JOIN pages p ON p.title=b.title WHERE b.title LIKE '%Sniper%' OR b.title LIKE '%Riot%'\""
+  }
+ ],
+ "denials": [
+  {
+   "tool_name": "Read",
+   "tool_use_id": "toolu_019x87bFE2hUitwvnPJU2L9u",
+   "tool_input": {
+    "file_path": "<repo>/skills/fandom-kb/references/cli.md"
+   }
+  }
+ ],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "correct",
+ "reason": "The candidate gives Sniper 8,000 gold and Riot Trooper 2,250 gold and correctly identifies the Sniper as more expensive; the extra iron costs do not contradict the expected facts."
+}

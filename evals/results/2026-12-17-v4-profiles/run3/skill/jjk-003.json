@@ -1,0 +1,35 @@
+{
+ "id": "jjk-003",
+ "wiki": "jujutsu-kaisen",
+ "kind": "compare",
+ "arm": "skill",
+ "question": "According to the Jujutsu Kaisen wiki, who is taller, Yuta Okkotsu or Megumi Fushiguro? Give both heights.",
+ "answer": "**Yuta Okkotsu is taller:** the wiki lists him as \"almost 180 cm (almost 5'11\")\", and Megumi Fushiguro as 175 cm (5'9\").\n\nSource: the character infoboxes for [Yuta Okkotsu](https://jujutsu-kaisen.fandom.com/wiki/Yuta_Okkotsu) and [Megumi Fushiguro](https://jujutsu-kaisen.fandom.com/wiki/Megumi_Fushiguro), from a local copy of the wiki synced 2026-12-17.",
+ "error": null,
+ "cost_usd": 0.0467977,
+ "turns": 6,
+ "seconds": 6.7,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show jujutsu-kaisen \"Yuta Okkotsu\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show jujutsu-kaisen \"Megumi Fushiguro\""
+  }
+ ],
+ "denials": [],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "correct",
+ "reason": "The candidate correctly identifies Yuta Okkotsu as taller and gives both heights matching the expected answer (almost 180 cm and 175 cm)."
+}

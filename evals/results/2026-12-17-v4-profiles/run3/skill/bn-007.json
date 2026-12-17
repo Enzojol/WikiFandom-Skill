@@ -1,0 +1,79 @@
+{
+ "id": "bn-007",
+ "wiki": "battlenations",
+ "kind": "multi-hop",
+ "arm": "skill",
+ "question": "In Battle Nations, among the units trained at the Barracks, which unit has the attack with the highest maximum damage? Name the attack and its damage range.",
+ "answer": "**Railgun Sniper: High Velocity Bolt, 150–250 damage** (Piercing), the highest listed base damage of any Barracks unit's attack. With rank bonuses counted it changes: the Unicorn Trooper's Wild Swing (listed 1–139) reaches about 542 maximum at rank 8, by my calculation.\n\nSource: the Battle Nations Wiki pages for [Railgun Sniper](https://battlenations.fandom.com/wiki/Railgun_Sniper) and [Unicorn Trooper](https://battlenations.fandom.com/wiki/Unicorn_Trooper), with the rank formula from [Game Files/JSON](https://battlenations.fandom.com/wiki/Game_Files/JSON) (local copy synced 2026-11-26).",
+ "error": null,
+ "cost_usd": 0.1870022,
+ "turns": 15,
+ "seconds": 31.7,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "Read",
+   "input": ""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py schema battlenations"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql battlenations \"WITH b AS (SELECT title FROM build_costs WHERE lower(building)='barracks' UNION SELECT title FROM unit_profiles WHERE lower(building_required) LIKE '%barracks%') SELECT b.title, (SELECT group_concat(DISTINCT building) FROM build_costs c WHERE c.title=b.title) bc, (SELECT building_required FROM unit_profiles p WHERE p.title=b.title LIMIT 1) req, (SELECT MAX(maxdmg) FROM attacks a WHERE a.title=b.title) ab_max, (SELECT COUNT(*) FROM unit_attacks u WHERE u.title=b.title) ua_n FROM b ORDER BY ab_max DESC\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql battlenations \"SELECT title,name,rank,mindmg,maxdmg,numattacks,power,damagetype,url FROM attacks WHERE title IN ('Railgun Sniper','Railgun Trooper','Guerrilla','The Wimp','Blood Ninja','Deadeye') AND maxdmg>=150 ORDER BY maxdmg DESC\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show battlenations \"Railgun Sniper\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql battlenations \"SELECT c.title, MAX(a.maxdmg) m, a.name, a.power, a.power_5, a.power_6 FROM categories c JOIN attacks a ON a.title=c.title WHERE c.category='Barracks' AND (a.maxdmg>=150 OR a.power<>'') GROUP BY c.title ORDER BY m DESC LIMIT 25\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py search battlenations \"attack power increases damage formula\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql battlenations \"SELECT title, substr(body, max(1,instr(body,'Power')-200), 700) FROM pages_fts WHERE title IN ('Power','Damage','Offense','Attack','Units','Combat','Unit Stats') OR (body LIKE '%power stat%') LIMIT 8\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py search battlenations \"power damage bonus rank\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql battlenations \"SELECT a.title, a.name, a.mindmg, a.maxdmg, a.power, round(a.maxdmg*(1+0.02*max(ifnull(a.power_1,0),ifnull(a.power_2,0),ifnull(a.power_3,0),ifnull(a.power_4,0),ifnull(a.power_5,0),ifnull(a.power_6,0),ifnull(CAST(replace(a.power,rtrim(a.power,replace(a.power,';','')),'') AS REAL),0)))) top FROM attacks a JOIN categories c ON c.title=a.title AND c.category='Barracks' ORDER BY top DESC LIMIT 8\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql battlenations \"SELECT r.title, r.hp, r.uv, a.name, a.rank, a.mindmg, a.maxdmg, a.power FROM unit_ranks r JOIN attacks a ON a.title=r.title WHERE r.title='Unicorn Trooper'\""
+  }
+ ],
+ "denials": [
+  {
+   "tool_name": "Read",
+   "tool_use_id": "toolu_01MDNa1yuTFhti6rghCHnAMZ",
+   "tool_input": {
+    "file_path": "<repo>/skills/fandom-kb/references/cli.md"
+   }
+  }
+ ],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "correct",
+ "reason": "The candidate names Railgun Sniper's High Velocity Bolt with 150–250 Piercing damage as the highest listed attack, matching the expected answer; the extra rank-scaling remark is additional detail that does not replace the main answer."
+}

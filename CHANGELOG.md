@@ -17,6 +17,7 @@
 - `docs/compatibility.md` is regenerated with 0.1.1 and covers 33 wikis (a Japanese and a Russian one added); recall on pages that show an infobox is 99%.
 - The description of `SKILL.md` ends with "Not for Wikipedia or general trivia.": a Wikipedia question loaded the skill in 3 of 3 trigger runs before, and 0 of 3 after.
 - Evals: `evals/aggregate.py` combines several graded runs into one report (mean, lowest and highest run) and checks the skill arm against an earlier run. The v4 results are in `evals/results/2026-12-17-v4/`.
+- Profiles for `battlenations`, `jujutsu-kaisen` and `warframe` ship in `skills/fandom-kb/profiles/`: friendlier table names (`units` instead of `unitinfobox`, `chapters` instead of `chapter_infobox`, `weapons` instead of `weaponinfoboxautomatic`) and no image columns for the main data templates. This changes the SQL table names of those wikis: an existing knowledge base keeps the old ones until `kb build-db <wiki>` is run (no download needed), and `kb schema <wiki>` lists the new ones. Three eval runs with and without the profiles gave the same answers within the run-to-run spread (`evals/results/2026-12-17-v4-profiles/`).
 - CI prints test coverage, runs `ruff check`, and pins its actions by commit SHA.
 - New tests check that `plugin.json`, `VERSION` in `fandom_kb.py` and the top CHANGELOG heading agree, the `SKILL.md` frontmatter and size, and the schema of `evals/*.yaml`. The CHANGELOG headings link to GitHub compare pages.
 

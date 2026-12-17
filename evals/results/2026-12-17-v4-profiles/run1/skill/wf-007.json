@@ -1,0 +1,63 @@
+{
+ "id": "wf-007",
+ "wiki": "warframe",
+ "kind": "multi-hop",
+ "arm": "skill",
+ "question": "In Warframe, which shotgun deals the most total damage per shot on its normal attack, and which Mastery Rank does it require?",
+ "answer": "**Exergis: 1,620 damage per shot (3 projectiles × 540), requiring Mastery Rank 8.** This is unmodded base damage on the normal attack; Tigris Prime is next at 1,560 (8 × 195, MR 13).\n\nSource: the weapon table in my local copy of the Fandom wiki (synced 2026-12-17), [Exergis](https://warframe.fandom.com/wiki/Exergis); the official wiki has moved to wiki.warframe.com, so the Fandom figures may lag behind recent patches or new weapons.",
+ "error": null,
+ "cost_usd": 0.1187822,
+ "turns": 11,
+ "seconds": 16.3,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "Read",
+   "input": ""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py schema warframe"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"select name from sqlite_master where type in ('table','view')\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py search warframe \"shotgun total damage mastery rank\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"select * from weapons where title in ('Kuva Kohm','Corinth')\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show warframe \"Kuva Kohm\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"select title, slot, class, mastery, trigger, attack1total_num, attack1multishot, substr(attack1total,1,30) t, attack1burstcount, url from weapons where class like '%Shotgun%' order by attack1total_num desc limit 15\""
+  }
+ ],
+ "denials": [
+  {
+   "tool_name": "Read",
+   "tool_use_id": "toolu_01FzkBvYDZtdPrYS97gvCVyP",
+   "tool_input": {
+    "file_path": "<repo>/skills/fandom-kb/references/cli.md"
+   }
+  }
+ ],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "correct",
+ "reason": "The candidate names Exergis with 1,620 damage per shot and Mastery Rank 8, matching the expected answer, and mentions Tigris Prime only as the runner-up rather than as the answer."
+}

@@ -1,0 +1,51 @@
+{
+ "id": "wf-003",
+ "wiki": "warframe",
+ "kind": "compare",
+ "arm": "skill",
+ "question": "In Warframe, compare the critical chance of the Soma Prime and the Braton Prime (normal attack).",
+ "answer": "**The Soma Prime has 30% base critical chance and the Braton Prime has 12%** on the normal attack. That is 18 percentage points more, or 2.5× as much, and the Soma Prime also has the higher critical multiplier (3.0× vs 2.0×). These are unmodded values, not counting the Incarnon forms.\n\nSource: the Warframe Fandom wiki, [Soma Prime](https://warframe.fandom.com/wiki/Soma_Prime) and [Braton Prime](https://warframe.fandom.com/wiki/Braton_Prime), from a local copy fetched today (2026-12-17).",
+ "error": null,
+ "cost_usd": 0.07755290000000001,
+ "turns": 8,
+ "seconds": 11.2,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py schema warframe"
+  },
+  {
+   "tool": "Read",
+   "input": ""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show warframe \"Soma Prime\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show warframe \"Braton Prime\""
+  }
+ ],
+ "denials": [
+  {
+   "tool_name": "Read",
+   "tool_use_id": "toolu_015gcyG3dMC35qYQYdg2VLVX",
+   "tool_input": {
+    "file_path": "<repo>/skills/fandom-kb/references/cli.md"
+   }
+  }
+ ],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "correct",
+ "reason": "The candidate gives Soma Prime 30% and Braton Prime 12% critical chance, matching the expected values, with only extra correct detail added."
+}

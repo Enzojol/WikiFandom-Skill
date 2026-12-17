@@ -1,0 +1,95 @@
+{
+ "id": "wf-005",
+ "wiki": "warframe",
+ "kind": "aggregate",
+ "arm": "skill",
+ "question": "In Warframe, which primary weapons have a 50% critical chance on their normal attack?",
+ "answer": "**Four primary weapons have 50% base critical chance on their first-listed (normal) attack:**\n\n- **Dread** (bow)\n- **Kuva Chakkhurr** (rifle)\n- **Lenz** (bow)\n- **Prisma Lenz** (bow)\n\nNataruk is left out because its Quick Shot is 20%, though its Charged Shot is 50%.\n\nSource: weapon infobox data from the [WARFRAME Wiki](https://warframe.fandom.com) (synced 2026-12-17), on the [Dread](https://warframe.fandom.com/wiki/Dread), [Kuva Chakkhurr](https://warframe.fandom.com/wiki/Kuva_Chakkhurr), [Lenz](https://warframe.fandom.com/wiki/Lenz), [Prisma Lenz](https://warframe.fandom.com/wiki/Prisma_Lenz) and [Nataruk](https://warframe.fandom.com/wiki/Nataruk) pages.",
+ "error": null,
+ "cost_usd": 0.1415518,
+ "turns": 19,
+ "seconds": 30.5,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "Read",
+   "input": ""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py schema warframe"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py search warframe \"Module:Weapons/data primary CritChance\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT name FROM sqlite_master WHERE type IN ('table','view')\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show warframe \"Weapon Comparison/CSV\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT sql FROM sqlite_master WHERE name IN ('weapons','weaponu17','pages')\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py search warframe \"CritChance AttackName Trigger Braton Vectis Lanka\" --limit 10"
+  },
+  {
+   "tool": "Grep",
+   "input": ""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT * FROM weapons WHERE title IN ('Soma Prime','Vectis Prime','Latron Prime')\""
+  },
+  {
+   "tool": "Grep",
+   "input": ""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT title, attack1critchance, class, url FROM weapons WHERE slot='Primary' AND CAST(REPLACE(attack1critchance,'%','') AS REAL) IN (50, 0.5) ORDER BY title\""
+  },
+  {
+   "tool": "Bash",
+   "input": "python3 -I -c \"\nimport sys,csv\nL=open(sys.argv[1]).read().splitlines()\nH=None\nfor i,l in enumerate(L):\n    if l.startswith('Name,') or l.startswith(\\\"'Name'\\\"):\n        r=next(csv.reader([l],quotechar=\\\"'\\\"))\n        if 'Trigger' in r: H=r;print('header line',i+1)\n        else: break\n        continue\n    if H:\n        r=next(csv.reader([l],quotechar=\\\"'\\\"),[])\n        if len(r)==len(H):\n            d=dict(zip(H,r))\n            if d['Slot']=='Primary':\n                try: c=float(d['CritChance'])\n                except: continue\n                if abs(c-0.5)<1e-6 or c==50: print(d['Name'],'|',d['AttackName'],'|',d['Trigger'])\n\" ~/.claude/projects/~-Code--worktrees-fandom-optim-evals-results-2026-12-17-v4-profiles-run2-workdir/a2b40c08-d715-4efb-9d57-f4c53bfd8558/tool-results/bje5mtiv5.txt"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT title, slot, attack1critchance, attack2critchance, introduced FROM weapons WHERE title IN ('Nataruk','Prisma Lenz','Lenz','Dread','Kuva Chakkhurr')\""
+  },
+  {
+   "tool": "Grep",
+   "input": ""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show warframe \"Nataruk\""
+  }
+ ],
+ "denials": [
+  {
+   "tool_name": "Read",
+   "tool_use_id": "toolu_017xSZE4LQiUXwsK5QMUHKZW",
+   "tool_input": {
+    "file_path": "<repo>/skills/fandom-kb/references/cli.md"
+   }
+  }
+ ],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "correct",
+ "reason": "The candidate lists exactly the four expected weapons (Dread, Lenz, Prisma Lenz, Kuva Chakkhurr) with no incorrect additions, and correctly excludes Nataruk based on its normal attack value."
+}

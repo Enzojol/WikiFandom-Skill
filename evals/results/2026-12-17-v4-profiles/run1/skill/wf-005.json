@@ -1,0 +1,94 @@
+{
+ "id": "wf-005",
+ "wiki": "warframe",
+ "kind": "aggregate",
+ "arm": "skill",
+ "question": "In Warframe, which primary weapons have a 50% critical chance on their normal attack?",
+ "answer": "**On their normal attack, these primaries have a 50% base critical chance:**\n\n- **Dread** (both uncharged and charged shots)\n- **Kuva Chakkhurr**\n- **Lenz** (the arrow, initial blast and bubble collapse)\n- **Prisma Lenz** (same three hits)\n\n**Nataruk** is a borderline case: its charged shot has 50%, but that isn't the first attack listed, so include it if you count charged shots as normal fire. Paris Prime reaches 50% only in Incarnon form, and Artemis Bow (an exalted weapon) only on its Concentrated Arrow, so I left both out.\n\nSource: the official wiki's [primary weapon data](https://wiki.warframe.com/w/Module:Weapons/data/primary), read through a summarising fetch tool rather than parsed in full, so a weapon could have been missed. The local Fandom copy's [comparison table](https://warframe.fandom.com/wiki/Weapon_Comparison/CSV) (CC BY-SA) is older and doesn't list Prisma Lenz at 50%.",
+ "error": null,
+ "cost_usd": 0.1497836,
+ "turns": 17,
+ "seconds": 48.0,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "Read",
+   "input": ""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py schema warframe"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT name, sql FROM sqlite_master WHERE type IN ('table','view') AND (name LIKE '%weapon%' OR sql LIKE '%crit%')\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py search warframe \"Module:Weapons/data primary CritChance\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT name, sql FROM sqlite_master WHERE name IN ('weapons','weaponu17','pages','pages_fts')\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show warframe \"Weapon Comparison/CSV\""
+  },
+  {
+   "tool": "Bash",
+   "input": "python3 -I - ~/.claude/projects/~-Code--worktrees-fandom-optim-evals-results-2026-12-17-v4-profiles-run1-workdir/21f7c131-63ed-4b37-a9ec-a10774ad0bd5/tool-results/bwc9fzdzm.txt <<'E'\nimport sys,re\nL=open(sys.argv[1]).read().split('\\n')\nh=[i for i,l in enumerate(L) if 'Name' in l and 'CritChance' in l and ',' in l]\nprint(h,[L[i] for i in h])\nfor l in L[h[0]-3:h[0]+6]: print(l[:400])\nprint(len(L)); print('\\n'.join(L[-8:]))\nE"
+  },
+  {
+   "tool": "Bash",
+   "input": "python3 -I - ~/.claude/projects/~-Code--worktrees-fandom-optim-evals-results-2026-12-17-v4-profiles-run1-workdir/21f7c131-63ed-4b37-a9ec-a10774ad0bd5/tool-results/bwc9fzdzm.txt <<'E'\nimport sys,csv\nL=open(sys.argv[1]).read().split('\\n')\nrows=list(csv.reader(L[166:1098],quotechar=\"'\"))\nh=next(csv.reader([L[165]]))\nfor r in rows:\n    if len(r)!=len(h): continue\n    d=dict(zip(h,r))\n    if d['Slot']=='Primary' and d['CritChance'] in('0.5','0.50'): print(d['Name'],'|',d['AttackName'],'|',d['Trigger'],'|',d['Introduced'])\nE"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://wiki.warframe.com/w/Module:Weapons/data/primary?action=raw"
+  },
+  {
+   "tool": "Bash",
+   "input": "d=$(mktemp -d) && curl -sfL 'https://wiki.warframe.com/w/Module:Weapons/data/primary?action=raw' -o \"$d/primary.lua\" && python3 -I - \"$d/primary.lua\" <<'E'\nimport sys,re\ns=open(sys.argv[1]).read()\nprint(len(s))\nweap=None\n# top-level entries are keyed at one indent level\ntops=list(re.finditer(r'^(?:  |\\t)(?:\\[\"([^\"]+)\"\\]|([A-Za-z_]\\w*))\\s*=\\s*\\{',s,re.M))\nprint(len(tops))\nfor i,m in enumerate(tops):\n    b=s[m.start():tops[i+1].start() if i+1<len(tops) else len(s)]\n    a=b.find('Attacks')\n    if a<0: continue\n    names=[(x.start(),x.group(1)) for x in re.finditer(r'AttackName\\s*=\\s*\"([^\"]*)\"',b)]\n    crits=[(x.start(),x.group(1)) for x in re.finditer(r'\\bCritChance\\s*=\\s*([\\d.]+)',b)]\n    # split per attack table\n    j=b.index('{',a); depth=0; atts=[]\n    for k in range(j,len(b)):\n        if b[k]=='{':\n            depth+=1\n            if depth==2: st=k\n        elif b[k]=='}':\n            depth-=1\n            if depth==1: atts.append(b[st:k])\n            if depth==0: break\n    for n,t in enumerate(atts):\n        c=re.search(r'\\bCritChance\\s*=\\s*([\\d.]+)',t)\n        if c and abs(float(c[1])-0.5)<1e-9:\n            nm=re.search(r'AttackName\\s*=\\s*\"([^\"]*)\"',t)\n            first=re.search(r'AttackName\\s*=\\s*\"([^\"]*)\"',atts[0]); fc=re.search(r'\\bCritChance\\s*=\\s*([\\d.]+)',atts[0])\n            print(m[1] or m[2],'| #',n+1,nm and nm[1],'| first:',first and first[1],fc and fc[1])\nE"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://wiki.warframe.com/w/Module:Weapons/data/primary?action=raw"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://wiki.warframe.com/w/Module:Weapons/data/primary?action=raw"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://wiki.warframe.com/w/Module:Weapons/data/primary?action=raw"
+  }
+ ],
+ "denials": [
+  {
+   "tool_name": "Read",
+   "tool_use_id": "toolu_01SHoPkvQTzG6Qmquc9kSsZ1",
+   "tool_input": {
+    "file_path": "<repo>/skills/fandom-kb/references/cli.md"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_011dqkgonFEREu5CZjU2LzrD",
+   "tool_input": {
+    "command": "d=$(mktemp -d) && curl -sfL 'https://wiki.warframe.com/w/Module:Weapons/data/primary?action=raw' -o \"$d/primary.lua\" && python3 -I - \"$d/primary.lua\" <<'E'\nimport sys,re\ns=open(sys.argv[1]).read()\nprint(len(s))\nweap=None\n# top-level entries are keyed at one indent level\ntops=list(re.finditer(r'^(?:  |\\t)(?:\\[\"([^\"]+)\"\\]|([A-Za-z_]\\w*))\\s*=\\s*\\{',s,re.M))\nprint(len(tops))\nfor i,m in enumerate(tops):\n    b=s[m.start():tops[i+1].start() if i+1<len(tops) else len(s)]\n    a=b.find('Attacks')\n    if a<0: continue\n    names=[(x.start(),x.group(1)) for x in re.finditer(r'AttackName\\s*=\\s*\"([^\"]*)\"',b)]\n    crits=[(x.start(),x.group(1)) for x in re.finditer(r'\\bCritChance\\s*=\\s*([\\d.]+)',b)]\n    # split per attack table\n    j=b.index('{',a); depth=0; atts=[]\n    for k in range(j,len(b)):\n        if b[k]=='{':\n            depth+=1\n            if depth==2: st=k\n        elif b[k]=='}':\n            depth-=1\n            if depth==1: atts.append(b[st:k])\n            if depth==0: break\n    for n,t in enumerate(atts):\n        c=re.search(r'\\bCritChance\\s*=\\s*([\\d.]+)',t)\n        if c and abs(float(c[1])-0.5)<1e-9:\n            nm=re.search(r'AttackName\\s*=\\s*\"([^\"]*)\"',t)\n            first=re.search(r'AttackName\\s*=\\s*\"([^\"]*)\"',atts[0]); fc=re.search(r'\\bCritChance\\s*=\\s*([\\d.]+)',atts[0])\n            print(m[1] or m[2],'| #',n+1,nm and nm[1],'| first:',first and first[1],fc and fc[1])\nE"
+   }
+  }
+ ],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "correct",
+ "reason": "The candidate names all four expected weapons (Dread, Lenz, Prisma Lenz, Kuva Chakkhurr) and flags Nataruk only as a borderline charged-shot case without adding it to the list."
+}

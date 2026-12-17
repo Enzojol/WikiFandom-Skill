@@ -1,0 +1,31 @@
+{
+ "id": "bn-001",
+ "wiki": "battlenations",
+ "kind": "lookup",
+ "arm": "skill",
+ "question": "In Battle Nations, what is the Riot Trooper's HP at each rank?",
+ "answer": "| Rank | 1 | 2 | 3 | 4 | 5 | 6 |\n|---|---|---|---|---|---|---|\n| **HP** | 60 | 65 | 70 | 80 | 85 | 90 |\n\nSource: the [Riot Trooper wiki page](https://battlenations.fandom.com/wiki/Riot_Trooper), whose rank table seems to swap the \"hp\" (70–155) and \"armor\" (60–90) rows; I swapped them back because its summary box (HP 90, Armor 155) and 4.19.0 patch notes (armor 70→155) both point that way.",
+ "error": null,
+ "cost_usd": 0.0484546,
+ "turns": 5,
+ "seconds": 8.8,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show battlenations \"Riot Trooper\""
+  }
+ ],
+ "denials": [],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "correct",
+ "reason": "The candidate gives 60, 65, 70, 80, 85, 90 for ranks 1-6 and explicitly explains the page's HP/armor inconsistency (rank table vs. profile box and patch notes), which the grading notes accept as correct."
+}

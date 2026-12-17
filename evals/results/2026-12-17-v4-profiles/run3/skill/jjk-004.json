@@ -1,0 +1,51 @@
+{
+ "id": "jjk-004",
+ "wiki": "jujutsu-kaisen",
+ "kind": "compare",
+ "arm": "skill",
+ "question": "Which Jujutsu Kaisen manga arc has more chapters, the Shibuya Incident Arc or the Shinjuku Showdown Arc? Give the chapter ranges.",
+ "answer": "**The Shibuya Incident Arc is longer: Chapters 79–137 (59 chapters), against Chapters 222–271 (50 chapters) for the Shinjuku Showdown Arc.** Chapter 79 is shared, since pages 2–8 end Gojo's Past Arc; without it Shibuya has 58 (80–137), still more.\n\nSource (Jujutsu Kaisen Wiki): [Shibuya Incident Arc](https://jujutsu-kaisen.fandom.com/wiki/Shibuya_Incident_Arc), [Shinjuku Showdown Arc](https://jujutsu-kaisen.fandom.com/wiki/Shinjuku_Showdown_Arc) and [Chapter 79](https://jujutsu-kaisen.fandom.com/wiki/Chapter_79).",
+ "error": null,
+ "cost_usd": 0.1429146,
+ "turns": 10,
+ "seconds": 13.9,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show jujutsu-kaisen \"Shibuya Incident Arc\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py search jujutsu-kaisen \"Shinjuku Showdown Arc\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py schema jujutsu-kaisen"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show jujutsu-kaisen \"Shinjuku Showdown Arc\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql jujutsu-kaisen \"SELECT arc, COUNT(*) n, MIN(CAST(substr(title,9) AS INTEGER)) first, MAX(CAST(substr(title,9) AS INTEGER)) last FROM chapters WHERE arc IN ('Shibuya Incident Arc','Shinjuku Showdown Arc') AND title LIKE 'Chapter %' GROUP BY arc UNION ALL SELECT arc, -1, CAST(substr(title,9) AS INTEGER), 0 FROM chapters WHERE title IN ('Chapter 79','Chapter 137','Chapter 138')\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show jujutsu-kaisen \"Chapter 79\""
+  }
+ ],
+ "denials": [],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "correct",
+ "reason": "The candidate gives both chapter ranges and counts matching EXPECTED (Shibuya 79–137, 59 chapters; Shinjuku 222–271, 50 chapters), correctly says Shibuya is longer, and its note on the shared chapter 79 agrees with the grading notes."
+}

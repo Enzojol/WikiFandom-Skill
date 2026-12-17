@@ -1,0 +1,83 @@
+{
+ "id": "bn-006",
+ "wiki": "battlenations",
+ "kind": "aggregate",
+ "arm": "skill",
+ "question": "In Battle Nations, how many units require the Barracks (any level) to be trained, according to the wiki?",
+ "answer": "**61 units** have a \"Barracks level N\" entry (levels 1–11) as their required building. It would be 66 if you count Blood Ninja, Raider Recruit, Railgun Trooper, Special Agent and Zombie Hunter, promotional units whose pages show a Barracks build cost but no required-building field.\n\nSource: SQL count over the unit and build-cost data from the [Battle Nations Wiki](https://battlenations.fandom.com/wiki/Zombie_Hunter) (linked page is one of the five exceptions), using the local copy last synced 2026-11-26.",
+ "error": null,
+ "cost_usd": 0.18701389999999998,
+ "turns": 16,
+ "seconds": 21.9,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "Read",
+   "input": ""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py schema battlenations"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql battlenations \"SELECT building_required, COUNT(*) n, group_concat(title, '; ') FROM unit_profiles WHERE building_required LIKE '%barrack%' GROUP BY building_required\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql battlenations \"SELECT p.title, b.building, b.min, (SELECT building_required FROM unit_profiles u WHERE u.title=p.title) req, (SELECT group_concat(category,'; ') FROM categories c WHERE c.title=p.title) cats FROM (SELECT DISTINCT title FROM build_costs WHERE building LIKE '%barrack%') p JOIN build_costs b ON b.title=p.title WHERE p.title NOT IN (SELECT title FROM unit_profiles WHERE building_required LIKE '%barrack%') GROUP BY p.title\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py search battlenations \"Barracks units trained\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show battlenations \"Blood Ninja\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show battlenations \"Zombie Hunter\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql battlenations \"SELECT p.title, p.building_required, p.other_requirements, (SELECT group_concat(DISTINCT building) FROM build_costs b WHERE b.title=p.title) bc FROM unit_profiles p WHERE (p.other_requirements LIKE '%barrack%' AND COALESCE(p.building_required,'') NOT LIKE '%barrack%') OR (p.building_required LIKE '%barrack%' AND p.title NOT IN (SELECT title FROM build_costs WHERE building LIKE '%barrack%'))\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql battlenations \"SELECT title, substr(body, instr(body,'## Overview'), 700) FROM pages_fts WHERE title IN ('Raider Recruit','Railgun Trooper','Special Agent')\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show battlenations \"Raider Recruit\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show battlenations \"Railgun Trooper\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show battlenations \"Special Agent\""
+  }
+ ],
+ "denials": [
+  {
+   "tool_name": "Read",
+   "tool_use_id": "toolu_01H2sVUBgr15189QDyBD7qgZ",
+   "tool_input": {
+    "file_path": "<repo>/skills/fandom-kb/references/cli.md"
+   }
+  }
+ ],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "correct",
+ "reason": "The candidate's main answer of 61 units with a Barracks required-building field matches the expected count, and the alternative 66 is clearly framed as extra detail about units lacking that field."
+}

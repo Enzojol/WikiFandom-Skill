@@ -1,0 +1,39 @@
+{
+ "id": "bn-001",
+ "wiki": "battlenations",
+ "kind": "lookup",
+ "arm": "skill",
+ "question": "In Battle Nations, what is the Riot Trooper's HP at each rank?",
+ "answer": "**Riot Trooper HP by rank:**\n\n| Rank | 1 | 2 | 3 | 4 | 5 | 6 |\n|---|---|---|---|---|---|---|\n| HP | 60 | 65 | 70 | 80 | 85 | 90 |\n| Armor | 70 | 85 | 105 | 120 | 140 | 155 |\n\nSource: the [Riot Trooper wiki page](https://battlenations.fandom.com/wiki/Riot_Trooper) (local copy), whose rank table labels these two rows the other way round; I read them as swapped because its infobox (HP 90, Armor 155) and 4.19.0 patch note (armor 70→155) both say so, though I haven't checked this in-game.",
+ "error": null,
+ "cost_usd": 0.12294920000000001,
+ "turns": 7,
+ "seconds": 18.5,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show battlenations \"Riot Trooper\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py schema battlenations"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql battlenations \"SELECT p.title, p.hp_defense, p.armor_defense, r.hp, t.value AS armor_ranks FROM unit_profiles p JOIN unit_ranks r ON r.title=p.title LEFT JOIN template_values t ON t.title=p.title AND t.template='UnitRanksBox' AND t.field='armor' WHERE p.armor_defense IS NOT NULL ORDER BY p.title LIMIT 25\""
+  }
+ ],
+ "denials": [],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "correct",
+ "reason": "The candidate gives HP 60, 65, 70, 80, 85, 90 and explicitly explains the page's inconsistency (rank table labels vs. infobox and patch note), which the grading notes accept as correct."
+}

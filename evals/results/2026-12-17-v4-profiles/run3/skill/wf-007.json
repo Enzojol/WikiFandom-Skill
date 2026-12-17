@@ -1,0 +1,83 @@
+{
+ "id": "wf-007",
+ "wiki": "warframe",
+ "kind": "multi-hop",
+ "arm": "skill",
+ "question": "In Warframe, which shotgun deals the most total damage per shot on its normal attack, and which Mastery Rank does it require?",
+ "answer": "**Exergis: 1,620 total base damage per shot (3 pellets × 540), requiring Mastery Rank 8.** This is at full range with no mods; counting average crits, the official wiki puts Tigris Prime (MR 13) slightly ahead, 1,716 to 1,672.\n\nSource: the [Fandom wiki's Exergis page](https://warframe.fandom.com/wiki/Exergis) and its weapon table, checked against the official wiki's [Exergis](https://wiki.warframe.com/w/Exergis) and [Shotgun](https://wiki.warframe.com/w/Shotgun) pages.",
+ "error": null,
+ "cost_usd": 0.1636215,
+ "turns": 16,
+ "seconds": 49.3,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "Read",
+   "input": ""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py schema warframe"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT name, sql FROM sqlite_master WHERE type='table' AND (name LIKE '%weapon%' OR sql LIKE '%mastery%' OR sql LIKE '%trigger%')\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT name, sql FROM sqlite_master WHERE name IN ('weapons','weaponu17')\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT m.name AS tbl, group_concat(p.name, ', ') AS cols FROM sqlite_master m, pragma_table_info(m.name) p WHERE m.name IN ('weapons','weaponu17') GROUP BY m.name\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT m.name AS tbl, p.name AS col FROM sqlite_master m, pragma_table_info(m.name) p WHERE m.name IN ('weapons','weaponu17')\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT title, class, slot, mastery, attack1total, attack1total_num AS n, attack1multishot AS ms, trigger, url FROM weapons WHERE class LIKE '%shotgun%' OR shottype LIKE '%shotgun%' OR slot LIKE '%shotgun%' ORDER BY n DESC LIMIT 20\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT class, slot, COUNT(*) AS c, SUM(attack1total_num IS NULL) AS missing FROM weapons GROUP BY class, slot ORDER BY c DESC\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show warframe \"Exergis\""
+  },
+  {
+   "tool": "WebSearch",
+   "input": "wiki.warframe.com shotgun highest total damage per shot Exergis Mastery Rank"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://wiki.warframe.com/w/Shotgun"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://wiki.warframe.com/w/Exergis"
+  }
+ ],
+ "denials": [
+  {
+   "tool_name": "Read",
+   "tool_use_id": "toolu_01W2V6wWXoi198GppNzhfN57",
+   "tool_input": {
+    "file_path": "<repo>/skills/fandom-kb/references/cli.md"
+   }
+  }
+ ],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "correct",
+ "reason": "The candidate names Exergis with 1,620 damage per shot and Mastery Rank 8, matching EXPECTED; Tigris Prime appears only as a crit-adjusted side note, not as the answer."
+}

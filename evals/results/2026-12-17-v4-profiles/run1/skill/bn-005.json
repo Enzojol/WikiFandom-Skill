@@ -1,0 +1,71 @@
+{
+ "id": "bn-005",
+ "wiki": "battlenations",
+ "kind": "aggregate",
+ "arm": "skill",
+ "question": "In Battle Nations, which 5 player units have the highest HP at their maximum rank? Give the HP values.",
+ "answer": "**Top 5 player units by HP at max rank:**\n\n| # | Unit | HP | Max rank |\n|---|---|---|---|\n| 1 | [Tamed Mammoth Matriarch](https://battlenations.fandom.com/wiki/Tamed_Mammoth_Matriarch) | 825 | 6 |\n| 2 | [Specimen i02 \"Apex Mauler\"](https://battlenations.fandom.com/wiki/Specimen_i02_%22Apex_Mauler%22) | 780 | 9 |\n| 3 | [Monster Grouper](https://battlenations.fandom.com/wiki/Monster_Grouper) | 775 | 8 |\n| 4 | [Battleship Mammoth-Class](https://battlenations.fandom.com/wiki/Battleship_Mammoth-Class) | 740 | 8 |\n| 5 (tie) | [Bigfoot](https://battlenations.fandom.com/wiki/Bigfoot), [Bigfoot Shaman](https://battlenations.fandom.com/wiki/Bigfoot_Shaman), [Specimen i01 \"Mauler\"](https://battlenations.fandom.com/wiki/Specimen_i01_%22Mauler%22) | 720 | 6, 7, 6 |\n\nI left out two defensive obstacles that would otherwise place: Portable Wall (900) and Buoy (725). Enemy-only units and bosses are also excluded.\n\nSource: rank-by-rank HP tables from the Battle Nations Wiki pages linked above, in a local copy last synced 2026-11-26.",
+ "error": null,
+ "cost_usd": 0.1707071,
+ "turns": 13,
+ "seconds": 28.5,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "Read",
+   "input": ""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py schema battlenations"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql battlenations \"SELECT u.title, u.hp AS base_hp, r.hp AS rank_hp, u.affiliation, u.ut, u.url FROM unit_ranks r JOIN units u ON u.title=r.title ORDER BY CAST(replace((SELECT max(t.num) FROM template_values t WHERE t.title=r.title AND t.template='UnitRanksBox' AND t.field='hp'),',','') AS REAL) DESC LIMIT 3\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql battlenations \"SELECT title, idx, field, value, num FROM template_values WHERE title IN ('Mammoth Tank','Super Tank','Trooper') AND template IN ('UnitRanksBox','UnitInfobox','UnitProfile') AND field LIKE '%hp%'\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql battlenations \"WITH RECURSIVE s(title,v,rest) AS (SELECT title,'',value||';' FROM template_values WHERE template='UnitRanksBox' AND field='hp' UNION ALL SELECT title, substr(rest,1,instr(rest,';')-1), substr(rest,instr(rest,';')+1) FROM s WHERE rest<>''), m AS (SELECT title, max(CAST(replace(trim(v),',','') AS INTEGER)) AS rank_hp, count(*)-1 AS ranks FROM s GROUP BY title), p AS (SELECT title, value AS hpdef, CAST(replace(substr(value,instr(value,'HP:')+3),',','') AS INTEGER) AS profile_hp FROM template_values WHERE template='UnitProfile' AND field='hp defense'), i AS (SELECT title, max(affiliation) a, max(ut) ut, max(hp) hp, max(url) url FROM units GROUP BY title), t AS (SELECT title FROM m UNION SELECT title FROM p UNION SELECT title FROM i) SELECT t.title, m.rank_hp, m.ranks, p.profile_hp, i.hp AS infobox_hp, i.a, i.ut, (SELECT group_concat(category,'; ') FROM categories c WHERE c.title=t.title) AS cats FROM t LEFT JOIN m USING(title) LEFT JOIN p USING(title) LEFT JOIN i USING(title) ORDER BY max(coalesce(m.rank_hp,0),coalesce(p.profile_hp,0),coalesce(CAST(replace(i.hp,',','') AS INTEGER),0)) DESC LIMIT 50\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql battlenations \"SELECT p.title, t.value AS hp_by_rank, substr(p.body,1,500) AS intro, (SELECT group_concat(category,'; ') FROM categories c WHERE c.title=p.title) AS cats FROM pages p JOIN template_values t ON t.title=p.title AND t.template='UnitRanksBox' AND t.field='hp' WHERE p.title IN ('Portable Wall','Buoy','Tamed Mammoth Matriarch','Specimen i02 \\\"Apex Mauler\\\"','Monster Grouper','Battleship Mammoth-Class','Bigfoot','Bigfoot Shaman','Specimen i01 \\\"Mauler\\\"')\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show battlenations \"Buoy\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show battlenations \"Monster Grouper\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show battlenations \"Tamed Mammoth Matriarch\""
+  }
+ ],
+ "denials": [
+  {
+   "tool_name": "Read",
+   "tool_use_id": "toolu_01RjfU7WpbRm9itzTwGJ7KrT",
+   "tool_input": {
+    "file_path": "<repo>/skills/fandom-kb/references/cli.md"
+   }
+  }
+ ],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "partial",
+ "reason": "The candidate gives 4 of the 5 expected units with correct HP (Matriarch 825, Apex Mauler 780, Grouper 775, Battleship 740) but excludes Portable Wall (900), which shifts the ranking; it also doesn't fully match the alternate correct answer because it keeps units with no building requirement."
+}
