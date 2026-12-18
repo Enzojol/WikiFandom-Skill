@@ -1,0 +1,79 @@
+{
+ "id": "bn-006",
+ "wiki": "battlenations",
+ "kind": "aggregate",
+ "arm": "skill",
+ "question": "In Battle Nations, how many units require the Barracks (any level) to be trained, according to the wiki?",
+ "answer": "**66 units** require the Barracks, counting premium and limited-time promotional units.\n\nSource: the wiki's [Barracks](https://battlenations.fandom.com/wiki/Barracks)-related unit pages (local copy synced 2026-12-18): 66 have a build cost listing the Barracks, 61 of them also state a Barracks level, and the other 5 ([Blood Ninja](https://battlenations.fandom.com/wiki/Blood_Ninja), [Raider Recruit](https://battlenations.fandom.com/wiki/Raider_Recruit), [Railgun Trooper](https://battlenations.fandom.com/wiki/Railgun_Trooper), [Special Agent](https://battlenations.fandom.com/wiki/Special_Agent), [Zombie Hunter](https://battlenations.fandom.com/wiki/Zombie_Hunter)) don't; the Barracks page's own \"Trainable Units\" list is shorter (44), so don't use it as the total.",
+ "error": null,
+ "cost_usd": 0.18156109999999998,
+ "turns": 15,
+ "seconds": 18.2,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "Read",
+   "input": ""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py schema battlenations"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql battlenations \"SELECT building_required, COUNT(*) n, group_concat(title, '; ') FROM unit_profiles WHERE building_required LIKE '%barrack%' GROUP BY 1\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql battlenations \"SELECT b.title, p.building_required, p.other_requirements, b.building FROM build_costs b LEFT JOIN unit_profiles p ON p.title=b.title WHERE b.building LIKE '%barrack%' AND (p.building_required IS NULL OR p.building_required NOT LIKE '%barrack%') UNION ALL SELECT p.title, p.building_required, p.other_requirements, b.building FROM unit_profiles p LEFT JOIN build_costs b ON b.title=p.title WHERE p.building_required LIKE '%barrack%' AND (b.building IS NULL OR b.building NOT LIKE '%barrack%')\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show battlenations \"Blood Ninja\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show battlenations \"Raider Recruit\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show battlenations \"Railgun Trooper\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show battlenations \"Special Agent\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show battlenations \"Zombie Hunter\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show battlenations \"Barracks\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql battlenations \"SELECT COUNT(*) row_count, COUNT(DISTINCT title) titles, group_concat(title, '; ') FROM build_costs WHERE lower(building) LIKE '%barrack%'\""
+  }
+ ],
+ "denials": [
+  {
+   "tool_name": "Read",
+   "tool_use_id": "toolu_01EBGs271SzNeRK8xd7B2JLn",
+   "tool_input": {
+    "file_path": "<repo>/skills/fandom-kb/references/cli.md"
+   }
+  }
+ ],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "partial",
+ "reason": "The candidate's main answer is 66, which falls in the 55–67 partial range but does not match the expected 61 (it mentions 61 only as a subset with a stated Barracks level)."
+}

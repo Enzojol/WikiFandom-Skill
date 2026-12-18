@@ -1,0 +1,55 @@
+{
+ "id": "jjk-005",
+ "wiki": "jujutsu-kaisen",
+ "kind": "aggregate",
+ "arm": "skill",
+ "question": "How many episodes of the Jujutsu Kaisen anime use \"SPECIALZ\" as their opening theme?",
+ "answer": "The count is done, so I'm writing up the answer now.\n\n**18 episodes** (Episodes 30–47) use \"SPECIALZ\" as their opening theme.\n\nSource: the Jujutsu Kaisen Wiki's [SpecialZ page](https://jujutsu-kaisen.fandom.com/wiki/SpecialZ) gives that range, and a count of its episode infoboxes also returns 18 (local copy synced 2026-12-17).",
+ "error": null,
+ "cost_usd": 0.1184743,
+ "turns": 9,
+ "seconds": 9.7,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py search jujutsu-kaisen \"SPECIALZ\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show jujutsu-kaisen \"SpecialZ\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py schema jujutsu-kaisen"
+  },
+  {
+   "tool": "Read",
+   "input": ""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql jujutsu-kaisen \"SELECT COUNT(*), MIN(ep_number), MAX(ep_number), COUNT(DISTINCT title) FROM episode_infobox WHERE opening_song LIKE '%SPECIALZ%'\""
+  }
+ ],
+ "denials": [
+  {
+   "tool_name": "Read",
+   "tool_use_id": "toolu_014WfJW1GC9w2dCr8AfHZZAQ",
+   "tool_input": {
+    "file_path": "<repo>/skills/fandom-kb/references/cli.md"
+   }
+  }
+ ],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "correct",
+ "reason": "The candidate gives 18 episodes (episodes 30–47), matching the expected count and range; omitting the season 2 episode numbering is fine because it is the same range."
+}

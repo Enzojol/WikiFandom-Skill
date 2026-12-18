@@ -1,0 +1,75 @@
+{
+ "id": "wf-007",
+ "wiki": "warframe",
+ "kind": "multi-hop",
+ "arm": "skill",
+ "question": "In Warframe, which shotgun deals the most total damage per shot on its normal attack, and which Mastery Rank does it require?",
+ "answer": "**Exergis: 1,620 total damage per shot (3 pellets × 540), requires Mastery Rank 8.** This is the unmodded Normal Attack at close range; the runner-up is Tigris Prime at 1,560.\n\nSource: the ranking covers the shotguns in a local copy of the [Fandom wiki](https://warframe.fandom.com/wiki/Exergis) (synced 2026-12-17), and the Exergis figures match the [official wiki](https://wiki.warframe.com/w/Exergis), though I didn't re-check the full ranking there.",
+ "error": null,
+ "cost_usd": 0.1248424,
+ "turns": 14,
+ "seconds": 22.2,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "Read",
+   "input": ""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py schema warframe"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT name FROM sqlite_master WHERE type='table' AND name LIKE '%weapon%'\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py search warframe \"shotgun total damage mastery rank\""
+  },
+  {
+   "tool": "Grep",
+   "input": ""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT title, class, slot, mastery, attack1total, url, * FROM weaponinfoboxautomatic WHERE class LIKE '%shotgun%' ORDER BY CAST(REPLACE(attack1total,',','') AS REAL) DESC LIMIT 6\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT title, class, slot, mastery, attack1total FROM weaponinfoboxautomatic WHERE class LIKE '%shotgun%' ORDER BY CAST(REPLACE(attack1total,',','') AS REAL) DESC\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show warframe \"Exergis\""
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://wiki.warframe.com/w/Exergis"
+  },
+  {
+   "tool": "WebSearch",
+   "input": "Warframe highest total damage shotgun per shot Exergis Tigris Prime mastery rank wiki.warframe.com"
+  }
+ ],
+ "denials": [
+  {
+   "tool_name": "Read",
+   "tool_use_id": "toolu_01PUFV2Pf4fFSh47JvfYVQqH",
+   "tool_input": {
+    "file_path": "<repo>/skills/fandom-kb/references/cli.md"
+   }
+  }
+ ],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "correct",
+ "reason": "The candidate names Exergis with 1,620 damage per shot and Mastery Rank 8, matching the expected answer, and mentions Tigris Prime only as the runner-up rather than as the answer."
+}

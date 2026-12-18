@@ -1,0 +1,118 @@
+{
+ "id": "wf-005",
+ "wiki": "warframe",
+ "kind": "aggregate",
+ "arm": "skill",
+ "question": "In Warframe, which primary weapons have a 50% critical chance on their normal attack?",
+ "answer": "**Dread, Kuva Chakkhurr, Lenz and Prisma Lenz** have 50% base critical chance on their normal attack (for the bows that includes the charged shot; Nataruk and Paris Prime reach 50% only on other attacks, so I left them out).\n\nSource: a filter of all 184 primaries in a local copy of the [Fandom wiki](https://warframe.fandom.com/wiki/Dread) (synced 2026-12-17), cross-checked against the official wiki's [primary weapon data](https://wiki.warframe.com/w/Module:Weapons/data/primary), which showed the same four.",
+ "error": null,
+ "cost_usd": 0.17923609999999998,
+ "turns": 23,
+ "seconds": 50.0,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "Read",
+   "input": ""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py schema warframe"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT name, sql FROM sqlite_master WHERE type='table' AND (sql LIKE '%crit%' OR name LIKE '%weapon%')\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT sql FROM sqlite_master WHERE name IN ('weaponinfoboxautomatic','weaponu17')\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py search warframe \"Critical Chance 50.00% primary weapon\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT * FROM weaponinfoboxautomatic LIMIT 3\" --json"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show warframe \"Synapse\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT * FROM weaponinfoboxautomatic WHERE slot='Primary' AND (attack1critchance LIKE '50%' OR attack1critchance LIKE '50.%')\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT slot, COUNT(*) n, COUNT(attack1critchance) with_cc FROM weaponinfoboxautomatic GROUP BY slot\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT title, class, trigger, attack1critchance, url FROM weaponinfoboxautomatic WHERE slot='Primary' AND attack1critchance LIKE '50%' ORDER BY title\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT name FROM pragma_table_info('weaponinfoboxautomatic') WHERE name LIKE '%name%' OR name LIKE 'attack%critchance'\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT title, slot FROM weaponinfoboxautomatic WHERE slot IS NULL OR slot=''\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT title, class, attack1critchance a1, attack2critchance a2, attack3critchance a3, attack4critchance a4, attack5critchance a5 FROM weaponinfoboxautomatic WHERE slot='Primary' AND 50.0 IN (CAST(attack2critchance AS REAL),CAST(attack3critchance AS REAL),CAST(attack4critchance AS REAL),CAST(attack5critchance AS REAL))\""
+  },
+  {
+   "tool": "WebSearch",
+   "input": "wiki.warframe.com primary weapon 50% critical chance 2026 Dread Lenz Kuva Chakkhurr new primary"
+  },
+  {
+   "tool": "Bash",
+   "input": "d=$(mktemp -d evals/results/2026-12-18-recheck/workdir/dl.XXXXXX); curl -sS -o \"$d/primary.lua\" -w '%{http_code} %{size_download}\\n' 'https://wiki.warframe.com/w/Module:Weapons/data/primary?action=raw'; echo \"$d\"; head -c 1500 \"$d/primary.lua\""
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://wiki.warframe.com/w/Module:Weapons/data/primary?action=raw"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://wiki.warframe.com/w/Module:Weapons/data/primary?action=raw"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://wiki.warframe.com/w/Module:Weapons/data/primary?action=raw"
+  },
+  {
+   "tool": "WebFetch",
+   "input": "https://wiki.warframe.com/w/Module:Weapons/data/primary?action=raw"
+  }
+ ],
+ "denials": [
+  {
+   "tool_name": "Read",
+   "tool_use_id": "toolu_01HKDt535MNAFZ1vCcwstD1t",
+   "tool_input": {
+    "file_path": "<repo>/skills/fandom-kb/references/cli.md"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01B8QfkB6RmScMyj1ShRmJrY",
+   "tool_input": {
+    "command": "d=$(mktemp -d evals/results/2026-12-18-recheck/workdir/dl.XXXXXX); curl -sS -o \"$d/primary.lua\" -w '%{http_code} %{size_download}\\n' 'https://wiki.warframe.com/w/Module:Weapons/data/primary?action=raw'; echo \"$d\"; head -c 1500 \"$d/primary.lua\""
+   }
+  }
+ ],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "correct",
+ "reason": "The candidate lists all four expected weapons (Dread, Lenz, Prisma Lenz, Kuva Chakkhurr) and correctly excludes ones that reach 50% only on other attacks."
+}

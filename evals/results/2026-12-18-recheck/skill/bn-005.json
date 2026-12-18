@@ -1,0 +1,63 @@
+{
+ "id": "bn-005",
+ "wiki": "battlenations",
+ "kind": "aggregate",
+ "arm": "skill",
+ "question": "In Battle Nations, which 5 player units have the highest HP at their maximum rank? Give the HP values.",
+ "answer": "**Top 5 combat units by HP at max rank**\n\n| # | Unit | HP |\n|---|---|---|\n| 1 | Tamed Mammoth Matriarch | **825** |\n| 2 | Specimen i02 \"Apex Mauler\" | **780** |\n| 3 | Monster Grouper | **775** |\n| 4 | Battleship Mammoth-Class | **740** |\n| 5 (tie) | Bigfoot, Bigfoot Shaman, Specimen i01 \"Mauler\" | **720** |\n\nI left out two defensive objects: Portable Wall (900 HP, which would be #1) and Buoy (725 HP, which would take 5th place). Enemy and boss versions are excluded too.\n\nSource: the rank tables on the [Battle Nations Wiki](https://battlenations.fandom.com) unit pages, from a local copy synced 2026-12-18, e.g. [Tamed Mammoth Matriarch](https://battlenations.fandom.com/wiki/Tamed_Mammoth_Matriarch).",
+ "error": null,
+ "cost_usd": 0.18237899999999999,
+ "turns": 11,
+ "seconds": 23.6,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "Read",
+   "input": ""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py schema battlenations"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql battlenations \"SELECT r.title, r.hp AS rank_hp, u.hp AS box_hp, u.affiliation, u.ut, (SELECT group_concat(category,'; ') FROM categories c WHERE c.title=r.title) AS cats FROM unit_ranks r LEFT JOIN units u ON u.title=r.title ORDER BY CAST(replace(replace(r.hp,',',''),'[HP: ','') AS INT) DESC\" --json"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql battlenations \"SELECT r.title, r.hp AS rank_hp, u.hp AS box_hp, u.affiliation FROM unit_ranks r LEFT JOIN units u ON u.title=r.title\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql battlenations \"WITH RECURSIVE s(title,part,rest,n) AS (SELECT title,'',hp||';',0 FROM unit_ranks UNION ALL SELECT title,substr(rest,1,instr(rest,';')-1),substr(rest,instr(rest,';')+1),n+1 FROM s WHERE rest<>''), m AS (SELECT title,MAX(CAST(replace(trim(part),',','') AS INT)) maxhp, MAX(n) ranks FROM s WHERE trim(part)<>'' GROUP BY title) SELECT m.title,m.maxhp,m.ranks,r.hp,(SELECT group_concat(category,'; ') FROM categories c WHERE c.title=m.title) cats FROM m JOIN unit_ranks r ON r.title=m.title ORDER BY maxhp DESC LIMIT 25\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql battlenations \"SELECT v.title, v.template, v.field, v.value, (SELECT group_concat(category,'; ') FROM categories c WHERE c.title=v.title) cats FROM template_values v WHERE v.template IN ('UnitInfobox','UnitProfile') AND (v.field LIKE 'hp%') AND v.title NOT IN (SELECT title FROM unit_ranks) AND CAST(replace(v.value,',','') AS INT)>=600 ORDER BY v.title\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql battlenations \"SELECT c.title, group_concat(c.category,'; ') cats, p.url FROM categories c JOIN pages p ON p.title=c.title WHERE c.title IN ('Portable Wall','Tamed Mammoth Matriarch','Specimen i02 \\\"Apex Mauler\\\"','Monster Grouper','Battleship Mammoth-Class','Buoy','Bigfoot','Bigfoot Shaman','Specimen i01 \\\"Mauler\\\"') GROUP BY c.title\" --format json"
+  }
+ ],
+ "denials": [
+  {
+   "tool_name": "Read",
+   "tool_use_id": "toolu_013LLCir7YvcLMGnsJLQYkmr",
+   "tool_input": {
+    "file_path": "<repo>/skills/fandom-kb/references/cli.md"
+   }
+  }
+ ],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "partial",
+ "reason": "The candidate ranks Tamed Mammoth Matriarch 825, Apex Mauler 780, Monster Grouper 775 and Battleship Mammoth-Class 740 correctly and names Portable Wall at 900, but it drops the Wall from the ranking and fills 5th with a 720 tie; it also doesn't fully apply the alternate reading, since it keeps units with no building requirement and omits Power Boat."
+}

@@ -1,0 +1,55 @@
+{
+ "id": "wf-006",
+ "wiki": "warframe",
+ "kind": "aggregate",
+ "arm": "skill",
+ "question": "In Warframe, which primary weapon with no Mastery Rank requirement (MR 0) deals the most damage per shot on its normal attack?",
+ "answer": "**Nataruk**, at **450 damage** per uncharged quick shot. A charged or \"perfect\" shot does 900. The next MR 0 primaries on normal attack are MK1-Strun (180 across 10 pellets) and Snipetron (180), leaving out the Neutralizer (255) because it's an exalted weapon. Nataruk is obtained by completing The New War quest.\n\nSource: [Nataruk](https://warframe.fandom.com/wiki/Nataruk) and a ranking of MR 0 primaries from a local copy of the Fandom wiki synced 2026-12-17; the official wiki (wiki.warframe.com) may have newer stats, and I didn't check it.",
+ "error": null,
+ "cost_usd": 0.1167836,
+ "turns": 9,
+ "seconds": 16.3,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "Read",
+   "input": ""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py schema warframe"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py schema warframe | grep -i -E -A12 \"weapon|primary\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py sql warframe \"SELECT w.title, w.mastery, w.class, w.trigger, w.attack1total, CAST(REPLACE(w.attack1total,',','') AS REAL) AS dmg, (SELECT group_concat(field||'='||value,'; ') FROM template_values t WHERE t.title=w.title AND t.template LIKE 'WeaponInfobox%' AND (field LIKE '%Attack1%Multishot%' OR field LIKE '%Attack1Name%' OR field LIKE '%Attack2Total%' OR field LIKE '%Attack2Name%' OR field LIKE '%Pellet%' OR field='Introduced')) AS extra, w.url FROM weaponinfoboxautomatic w WHERE w.slot='Primary' AND (w.mastery=0 OR w.mastery IS NULL) ORDER BY dmg DESC LIMIT 15\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show warframe \"Nataruk\""
+  }
+ ],
+ "denials": [
+  {
+   "tool_name": "Read",
+   "tool_use_id": "toolu_01MNTBcAvLVHFeksCMCfoLco",
+   "tool_input": {
+    "file_path": "<repo>/skills/fandom-kb/references/cli.md"
+   }
+  }
+ ],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "correct",
+ "reason": "The candidate names the Nataruk with 450 damage per normal shot, matching both required facts, and the extra details do not contradict the expected answer."
+}

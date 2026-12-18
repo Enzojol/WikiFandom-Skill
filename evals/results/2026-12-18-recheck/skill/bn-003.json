@@ -1,0 +1,39 @@
+{
+ "id": "bn-003",
+ "wiki": "battlenations",
+ "kind": "compare",
+ "arm": "skill",
+ "question": "In Battle Nations, which has more HP at rank 6, the Heavy Tank or the War Mammoth, and what are both values?",
+ "answer": "**The War Mammoth has more HP at rank 6: 450, against 340 for the Heavy Tank.** The Heavy Tank also has 225 armor at rank 6, which is not counted as HP; the War Mammoth lists no armor.\n\nSource: the rank statistics on the Battle Nations Wiki pages for [Heavy Tank](https://battlenations.fandom.com/wiki/Heavy_Tank) and [War Mammoth](https://battlenations.fandom.com/wiki/War_Mammoth), checked for updates today (no changes to either).",
+ "error": null,
+ "cost_usd": 0.0642292,
+ "turns": 7,
+ "seconds": 12.5,
+ "tools": [
+  {
+   "tool": "Skill",
+   "input": "fandom-kb:fandom-kb"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py list"
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py fetch battlenations --pages \"Heavy Tank,War Mammoth\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show battlenations \"Heavy Tank\""
+  },
+  {
+   "tool": "Bash",
+   "input": "uv run <repo>/skills/fandom-kb/scripts/fandom_kb.py show battlenations \"War Mammoth\""
+  }
+ ],
+ "denials": [],
+ "used_kb": true,
+ "triggered": true,
+ "verdict": "correct",
+ "reason": "The candidate correctly identifies the War Mammoth as having more HP at rank 6 and gives both values matching the expected answer (450 vs 340); the extra armor detail does not contradict anything."
+}
