@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.2.0] (2026-12-18)
+
 ### Fixed
 - Stored data changes. Run `kb build-db <wiki> --reparse` on an existing knowledge base to get them (no download needed; `kb` is `fandom_kb.py`).
   - A bare URL in an infobox field (`|website=https://example.org/a`) is kept. It was stored as an empty value.
@@ -40,5 +42,6 @@
 First public version: fetch a Fandom or MediaWiki wiki (or import an XML dump) into Markdown pages and a SQLite knowledge base, with full-text search, one SQL table per infobox and data template, and profiles.
 Ships as the `fandom-kb` Claude Code plugin, with evals that compare answers with and without the skill.
 
-[Unreleased]: https://github.com/Enzojol/WikiFandom-Skill/compare/v0.1.1...main
+[Unreleased]: https://github.com/Enzojol/WikiFandom-Skill/compare/v0.2.0...main
+[0.2.0]: https://github.com/Enzojol/WikiFandom-Skill/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/Enzojol/WikiFandom-Skill/releases/tag/v0.1.1

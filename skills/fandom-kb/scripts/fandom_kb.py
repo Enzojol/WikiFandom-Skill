@@ -60,7 +60,7 @@ try:
 except ImportError:  # pragma: no cover
     yaml = None
 
-VERSION = "0.1.1"
+VERSION = "0.2.0"
 USER_AGENT = f"fandom-kb/{VERSION} (+https://github.com/Enzojol/WikiFandom-Skill; personal knowledge base)"
 DEFAULT_ROOT = Path(os.environ.get("FANDOM_KB_DIR", Path.home() / ".fandom-kb"))
 PROFILES_DIR = Path(__file__).resolve().parent.parent / "profiles"

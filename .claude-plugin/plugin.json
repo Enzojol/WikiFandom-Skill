@@ -1,6 +1,6 @@
 {
   "name": "fandom-kb",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Turn any Fandom / MediaWiki wiki into a local knowledge base Claude can search and query with SQL.",
   "author": { "name": "Enzo" },
   "license": "MIT",
