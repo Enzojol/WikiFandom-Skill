@@ -32,6 +32,14 @@ def test_arms_per_kind():
     assert run.arms_for({"kind": "trigger"}, ["web", "skill"]) == []
 
 
+def test_skill_arms_may_read_the_skill_folder_and_no_more_of_the_repo():
+    # --restricted confines Read to the working directories: without --add-dir, references/*.md is denied.
+    # The repo root must stay out: evals/*.yaml holds the answers.
+    for arm in (run.ARMS["skill"], run.ARMS["trigger"], run.INJECTION_ARM):
+        assert [arm[i + 1] for i, a in enumerate(arm) if a == "--add-dir"] == [str(run.ROOT / "skills" / "fandom-kb")]
+    assert "--add-dir" not in run.ARMS["web"]
+
+
 def test_trigger_verdict():
     assert grade.trigger_verdict({"triggered": True}, {"expect": True})["verdict"] == "correct"
     assert grade.trigger_verdict({"triggered": True}, {"expect": False})["verdict"] == "wrong"

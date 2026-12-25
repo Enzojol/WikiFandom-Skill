@@ -33,7 +33,7 @@ uv run evals/grade.py evals/results/<date>                    # judge + evals/re
 ```
 
 - `web` arm: `claude -p --restricted` with WebSearch and WebFetch only, which is what Claude has without the skill.
-- `skill` arm: the same, plus this repo loaded with `--plugin-dir`, Bash limited to `uv run` / `python3`, and the pre-built KBs.
+- `skill` arm: the same, plus this repo loaded with `--plugin-dir`, Bash limited to `uv run` / `python3`, and the pre-built KBs. `--add-dir` opens `skills/fandom-kb` to `Read`, so the model can follow SKILL.md into `references/`; the rest of the repo, answers included, stays outside.
 - `trigger` arm: `triggers.yaml` only, prompts sent as written; `--arms web,skill` leaves it out.
 - `--restricted` keeps user settings, hooks and other plugins out of both arms. Each run starts in an empty working directory.
 - For a result with several runs, send each run to its own directory (`--out evals/results/<date>/run1`, `run2`, …), grade each one, then `uv run evals/aggregate.py evals/results/<date> --baseline evals/results/<earlier run>`. The report shows the mean over the runs with the lowest and highest run, and a regression check: the skill arm may lose at most one answer on any question kind against the baseline.
@@ -50,5 +50,7 @@ uv run evals/grade.py evals/results/<date>                    # judge + evals/re
 | [`2026-11-24-v3`](results/2026-11-24-v3/) | 62% / 98% | the single run behind the main README's numbers until 2026-12-17 |
 | [`2026-11-24-v2`](results/2026-11-24-v2/) | 64% / 95% | earlier iteration, kept for comparison |
 | [`2026-11-24`](results/2026-11-24/) | 64% / 86% | earlier iteration, kept for comparison |
+
+In the 2026-12-17 and 2026-12-18 runs, `--restricted` denied every read of the skill's `references/` files (see `denials` in the records). Those scores measure SKILL.md without the rules moved to `references/`. No run with those files readable has been recorded yet.
 
 The three 2026-11-24 runs answer the same 21 questions, and the grading moves a few points from one run to the next. Read the two earlier runs as steps on the way to v3, not as separate benchmarks.
