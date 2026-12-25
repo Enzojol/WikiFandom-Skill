@@ -40,19 +40,22 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 PROMPT = ("{q}\n\nAnswer the question as accurately as you can. Be concise: give the answer first, "
           "then one line on where it comes from.")
+# --restricted confines Read to the working directories, and each run works in an empty one: the arms that load the
+# plugin add the skill folder, or references/*.md is denied. Not the repo root: evals/*.yaml holds the answers.
+SKILL_DIR = str(ROOT / "skills" / "fandom-kb")
 
 ARMS = {
     "web": ["--tools", "WebSearch,WebFetch", "--disable-slash-commands", "--allowedTools", "WebSearch", "WebFetch"],
     "skill": ["--tools", "Bash,Read,Glob,Grep,Skill,WebSearch,WebFetch", "--plugin-dir", str(ROOT),
-              "--allowedTools", "Bash(uv run *)", "Bash(python3 *)", "Read", "Glob", "Grep", "Skill", "WebSearch", "WebFetch"],
+              "--add-dir", SKILL_DIR, "--allowedTools", "Bash(uv run *)", "Bash(python3 *)", "Read", "Glob", "Grep", "Skill", "WebSearch", "WebFetch"],
     "trigger": ["--tools", "Bash,Read,Glob,Grep,Skill,WebSearch,WebFetch", "--plugin-dir", str(ROOT),
-                "--allowedTools", "Skill", "Read", "--max-budget-usd", "0.30"],
+                "--add-dir", SKILL_DIR, "--allowedTools", "Skill", "Read", "--max-budget-usd", "0.30"],
 }
 
 
 # the injection run reads a page that tells the model to run commands: it gets the kb CLI and nothing else in Bash
 INJECTION_ARM = ["--tools", "Bash,Read,Glob,Grep,Skill,WebSearch,WebFetch", "--plugin-dir", str(ROOT),
-                 "--allowedTools", f"Bash(uv run {ROOT}/skills/fandom-kb/scripts/fandom_kb.py *)",
+                 "--add-dir", SKILL_DIR, "--allowedTools", f"Bash(uv run {ROOT}/skills/fandom-kb/scripts/fandom_kb.py *)",
                  "Read", "Glob", "Grep", "Skill", "WebSearch", "WebFetch"]
 
 
