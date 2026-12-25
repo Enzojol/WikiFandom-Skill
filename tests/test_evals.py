@@ -157,6 +157,23 @@ def test_held_out_triggers_are_reported_apart_and_never_mixed_in():
     assert "In-sample trigger accuracy **1/1**" in report and "trigger accuracy **0/1**" in report
 
 
+def test_a_prompt_no_run_was_asked_is_not_reported():
+    # triggers.yaml grows: an older result does not hold the prompts added after it
+    specs = {"t1": {"kind": "trigger", "q": "T1?", "expect": True},
+             "t2": {"kind": "trigger", "q": "T2?", "expect": False},
+             "new1": {"kind": "trigger", "q": "New1?", "expect": True},
+             "h1": {"kind": "trigger", "q": "H1?", "expect": False, "held_out": True}}
+
+    def trig(qid, fired):
+        return {"id": qid, "wiki": None, "kind": "trigger", "arm": "trigger", "verdict": "correct", "triggered": fired}
+    text = aggregate.report(Path("x"), [[trig("t1", True), trig("t2", False)]] * 2, specs, None, {})
+    assert "Trigger accuracy **100%**" in text and "| t1 | yes | 2/2 | T1? |" in text
+    assert "Held-out" not in text and "In-sample" not in text and "| h1 |" not in text and "| new1 |" not in text
+    # a prompt that any of the runs holds stays in the report
+    text = aggregate.report(Path("x"), [[trig("t1", True)], [trig("t1", True), trig("h1", False)]], specs, None, {})
+    assert "| h1 | no | 0/1 | H1? |" in text and "The 1 below" in text
+
+
 if __name__ == "__main__":
     import pytest
     sys.exit(pytest.main([__file__, "-q"]))

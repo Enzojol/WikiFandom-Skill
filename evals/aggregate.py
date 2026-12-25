@@ -119,9 +119,11 @@ def report(out: Path, runs: list[list[dict]], specs: dict, baseline: tuple[str, 
     L.append("")
 
     if any(trig):
-        held = {qid for qid, s in specs.items() if s["kind"] == "trigger" and s.get("held_out")}
-        pos = [qid for qid, s in specs.items() if s["kind"] == "trigger" and s["expect"] and qid not in held]
-        neg = [qid for qid, s in specs.items() if s["kind"] == "trigger" and not s["expect"] and qid not in held]
+        ran = {r["id"] for t in trig for r in t}  # an older result lacks the prompts added after it
+        asked = {qid: s for qid, s in specs.items() if s["kind"] == "trigger" and qid in ran}
+        held = {qid for qid, s in asked.items() if s.get("held_out")}
+        pos = [qid for qid, s in asked.items() if s["expect"] and qid not in held]
+        neg = [qid for qid, s in asked.items() if not s["expect"] and qid not in held]
 
         def acc(ids):
             return spread([pct([r for r in t if r["id"] in ids]) for t in trig])
