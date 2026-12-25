@@ -134,6 +134,15 @@ def test_shipped_profiles_load_and_name_valid_tables():
         assert len(tables) == len(set(tables)), f"{path.name}: two templates share a table name"
 
 
+def test_readme_sql_names_tables_of_the_shipped_profile():
+    profile = yaml.safe_load((SKILL_DIR / "profiles" / "battlenations.yaml").read_text())
+    tables = {spec["table"] for spec in profile["templates"].values()}
+    readme = (ROOT / "README.md").read_text()
+    queries = re.findall(r"```sql\n(.*?)```", readme, re.S) + re.findall(r'kb sql battlenations "([^"]+)"', readme)
+    named = {name for q in queries for name in re.findall(r"\b(?:FROM|JOIN)\s+(\w+)", q)}
+    assert len(queries) == 2 and named <= tables, f"not tables of the profile: {sorted(named - tables)}"
+
+
 if __name__ == "__main__":
     import pytest
     sys.exit(pytest.main([__file__, "-q"]))

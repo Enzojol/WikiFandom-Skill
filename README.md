@@ -29,7 +29,7 @@ Without the skill, Claude found the right unit on a mirror site, but compared it
 
 ```sql
 SELECT p.title, a.name AS attack, a.mindmg, a.maxdmg
-FROM attackbox a JOIN unitprofile p ON p.title = a.title
+FROM attacks a JOIN unit_profiles p ON p.title = a.title
 WHERE p.building_required LIKE 'Barracks%'
 ORDER BY a.maxdmg DESC LIMIT 3;
 ```
@@ -91,7 +91,7 @@ kb list                                    # local knowledge bases and their syn
 kb search battlenations "anti-armor"       # full-text search
 kb show battlenations "Heavy Gunner"       # read a page as Markdown (--section, --json)
 kb schema battlenations                    # SQL tables, columns and common values
-kb sql battlenations "SELECT title, hp_last FROM unitranksbox ORDER BY hp_last DESC LIMIT 10"
+kb sql battlenations "SELECT title, hp_last FROM unit_ranks ORDER BY hp_last DESC LIMIT 10"
 kb export battlenations --template "UnitProfile" -o units.csv
 kb profile-init battlenations              # draft a profile, edit it, then: kb build-db battlenations
 ```
