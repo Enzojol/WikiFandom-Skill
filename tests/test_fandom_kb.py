@@ -4,6 +4,7 @@
     uv run --with-requirements skills/fandom-kb/requirements.txt python tests/test_fandom_kb.py   # no pytest needed
 """
 import json
+import os
 import re
 import sys
 import tempfile
@@ -672,6 +673,23 @@ def test_builds_use_a_temp_file_each_and_leave_none_behind():
         finally:
             fk.KB._build_db_into = real
         assert db.read_bytes() == before and not list(kb.dir.glob("*.tmp"))
+
+
+def test_a_build_removes_the_temp_files_a_killed_build_left():
+    """A killed process runs no `finally`: its temp database (and SQLite's journal) stay, under a random name."""
+    with tempfile.TemporaryDirectory() as d:
+        root = Path(d)
+        _sync(root)
+        kb = fk.KB(root, "samplewiki")
+        stale = [kb.dir / "kb.sqlite.dead0001.tmp", kb.dir / "kb.sqlite.dead0001.tmp-journal"]
+        running = kb.dir / "kb.sqlite.live0001.tmp"  # recent: may belong to a build still running
+        for f in (*stale, running):
+            f.write_bytes(b"x")
+        for f in stale:
+            os.utime(f, (time.time() - 2 * 3600,) * 2)
+        kb.build_db()
+        assert not any(f.exists() for f in stale) and running.exists()
+        assert (kb.dir / "kb.sqlite").exists()
 
 
 class FakeResponse:
