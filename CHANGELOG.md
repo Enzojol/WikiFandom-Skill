@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Fixed
+- A build of `kb.sqlite` that is killed (timeout, `SIGKILL`, power cut) leaves its temp file in the KB folder, up to the size of the database. The next build deletes the temp files untouched for over an hour.
+
 ## [0.2.0] (2026-12-18)
 
 ### Fixed

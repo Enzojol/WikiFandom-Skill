@@ -36,7 +36,7 @@ import tempfile
 import time
 import unicodedata
 import xml.etree.ElementTree as ET
-from contextlib import contextmanager
+from contextlib import contextmanager, suppress
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
@@ -67,6 +67,7 @@ PROFILES_DIR = Path(__file__).resolve().parent.parent / "profiles"
 CONFIRM_THRESHOLD = 3000  # pages; above this `fetch` needs --yes
 AUTO_TABLE_MIN_PAGES = 2  # a body or nested data template used on this many pages gets its own SQL table
 SQL_TIMEOUT = 20  # seconds a `sql` query may run
+STALE_TMP_AGE = 3600  # seconds; a temp database untouched this long belongs to a build that was killed
 RANK_SEPARATORS = ("/", ";", "·")  # "40 / 46 / 52", "70; 85; 105" → one column per rank via `split`
 
 
@@ -847,6 +848,10 @@ class KB:
         """Build kb.sqlite in a temp file of its own (mkstemp in the KB dir), then rename it into place.
         Two processes building at once (a `sql` on a KB without a database, a `build-db`) never share a file."""
         db_path = self.dir / "kb.sqlite"
+        for old in self.dir.glob("kb.sqlite.*.tmp*"):  # a killed build never reached its `finally`
+            with suppress(OSError):  # gone already, or (Windows) still open
+                if time.time() - old.stat().st_mtime > STALE_TMP_AGE:
+                    old.unlink()
         fd, name = tempfile.mkstemp(prefix="kb.sqlite.", suffix=".tmp", dir=self.dir)
         os.close(fd)
         tmp = Path(name)
