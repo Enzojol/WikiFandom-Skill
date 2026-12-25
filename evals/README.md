@@ -44,7 +44,7 @@ uv run evals/grade.py evals/results/<date>                    # judge + evals/re
 | Run | Overall (web / skill) | |
 |---|---|---|
 | [`2026-12-17-v4`](results/2026-12-17-v4/) | 82% / 98% | three runs, mean over the runs; the same 21 questions plus the injection question, and the trigger set (100% on the 10 in-sample prompts, 100% on 3 held-out near misses). The numbers in the main README |
-| [`2026-12-18-recheck`](results/2026-12-18-recheck/) | – / 95% | one skill-arm run after the SKILL.md wording change in cb13f9e: 20 correct, 2 partial, within the v4 spread |
+| [`2026-12-18-recheck`](results/2026-12-18-recheck/) | – / 95% | one skill-arm run after the SKILL.md wording change in cb13f9e: 20 correct, 2 partial. Not directly comparable with v4, and no proof of no regression: a single run without the `aggregate.py` check, against a Battle Nations KB fetched on 2026-12-18 with the shipped profiles (v4: the 2026-11-26 snapshot, without them). Both partial answers are on Battle Nations |
 | [`2026-12-17-v4-first`](results/2026-12-17-v4-first/) | 82% / 98% | the first three runs, before the description sentence about Wikipedia; trigger accuracy 90% |
 | [`2026-12-17-v4-profiles`](results/2026-12-17-v4-profiles/) | – / 97% | skill arm against the KBs rebuilt with the shipped profiles, three runs |
 | [`2026-11-24-v3`](results/2026-11-24-v3/) | 62% / 98% | the single run behind the main README's numbers until 2026-12-17 |
